@@ -7,3 +7,9 @@ Portable archive viewing is separate from live restore. Isolated Keychain round 
 ## RV-097 and RV-107 · live evidence pending
 
 RV-097 concerns the overhead of repeating the MCP initialization handshake. RV-107 addresses that cost by reusing a session for multiple reads within a sync operation. Separate jobs or history windows can still initialize new sessions. Synthetic coverage cannot establish provider latency or session expiry behavior. Retain live E2E verification in 004E after approval. Measure handshake counts and timing across reads, jobs and expiry without recording payloads or tokens. Keep the read allowlist and avoid replaying committed work.
+
+## Closure review
+
+- Public OAuth discovery passed. The Mac lacks the approved public client ID file and matching registration metadata. No evidence yet confirms this specific client's eligibility for a second device. Stop before consent or sync. No new registration, scope expansion, Windows token transfer or provider writes.
+- Windows was not modified or independently retested. Separate device vaults and databases do not guarantee independent provider quotas or concurrent session support. Avoid overlapping polls, honor backoff and keep scheduled and on-demand tools in their existing roles. No automatic database merge or unrestricted history scan.
+- CI debt: GitHub reported that pinned checkout, setup-node and setup-python actions target deprecated Node.js 20 and run under Node.js 24. Review pinned action upgrades separately. This concerns the Actions runtime, independent of the application Node baseline.

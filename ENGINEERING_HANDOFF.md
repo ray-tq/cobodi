@@ -1,15 +1,22 @@
-# CB-001-004D-GIT · Final Repository Review
+# CB-001-004D-GIT · Closure & COROS macOS Activation Review
 
-Updated 2026-12-23 14:43 UTC · Addendum 01 · CONDITIONAL PASS
+Updated 2026-12-23 15:03 UTC · Repository closed · Mac activation blocked · Await Architect Review
 
-**Next action:** Product Owner reviews [PR #1](https://github.com/ray-tq/cobodi/pull/1) and decides whether to merge into develop. Stop here. Architect Review accepted the tested Mac scope. No merge, 004E, live authorization or data transfer has been approved.
+## Approved baseline
 
-## Current state
+[PR #1](https://github.com/ray-tq/cobodi/pull/1) merged into protected develop at [212710fbf8c2e408ac0d4951a476bd17788d4ba3](https://github.com/ray-tq/cobodi/commit/212710fbf8c2e408ac0d4951a476bd17788d4ba3). Reviewed head 1cae6b5 matched the approval exactly. [All three checks](https://github.com/ray-tq/cobodi/actions/runs/51359471514) passed including required validation. Merge tree identical to reviewed head. Local develop matched remote, protection verified, main unchanged. [Post-merge CI](https://github.com/ray-tq/cobodi/actions/runs/51363403840).
 
-- Branch `feature/CB-001-004D-GIT-continuity` from `develop`. [Implementation 23f4de5](https://github.com/ray-tq/cobodi/commit/23f4de595482c3e7d19066621a00ccb1e3b2d05e) follows public baseline d2efd18 and CI setup 22d2010. The PR head identifies the documentation revision. Use [file history](https://github.com/ray-tq/cobodi/commits/feature/CB-001-004D-GIT-continuity/ENGINEERING_HANDOFF.md) for prior reports.
-- Approved 004D V2 R02 design. Preserve local ownership, Free Mode, manual imports, allowlisted reads, explicit metric gaps and encrypted backups. [Future requirements](docs/PRD.md) cover fixed or open goals, constraint-aware adaptation, proactive evidence-based discovery, detailed prescriptions, Skill-first and Free-first operation, optional multi-provider BYOK AI and COROS-first integration. Implementation deferred.
-- Complete: public baseline, protected main and develop, shared bootstrap and platform storage, encrypted snapshots, same-profile restore, isolated archive viewer and three-platform CI. SQLite v7 unchanged. No migration.
-- In review: GitHub handoff and publication. Finalization changes only AGENTS.md, ENGINEERING_HANDOFF.md, docs/PROJECT_STATUS.md, docs/DECISION_LOG.md, docs/KNOWN_LIMITATIONS.md, docs/PRD.md and scripts/phase0.sha256.
+Implementation 23f4de5 retains SQLite v7, loopback, Free Mode, read-only provider controls and approved R02. Closure branch `feature/CB-001-004D-GIT-closure` updates this handoff, project status, decisions, limitations and the reviewed manifest only. No migration. See [decisions](docs/DECISION_LOG.md) for PO-GIT-01, PO-COROS-01, PO-DATA-01 and PO-LICENSE-01. License deferred.
+
+## Activation gate
+
+Public discovery passed the existing issuer, resource, PKCE S256 and scope checks. No approved coros-client.txt or matching coros-registration.json was available in the native profile. No new registration or token exchange. No persistent server, athlete sync or live UI validation. Coverage, freshness, ownership, deduplication, provenance, enrichment and manual/auto sync remain unmeasured. Previous demo evidence is synthetic.
+
+1. Resume only with owner-controlled encrypted transfer of the approved public client ID and matching public registration fields. Exclude tokens, secrets, DPAPI, logs and databases. Validate existing_client, device reuse eligibility and exact original scopes before browser consent. Stop on mismatch. Registration requires separate approval.
+2. Use the existing persistent app on loopback 8765 for the original callback, preserve state and S256, and let the owner sign in. Verify granted scopes, identity, local ownership and Keychain persistence after restart. Windows was untouched and its operation remains unverified.
+3. After verification, run bounded recent reads, check persisted records and gaps, validate manual and auto sync and live views. Keep tool eligibility, budgets, backoff and FIT restrictions. Avoid concurrent polling and historical backfill. No writes, migration or continuous cross-host sync.
+
+Await Architect Review. Preserve [004E findings and CI debt](docs/KNOWN_LIMITATIONS.md), including RV-097/RV-107 live E2E. No 004E or [future product work](docs/PRD.md) started.
 
 ## Acceptance and evidence
 
@@ -22,8 +29,6 @@ Updated 2026-12-23 14:43 UTC · Addendum 01 · CONDITIONAL PASS
 |Tested recovery|Synthetic encrypted same-owner restore, rollback and restart passed. Wrong owner and tampering rejected. Separate [portable archive](tests/test_portability.py) allowed reads and denied overwrite, sync writes and OAuth callback. No credential transfer, owner restore, physical cross-host transfer or continuous sync.|
 |Independently verified on GitHub|[Implementation run 51316111016](https://github.com/ray-tq/cobodi/actions/runs/51316111016) passed Windows validation and Ubuntu/macOS portability. See [PR checks](https://github.com/ray-tq/cobodi/pull/1/checks) for the current documentation head. CI uses mocks for Keychain.|
 
-## Publication and pending decisions
+## Publication
 
-The baseline passed public source review. Finalization publishes only reviewed text and normalized manifest hashes. The staged policy scan and export tests gate publication. Windows CI additionally scans Git history. Logs, screenshots, secrets and databases stay outside Git. [Protocol](AGENTS.md) and [decisions](docs/DECISION_LOG.md) govern future handoffs.
-
-Keep Windows authorization intact. Separate owner decisions remain for licensing, private transfer location and any new client registration or browser consent. Intel hardware and unattended Mac backups remain unverified. [Open findings](docs/KNOWN_LIMITATIONS.md) include history gaps, duration units, sparse HR/power, sport codes and lap parsing. Direct Push stays blocked. Retain live E2E for RV-097 handshake cost and RV-107 session reuse in separately approved 004E. Brand rollout, Sports Intelligence and adaptive planning have not started.
+Keep private evidence, provider data and credentials outside Git. Review staged content, normalized export and CI under [the protocol](AGENTS.md). See the closure PR for the exact documentation revision and checks.

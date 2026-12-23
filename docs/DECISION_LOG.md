@@ -43,3 +43,15 @@
 |Architect Recommendation|Mac validation completed|Bound acceptance to tested scope|Accept ARM64 synthetic checks and isolated native Keychain|Evidence covers local readiness|Require live provider now|Proceed to repository review|Live E2E remains separate|Approved within scope|
 |Engineering Decision|Public repository|Trace evidence safely|Link implementation CI and PR checks, summarize UI results|Avoid private artifacts and self-referencing hashes|Upload local evidence|Reviewers can reproduce checks|Local screenshots remain private|Adopted|
 |Open Question|Final repository review|Control integration|Await explicit owner decision on PR #1|Preserve approval gate|Merge immediately|develop unchanged|Separate approval needed|Pending|
+
+## Closure and Mac activation
+
+|Class|Trigger|Need|Decision|Reason|Alternative|Impact|Trade-off|Status|
+|---|---|---|---|---|---|---|---|---|
+|User Requirement|PO-GIT-01 · approved final review|Stable shared baseline|Merge PR #1 into develop|Reviewed head passed all three jobs|Leave branch open|Baseline 212710f, main unchanged|Promotion remains separate|Merged|
+|User Requirement|PO-COROS-01 · second device|Independent Mac consent|Prefer existing public client, preserve callback, scopes, state and S256|Keep credentials device-local|New registration requires separate approval|Mac Keychain vault after consent|Requires approved configuration and browser login|Approved, blocked on configuration|
+|User Requirement|PO-DATA-01 · empty Mac profile|Rebuild from source|Bounded direct COROS reads after verified consent|Avoid cross-device profile mixing|Windows database migration|No database merge or continuous sync|Incomplete history and potentially shared provider quota|Pending authorization|
+|User Requirement|PO-LICENSE-01 · distribution undecided|Preserve owner choice|Defer license selection|No license terms approved|Select license now|No new distribution grant|External contributions remain on hold|Deferred|
+|Technical Constraint|Independent local schedulers|Respect provider limits|Preserve per-tool eligibility and budgets, stagger polling where possible|Two hosts may share quota|Concurrent unrestricted polling|Avoid automatic backfill|Coverage can lag|Retained|
+|Engineering Decision|Protected develop|Publish closure evidence|Use a separate documentation PR|Keep approved merge immutable|Direct push|Traceable review|Separate merge decision|In review|
+|Open Question|Client metadata absent|Confirm reuse eligibility|Validate the existing registration before authorization|Discovery alone cannot verify an individual client|Assume portability|Preserves the Windows session boundary|Activation waits for owner-controlled transfer|Open|
