@@ -1,6 +1,6 @@
-"""One COROS public client, one local Windows user. No generic tool executor."""
+"""One COROS public client, one local user. No generic tool executor."""
 import base64
-import ctypes
+from .platform_store import protect, vault_name
 import hashlib
 import json
 import logging
@@ -38,28 +38,9 @@ for logger in ("httpx", "uvicorn.access"):
     logging.getLogger(logger).addFilter(omit_callback)
 
 
-class Blob(ctypes.Structure):
-    _fields_ = [("size", ctypes.c_uint32), ("ptr", ctypes.c_void_p)]
-
-
-def protect(data, decrypt=False):
-    """DPAPI user scope, UI forbidden. Never fall back to plaintext."""
-    buf = ctypes.create_string_buffer(data)
-    src = Blob(len(data), ctypes.addressof(buf))
-    dst = Blob()
-    dll = ctypes.windll.crypt32
-    fn = dll.CryptUnprotectData if decrypt else dll.CryptProtectData
-    if not fn(ctypes.byref(src), None, None, None, None, 1, ctypes.byref(dst)):
-        raise OSError("vault unavailable")
-    try:
-        return ctypes.string_at(dst.ptr, dst.size)
-    finally:
-        ctypes.windll.kernel32.LocalFree(ctypes.c_void_p(dst.ptr))
-
-
 class Vault:
     def __init__(self, folder: Path):
-        self.path = folder / "coros.dpapi"
+        self.path = folder / vault_name()
 
     def read(self):
         if not self.path.exists():

@@ -1,6 +1,6 @@
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
-const b=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge',headless:true})
+const b=await chromium.launch({channel:process.env.BROWSER_CHANNEL||(process.platform==='win32'?'msedge':undefined),headless:true})
 try{
  const p=await b.newPage({viewport:{width:1440,height:960}})
  p.setDefaultTimeout(15000)

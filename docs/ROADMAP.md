@@ -1,0 +1,2 @@
+# Roadmap
+004D Revision 02 approved with technical findings → 004D-GIT baseline and portability review → 004E only after Architect Review and Product Owner approval. Later Sports Intelligence and adaptive training require separate scope.

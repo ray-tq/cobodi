@@ -110,7 +110,8 @@ class Store:
 
 def create_app(path=None):
     if path is None:
-        path = Path(os.getenv("LOCALAPPDATA", str(Path.home()/".local/share")))/"CoachBODI"/"coach.sqlite3"
+        from .platform_store import profile
+        path = profile()/"coach.sqlite3"
     from . import protection
     guard=protection.Protection(path)
     if path.exists() and guard.config.exists():

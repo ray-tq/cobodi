@@ -1,6 +1,7 @@
 """Explicit operator-only DCR. Never run at startup, during build or during tests."""
 import json
 import os
+from backend.platform_store import profile, vault_name
 from pathlib import Path
 import sys
 import httpx
@@ -8,8 +9,8 @@ from backend.coros import REDIRECT, ISSUER, RESOURCE, SCOPE
 
 
 def register(*, replacement=False):
-    folder = Path(os.environ["LOCALAPPDATA"])/"CoachBODI"
-    folder.mkdir(exist_ok=True)
+    folder = profile()
+    folder.mkdir(parents=True,exist_ok=True)
     original = folder/"coros-registration.attempt"
     if replacement != original.is_file():
         raise RuntimeError("registration state mismatch")

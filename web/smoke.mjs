@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
 const base=process.env.SMOKE_URL
 if(!/^http:\/\/127\.0\.0\.1:\d+$/.test(base||'')) throw Error('Use python -m scripts.smoke with an isolated database')
-const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge',headless:true})
+const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||(process.platform==='win32'?'msedge':undefined),headless:true})
 try{
  await mkdir('../exports/screens',{recursive:true})
  const p=await browser.newPage({viewport:{width:1440,height:960},locale:'vi-VN'})

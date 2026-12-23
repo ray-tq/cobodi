@@ -140,29 +140,30 @@ class Protection:
                 self.backup(protect(bytes.fromhex(opt["wrapped"]),True).decode(),"migration" if migration else "daily")
             self.failed = False
 
+    def decode(self,snap,name,password,item):
+        data = (self.folder(self.options())/name).read_bytes()
+        if data[:8]!=MAGIC:
+            raise ValueError()
+        plain = AESGCM(key(password,data[8:24])).decrypt(data[24:36],data[36:],name.encode()+MAGIC)
+        version,raw = plain.split(b"\0",1)
+        if version.decode()!=VERSION:
+            raise ValueError()
+        snap.deserialize(raw)
+        if schema(snap)!=item["schema"]:
+            raise ValueError()
+        # Only operate on authenticated files created locally.
+        validate(snap)
+        if schema(snap)==6:
+            snap.executescript((ROOT/"migrations/007_quality.sql").read_text())
+        return hashlib.sha256(data).digest()
+
     def inspect(self,name,password,restore=False):
         with self.lock, closing(sqlite3.connect(self.path)) as live, closing(sqlite3.connect(":memory:")) as snap:
             item = next(i for i in self.history()["items"] if i["name"]==name)
-            data = (self.folder(self.options())/name).read_bytes()
-            if data[:8]!=MAGIC:
-                raise ValueError()
-            plain = AESGCM(key(password,data[8:24])).decrypt(data[24:36],data[36:],name.encode()+MAGIC)
-            version,raw = plain.split(b"\0",1)
-            if version.decode()!=VERSION:
-                raise ValueError()
-            snap.deserialize(raw)
-            snap.execute("PRAGMA trusted_schema=OFF")
-            if schema(snap)!=item["schema"]:
-                raise ValueError()
-            # Only operate on authenticated files created locally.
-            snap.execute("PRAGMA trusted_schema=ON")
-            validate(snap)
-            if schema(snap)==6:
-                snap.executescript((ROOT/"migrations/007_quality.sql").read_text())
+            digest=self.decode(snap,name,password,item)
             if schema(live)!=7 or layout(snap)!=layout(live) or identity(snap)!=identity(live):
                 raise ValueError()
             count = snap.execute("SELECT count(*) FROM activities").fetchone()[0]
-            digest = hashlib.sha256(data).digest()
             if not restore:
                 self.pending=(digest,time.monotonic()+300)
                 return dict(count=count,version=VERSION,schema=item["schema"])

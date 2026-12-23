@@ -1,6 +1,7 @@
 """Approve the existing v0.6 replacement after discovery. GET only."""
 from pathlib import Path
 import os
+from backend.platform_store import profile, vault_name
 import httpx
 from backend.coros import ISSUER, RESOURCE, AUTH_SCOPE, existing_client
 
@@ -18,7 +19,7 @@ def validate_discovery(m, resource):
 
 
 def main():
-    folder = Path(os.environ["LOCALAPPDATA"])/"CoachBODI"
+    folder = profile()
     pending = folder/"coros-client.pending"
     dest = folder/"coros-client.txt"
     if dest.exists() or not (folder/"coros-replacement.attempt").exists():

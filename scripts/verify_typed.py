@@ -2,6 +2,7 @@
 from contextlib import closing
 from pathlib import Path
 import os
+from backend.platform_store import profile, vault_name
 import sqlite3
 import sys
 import time
@@ -17,7 +18,7 @@ def migrate_local(folder):
     path = folder/"coach.sqlite3"
     require(path.is_file())
     client = existing_client(folder/"coros-client.txt")
-    vault = (folder/"coros.dpapi").read_bytes()
+    vault = (folder/vault_name()).read_bytes()
     with closing(sqlite3.connect(path)) as db:
         check(db)
         previous = db.execute("PRAGMA user_version").fetchone()[0]
@@ -30,7 +31,7 @@ def migrate_local(folder):
     with closing(store.connect()) as db:
         check(db)
         require(snapshot(db)==before and db.execute("PRAGMA user_version").fetchone()==(3,))
-    require(client==existing_client(folder/"coros-client.txt") and vault==(folder/"coros.dpapi").read_bytes())
+    require(client==existing_client(folder/"coros-client.txt") and vault==(folder/vault_name()).read_bytes())
     print("schema",previous,"to 3, original rows and client/vault unchanged")
     return store
 
@@ -170,7 +171,7 @@ def run(folder,mode):
 
 if __name__=="__main__":
     try:
-        run(Path(os.environ["LOCALAPPDATA"])/"CoachBODI",sys.argv[1])
+        run(profile(),sys.argv[1])
     except Exception as exc:
         print("Stopped",type(exc).__name__)
         sys.exit(1)

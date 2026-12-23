@@ -3,6 +3,7 @@ from collections import Counter
 from datetime import date, timedelta
 import json
 import os
+from backend.platform_store import profile, vault_name
 from pathlib import Path
 import re
 import sys
@@ -122,7 +123,7 @@ class Probe(ActivityReader):
 
 
 def main():
-    folder = Path(os.environ["LOCALAPPDATA"])/"CoachBODI"
+    folder = profile()
     conn = Connection(folder)
     existing_client(conn.client_id)
     status = conn.status()
@@ -142,7 +143,7 @@ def main():
     finally:
         path.write_text(json.dumps(dict(outcome=outcome,events=probe.events,inventory=probe.discovery,
                                         schemas=probe.schemas)),encoding="utf8")
-        (folder/"discovery-003A.dpapi").write_bytes(protect(json.dumps(probe.private).encode()))
+        (folder/("discovery-003A."+vault_name().split(".")[-1])).write_bytes(protect(json.dumps(probe.private).encode()))
         print(outcome,len(probe.events))
 
 

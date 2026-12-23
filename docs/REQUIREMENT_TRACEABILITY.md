@@ -13,3 +13,5 @@
 |L12 · - Critical checkpoint|[Design](ARCHITECTURE.md)|export_project|remove values|004D|Implemented|test_export|
 |L13 · - Peak Long Run|[Design](ARCHITECTURE.md)|export_project|remove values|004D|Implemented|test_export|
 |L14 · - Actual race result|[Design](ARCHITECTURE.md)|export_project|remove values|004D|Implemented|test_export|
+
+Addendum 01 · [setup](MACOS.md) → platform_store, dev.py and scripts.portable → test_portability, platform_smoke and CI. Hardware validation pending.
