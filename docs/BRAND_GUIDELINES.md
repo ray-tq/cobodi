@@ -1,0 +1,2 @@
+# COBODI · Revision 02 approved
+Aqua Splash #85CED1 with Navy #163C50, Ice #EAF7FA, white cards and Manrope. Single Light mode. Use separate palettes for sports, status and charts. Pair color with labels. Keep Today distinct from weekly numbers. Use original [13 SVG groups](ICONOGRAPHY.md) and compact cards. Social PNGs use one primary metric, Mosaic, verified totals and partial coverage labels at 1080×1080, 1080×1350 and 1080×1920. Exclude private routes and body metrics. Rollout remains assigned to 004E.

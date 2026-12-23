@@ -1,0 +1,2 @@
+# v0.1.0-alpha.1 · CB-001-004D-R02
+Design approved, technical CONDITIONAL PASS. Local sync, typed activity history, preview, encrypted data protection and repository preparation. No production readiness claim. Brand rollout and unresolved integration findings deferred to 004E.

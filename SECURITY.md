@@ -1,0 +1,2 @@
+# Security
+Do not report secrets, personal health data, screenshots of real accounts or raw provider responses in public. Use private GitHub vulnerability reporting if available or a prearranged private channel with the maintainer. Revoke exposed credentials and stop publishing before remediation. Never rewrite history without approval. Use only on trusted loopback hosts. Do not use public tunnels.

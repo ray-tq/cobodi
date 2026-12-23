@@ -1,0 +1,14 @@
+# CB-001-004D-GIT · decisions
+|Class|Trigger|Need|Decision|Reason|Alternative|Impact|Trade-off|Status|
+|---|---|---|---|---|---|---|---|---|
+|User Requirement|Before 004E|Recovery|Personal public cobodi, main and develop, feature and fix branches, Actions|Trace history|Local archives|Public source only|Disclosure risk|Approved|
+|Architect Recommendation|Public exposure|Privacy|Local scan, public docs and synthetic examples|Exclude records|Publish snapshots|Private notes stay local|Separate maintenance|Adopted|
+|Architect Recommendation|Solo maintainer|Review|PR, CI, protected branches, alpha and checkpoint tags|Rollback|Direct commits|Traceable releases|Additional checks|Requested|
+|User Requirement|Device loss|Local recovery|Encrypted backup and restore|Preserve local control|Cloud|No hosting|User manages password|Implemented|
+|Engineering Decision|Live writes|Consistency|SQLite online copy, scrypt and AES-GCM, in-memory validation, safety copy|Authentication and rollback|File copy|Single process|Memory overhead|Implemented|
+|Engineering Decision|Credential separation|Account safety|Exclude vault and reject secret-bearing records, compare all connection IDs|Avoid cross-account restore|Import everything|May require reauthorization|No cross-device merge|Implemented|
+|Architect Recommendation|Retention|Repeatable recovery|Optional daily and pre-upgrade snapshots, 7 daily and 4 weekly, explicit cleanup|Avoid silent deletion|Automatic purge|Windows DPAPI|Disk usage|Configurable|
+|Technical Constraint|Automation|Local operation|Windows worker only, single process, UTC days|No hosted service|External scheduler|Host must run|Missed offline days|Documented|
+|Engineering Decision|Public history|Privacy|Use neutral project author and CRLF normalization, keep internal docs ignored|No personal author metadata|Publish prior notes|Reviewed manifest|Manual updates|Adopted|
+|Open Question|Distribution|Ownership|License pending, exclude uncertain assets, verify platform rules before relying on protection|Avoid assuming grants|Apply default license|No grant selected|Limited reuse|Open|
+|Open Question|Local operations|Recovery|Owner selects recovery phrase and local subfolder|No shared secrets|Fixed password|Manual configuration|Loss risk|Open|

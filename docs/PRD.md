@@ -1,0 +1,2 @@
+# Product goals
+Local-first multi-sport activity review and training history with optional read-only COROS sync. Keep manual import, data ownership and offline analysis available without paid APIs. Future coaching needs validated evidence and safety gates. Scope is defined in [public requirements](BRIEF.md).

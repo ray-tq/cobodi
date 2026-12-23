@@ -1,0 +1,2 @@
+# Foundation evidence
+Run verify.py and unittest discovery for schema, offline contracts, permission gates and synthetic provider responses. No live verification can be inferred from these tests. Account-specific operational reports are excluded.

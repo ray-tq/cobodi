@@ -1,0 +1,2 @@
+# Local architecture
+Next static export → FastAPI loopback → SQLite v7. Store applies migrations. Sync prioritizes recent reads above bounded history. OAuth uses state and PKCE, Windows DPAPI stores provider secrets separately. Typed ingestion validates provider fields. Projection groups UTC timestamps by IANA zone, excludes duplicate candidates and computes sport-specific coverage. Synthetic fixtures replace the transport for verification. Protection uses SQLite online backup, authenticated encryption and a same-account transactional restore. See [backup guide](BACKUP.md).
