@@ -81,3 +81,10 @@ Thumbs.db
 !/docs/SETUP.md
 !/docs/PUBLIC_AUDIT.md
 !/docs/PRD.md
+
+*.keychain
+coros-client.*
+coros-registration.*
+*.protection.json
+!/docs/ROADMAP.md
+!/docs/MACOS.md

@@ -50,7 +50,7 @@ export default function Protection(){
  <details><summary>Cấu hình sao lưu</summary><div className="controlR">
  <label>Thư mục con<input value={data.folder} onChange={e=>set({...data,folder:e.target.value})}/></label>
  {(['daily','weekly'] as const).map(k=><label key={k}>{k==='daily'?'Giữ theo ngày':'Giữ theo tuần'}<input type="number" value={data[k]} onChange={e=>set({...data,[k]:Number(e.target.value)})}/></label>)}
- <label><input style={{width:20}} type="checkbox" checked={data.auto} onChange={e=>set({...data,auto:e.target.checked})}/> Tự động khi ứng dụng chạy · Windows DPAPI</label>
+ <label><input style={{width:20}} type="checkbox" checked={data.auto} onChange={e=>set({...data,auto:e.target.checked})}/> Tự động khi ứng dụng chạy · DPAPI / Keychain</label>
  <button className="btn" disabled={busy} onClick={()=>run('configure')}>Lưu cấu hình</button></div></details>
  <label>Lịch sử sao lưu<select style={{width:'100%'}} ref={choice} disabled={!last}>{!last&&<option>Chưa có bản sao</option>}{data.items.map(i=><option value={i.name} key={i.name}>{new Date(i.timestamp).toLocaleString('vi-VN')} · v{i.schema} · {i.kind} · {Math.ceil(i.size/1024)} KB {i.expired?'· Hết hạn':''}</option>)}</select></label>
  <div className="controlR"><button className="btn" disabled={busy||!last} onClick={()=>run('verify')}>Xác minh bản sao</button><button className="btn" disabled={busy||!last} onClick={()=>run('restore')}>Khôi phục bản sao</button>

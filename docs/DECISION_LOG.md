@@ -12,3 +12,13 @@
 |Engineering Decision|Public history|Privacy|Use neutral project author and CRLF normalization, keep internal docs ignored|No personal author metadata|Publish prior notes|Reviewed manifest|Manual updates|Adopted|
 |Open Question|Distribution|Ownership|License pending, exclude uncertain assets, verify platform rules before relying on protection|Avoid assuming grants|Apply default license|No grant selected|Limited reuse|Open|
 |Open Question|Local operations|Recovery|Owner selects recovery phrase and local subfolder|No shared secrets|Fixed password|Manual configuration|Loss risk|Open|
+
+## Windows ↔ macOS
+|Class|Trigger|Need|Decision|Reason|Alternative|Impact|Trade-off|Status|
+|---|---|---|---|---|---|---|---|---|
+|User Requirement|Two computers|Continue development|Shared Git branch and handoff|Recover context|Chat only|Portable context|Manual updates|Implemented|
+|Architect Recommendation|OS-bound secrets|Secure startup|OS vault, CI across three OSes, portable backup|Keep local control|Copy profile|Separate authentication|No session transfer|Mock tested|
+|Technical Constraint|Windows DPAPI|Preserve authorization|No cross-OS decryption|Git omits DB and chats|Copy runtime|Independent profiles|Setup per device|Documented|
+|Engineering Decision|Keychain|No plaintext|keyring 25.7.0 macOS backend, AES-GCM, shared Python bootstrap|Keep Windows unchanged|Shell secret arguments|Requires login Keychain|Device verification pending|Implemented|
+|Engineering Decision|Different IDs|Preserve owner|Restore only to new offline archive across hosts|No account mixing|Merge into live DB|Read-only view|No continuous sync|Synthetic tested|
+|Open Question|Owner Mac|Final verification|Confirm hardware, authorization and transfer destination|Cannot infer remotely|Assume compatibility|Owner review|Live validation pending|Open|

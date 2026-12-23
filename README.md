@@ -36,3 +36,7 @@ Open http://127.0.0.1:8765/settings/ for account and backup controls. COROS requ
 ## Distribution
 
 Software license pending. No open-source license has been granted. External contributions are on hold. See [workflow](CONTRIBUTING.md) and [security](SECURITY.md). Manrope is obtained via Fontsource under OFL-1.1 and Lucide via lucide-react under ISC with upstream icon notices. Retain upstream package licenses when distributing builds. No provider artwork or bundled fonts in this repository.
+
+## Cross-platform development
+
+Read [engineering handoff](ENGINEERING_HANDOFF.md) and [Mac setup and portability](docs/MACOS.md). Use python scripts/dev.py setup, test, demo or start on Windows. Use python3.11 in place of python on macOS.

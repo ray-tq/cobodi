@@ -251,7 +251,7 @@ def install(app,store):
         r=app.state.sync.current(db)
         db.row_factory=sqlite3.Row
         db.execute("BEGIN")
-        return r.key if r else None
+        return getattr(app.state,"archive_key",r.key if r else None)
 
     @app.get(prefix+"/version")
     def version():

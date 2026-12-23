@@ -1,0 +1,13 @@
+# Resume COBODI · CB-001-004D-GIT Addendum 01
+
+Read AGENTS.md, docs/PROJECT_STATUS.md, docs/DECISION_LOG.md and docs/KNOWN_LIMITATIONS.md. Approved product checkpoint 004D V2 R02, design approved, technical CONDITIONAL PASS. Current work is Repository Baseline & Cross-platform Development Readiness Review. Do not implement 004E or merge without approval.
+
+Use feature/CB-001-004D-GIT-continuity from develop. Baseline d2efd18, CI setup 22d2010. Resolve the exact handoff commit with git log -1 --format=%H and git log -1 --format=%H -- ENGINEERING_HANDOFF.md. Check git status -sb before switching. [Actions](https://github.com/ray-tq/cobodi/actions) and [Mac bootstrap](docs/MACOS.md).
+
+Completed public source audit, protected main and develop, Windows backend and frontend baseline, encrypted local snapshots, single-profile restore, shared platform storage, portable archive reader, setup helper and CI platform checks. SQLite remains v7. No new migration. Windows baseline 128 tests and production build passed locally. Three additional synthetic portability tests passed, including mocked Keychain and isolated encrypted transfer. Actual owner Mac and live Keychain/OAuth remain pending. No personal credentials or database are in Git.
+
+Next verify CI and run setup/test/demo on the destination Mac. Record architecture, check a disposable Keychain round trip and verify a synthetic archive. Keep fresh auth and any client registration separate until explicitly approved. Confirm private transfer location, license and outstanding technical findings with the owner. Preserve existing authorization on Windows. Review before any rollout.
+
+## Switch machines
+
+Before leaving either computer review git status -sb and git diff, run relevant tests, update this file, inspect git diff --cached and run python scripts/public_check.py. Commit only safe files, push the current feature branch and compare git rev-parse HEAD with git ls-remote origin for that branch. Never assume Git includes uncommitted files, conversations, local configuration or data. On the other machine use git fetch origin, check status, switch to the same branch and git pull --ff-only. Stop on divergence or local edits, reconcile explicitly without force push or resets. Read this file and run setup if dependencies changed. Repeat the handoff in reverse. Use a PR into develop, then a separately approved promotion to main.
