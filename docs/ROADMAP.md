@@ -1,2 +1,1 @@
-# Roadmap
-004D Revision 02 approved with technical findings → 004D-GIT baseline and portability review → 004E only after Architect Review and Product Owner approval. Later Sports Intelligence and adaptive training require separate scope.
+004D-GIT closed. 004E V2 Personal Alpha approved for data integrity, bounded sync, R02 rollout, deterministic analytics and readiness review. Phase 2 and multi-user onboarding deferred.

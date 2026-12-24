@@ -64,3 +64,10 @@
 |User Requirement|Existing client unavailable|Authorize Mac independently|Register exactly one public client with unchanged approved scope and no retry|Proceed without Windows access|Wait for secure transfer|Independent consent and local vault|Separate lifecycle and possible shared limits|Completed once|
 |Engineering Decision|Historical helper quarantined registration|Validate without another POST|Use discovery and runtime metadata checks before local activation|Approved OAuth scope matched and code default applies|Leave pending|Original callback and S256 preserved|Registration helper discrepancy remains|Verified through live consent and restart|
 |Engineering Decision|PO-DATA-01 authorization available|Check initial sync|Bounded automatic recent read and manual repeat|Verify storage and deduplication|Historical scan|No database transfer|Partial detail and lap coverage|Verified within scope|
+
+
+## 004E V2
+
+|Class|Trigger|Need|Decision|Reason|Alternative|Impact|Trade-off|Status|
+|---|---|---|---|---|---|---|---|---|
+|User Requirement|004E stage 0|Evidence-based readiness|Start 004E from protected develop on a dedicated branch|Approved baseline verified and Mac runtime healthy.|Defer stage|SQLite integrity ok, schema 7, verified connection and automatic reconciliation, no migration|Audit provider units and historical evidence before projection.|Review|
