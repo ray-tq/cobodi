@@ -71,14 +71,14 @@ Actual baseline (reported, counts retained in private Architect original). Summa
 
 ### 004G — Free Cloud Deployment & Security (preparation only)
 - [ ] Verify Oracle free-tier eligibility, availability, costs and alternatives; no guarantee of zero cost.
-- [ ] Design Linux credential vault; authentication, user isolation, private HTTPS and OAuth callback policy.
+- [x] Design Linux credential vault; authentication, user isolation, private HTTPS and OAuth callback policy.
 - [ ] Persistent storage, encrypted backups, restore/rollback, single sync owner and budget preservation.
 - [ ] Obtain explicit authorization before provisioning, moving private data or credentials, or incurring costs.
 - [ ] Verify COROS MCP cloud/redirect/client policy and supported authorization flow; no new registration or scope without approval.
-- [ ] Evaluate Oracle Always Free and alternatives with dated official evidence, resource reclamation, storage, egress, IP and backup costs; no paid fallback.
+- [x] Evaluate Oracle Always Free and alternatives with dated official evidence, resource reclamation, storage, egress, IP and backup costs; no paid fallback.
 - [ ] Implement and test Linux vault, private access, authentication, CSRF/session controls, user isolation and deny-by-default provider policy using synthetic data.
 - [ ] Build reproducible ARM64-compatible deployment, service supervision, health checks, redacted logs and rollback.
-- [ ] Define migration/re-sync options and preserve rolling request ledger; prevent simultaneous Mac/cloud sync ownership.
+- [x] Define migration/re-sync options and preserve rolling request ledger; prevent simultaneous Mac/cloud sync ownership.
 - [ ] Obtain separate PO approval of exact provider, resources, access, migration and cost exposure before live provisioning or data transfer.
 - [ ] Validate deployment, security and operation with Mac off if authorized.
 - [ ] Record final gate evidence, outstanding blockers, commit, PR and CI; do not begin 004H without approval.
@@ -120,3 +120,7 @@ PO-004F-05/06/07 approved explicitly. No other approval inferred. Architect reco
 ### Checkpoint 0 · 2026-12-24 09:52 UTC · parent 41c4e4f
 
 PO-004F-05/06/07 recorded. Merge and tree verified, local read-only aggregate baseline unchanged, integrity OK. No live calls. Next evaluate free hosting. Carry forward all data limitations.
+
+### Checkpoint 1 · 2026-12-24 09:53 UTC · parent dd6f876
+
+Official pricing, threat model, sizing estimates, migration options and provider constraints reviewed in docs/CLOUD.md. Zero-cost entitlement and private OAuth blocked on confirmation. Next implement isolated security tests.

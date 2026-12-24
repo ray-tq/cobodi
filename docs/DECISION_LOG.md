@@ -125,3 +125,7 @@
 |User Requirement B · PO-004F-07|Mac downtime|Independent mobile runtime|Start private cloud preparation|Test continuity|Local only|Research and synthetic implementation|More maintenance|Preparation approved|
 |User Requirement C|Hosting evaluation|Free-first|USD 0 recurring target|Avoid billing surprises|Paid service|No auto-upgrade|Capacity uncertain|Required|
 |User Requirement H|Private records at risk|Control publication and cost|Separate approval before provisioning, registration and migration|Minimize exposure|Automatic deployment|Authorization gate|Extra review|Required|
+|Architect Recommendation D|Hosting shortlist|Durable free compute|Evaluate OCI A1 Singapore|Persistent disk and headroom|Google e2-micro or Mac|Console verification required|Capacity and idle risk|Candidate only|
+|Architect Recommendation E|Local trust boundary|Private mobile access|Overlay HTTPS plus owner login|Two checks|Public ingress|Restrict devices|Overlay dependency|Proposed|
+|Engineering Decision G|Shared budget|Prevent double reads|Keep Mac sole owner and fence preview|No distributed coordination|Active-active|No cloud reads|Backfill still Mac-dependent|Implemented policy|
+|Open Question|Before signup|Confirm cost and OAuth|Defer region, provider, authorization and transfer selection|No tenant evidence|Remain local|No cost incurred|Live gate pending|Open|
