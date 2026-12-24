@@ -36,6 +36,8 @@ export default function Center(){
  }
  if(!s||!c)return <section className="card" role="status">{msg||'Đang tải trung tâm đồng bộ…'}</section>
  const h=c.history,running=['scanning','backfilling'].includes(h.state),resumable=['paused','partial'].includes(h.state)
+ const historyState=running&&s.budget_release?'Chờ ngân sách nền':
+  running&&h.continuous&&h.calls>=h.cap&&h.renew_ms&&h.renew_ms>Date.now()?'Chờ đợt tiếp theo':stages[h.state]||h.state
  const time=(n:number)=>n?new Date(n).toLocaleString('vi-VN',{timeZone:s.zone}):'—'
  const selected=c.metrics[sport]?sport:Object.keys(c.metrics)[0]
  return <div id="sync-center" className="stack centerR"><h2><Database/> Trung tâm đồng bộ</h2><SyncNow settings/>
@@ -46,9 +48,9 @@ export default function Center(){
  <p>Tạm dừng tự động chỉ dừng dò hoạt động mới. Công việc lịch sử và bổ sung đã xếp hàng được quản lý riêng.</p>
  <details><summary>Lỗi gần đây · {s.errors.length}</summary>{s.errors.map((e,i)=><p key={i}>{time(e.at)} · {e.method} · {e.http===200?'Phản hồi không lưu được':e.http||'Mất kết nối'}</p>)}</details></section>
  <section className="card stack"><h2><CalendarRange/> Lịch sử COROS</h2>
- <div><b>{c.coros.count} buổi</b> · {c.coros.first||'—'} → {c.coros.last||'—'}<p>{stages[h.state]||h.state} · {h.scanned.length} khoảng đã quét · {h.todo.length} đang chờ · {h.failed.length+h.truncated.length} chưa giải quyết</p></div>
+ <div><b>{c.coros.count} buổi</b> · {c.coros.first||'—'} → {c.coros.last||'—'}<p>{h.scanned.length} khoảng đã quét · {h.todo.length} đang chờ · {h.failed.length+h.truncated.length} chưa giải quyết</p></div>
  <div className="initialSync"><b>Tải ban đầu · {h.requested?.join(' → ')||'Chưa chọn khoảng'}</b>
- <p role="status">{running&&s.budget_release?'Chờ ngân sách nền':stages[h.state]||h.state}{running&&h.continuous?' · Tự tiếp tục':''}</p>
+ <p role="status">{historyState} · {h.calls} lượt quét{running&&h.continuous?' · Tự tiếp tục':''}</p>
  {running&&s.history_after!=null&&s.history_after>Date.now()&&<p>Sớm nhất từ {time(s.history_after)} · {s.zone}. Còn phụ thuộc kết nối và tác vụ ưu tiên.</p>}
  <p>Tiến độ gần nhất trong đợt này · {time(h.last_progress||0)}</p>
  <p>Hoạt động phát hiện qua các lượt quét · {h.observations??(h.calls?'—':0)} · Lưu mới {h.new_records??(h.calls?'—':0)}</p>

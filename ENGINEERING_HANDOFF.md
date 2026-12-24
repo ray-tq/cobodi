@@ -82,3 +82,11 @@ Revision 02 Architect Review. Zero-budget release time corrected
 Changed ENGINEERING_HANDOFF.md, backend/sync.py, docs/004F_R02.md, tests/test_sync.py plus status, decisions, handoff and manifest. Validation: 17 targeted sync cases passed after correction. See exact head CI. Decision: A disabled allowance has no predicted opening time.
 
 Remaining and next action: Preserve live queue and await Architect Review of PR 4
+
+## Checkpoint R02-UI · 2026-12-24 05:55 UTC · parent 2e00b91
+
+Revision 02 Architect Review. Single history status and scan attempt count
+
+Changed docs/004F_R02.md, web/app/center.tsx plus status, decisions, handoff and manifest. Validation: Mac regression 145 passed, build and three waiting-state panels verified. Decision: Show current eligibility instead of competing scan labels.
+
+Remaining and next action: Await live history capacity and independent mobile review. Leave PR 4 open
