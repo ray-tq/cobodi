@@ -24,21 +24,14 @@ def require(test):
         raise Failure("invalid_data")
 
 
-def number(value):
-    if value is not None:
-        require(type(value) in (float,int) and math.isfinite(value) and 0<=value<1e12)
-    return value
+from . import contract
+number=contract.numeric
+seconds=contract.clock
 
 
 def epoch(value):
     require(type(value) is int and 10**9<=value<10**10)
     return value
-
-
-def seconds(clock):
-    parts = list(map(int,clock.split(":")))
-    require(len(parts) in (2,3) and all(0<=n<60 for n in parts[1:]))
-    return sum(v*60**i for i,v in enumerate(reversed(parts)))
 
 
 def field(text,key):
@@ -47,7 +40,7 @@ def field(text,key):
     return match[1]
 
 
-def measures(text,sport):
+def measures(text,sport,operation=None):
     out,units = {},{}
     def read(key,label,unit,scale=1):
         m = re.search(r"(?i)(?:^|[\n|•,;])\s*[* -]*(?:"+label+r")\s*[:=]\s*[* ]*(\d+(?:\.\d+)?)\s*("+unit+r")(?![\w/])",text)
@@ -63,17 +56,20 @@ def measures(text,sport):
     read("speed_m_s","(?:average |avg\\.? )?speed","km/h",1/3.6)
     if "speed_m_s" not in out:
         read("speed_m_s","(?:average |avg\\.? )?speed","m/s")
+    read("gain_m","elevation gain / loss","m")
     if sport in (100,102):
         read("cadence_spm","(?:average |avg\\.? )?cadence","spm")
-        m = re.search(r"(?i)\b(?:average |avg\.? )?pace\s*[:=]\s*(\d+:\d\d)\s*/km\b",text)
+        m = re.search(r"(?im)(?:^|[|•,;])\s*(?:average |avg\.? )?pace\s*[:=]\s*(\d+:\d\d)\s*/km\b",text)
         if m:
             out["pace_s_km"]=seconds(m[1])
             units["pace_s_km"]="/km"
     for key,label in [("duration_s","duration"),("moving_s","moving time"),("workout_s","workout (?:time|duration)")]:
-        m = re.search(r"(?i)\b"+label+r"\s*[:=]\s*(\d+:\d\d:\d\d)\b",text)
+        m = re.search(r"(?im)(?:^|[|•,;])\s*"+label+r"\s*[:=]\s*((?:\d+:)?\d+:\d\d(?:\.\d+)?)(?=\s*(?:$|[|•,;]))",text)
         if m:
+            if m[1].count(":")==1 and not (sport==100 and operation==SUMMARY and key=="workout_s"):
+                continue
             out[key]=seconds(m[1])
-            units[key]="h:m:s"
+            units[key]="h:m:s" if m[1].count(":")==2 else "m:s"
     out["units"]=json.dumps(units,sort_keys=True)
     return out
 
@@ -154,6 +150,14 @@ class Ingest(Scope):
         digest = sha256(json.dumps(row,sort_keys=True).encode()).hexdigest()
         if old and old[2]==digest:
             return old[0]
+        if old:
+            # v7 previously serialized integral clocks as JSON integers. Compare
+            # normalized values before consuming a revision and another read budget.
+            fields=("distance_m","duration_s","elapsed_s","pace_s_km","speed_m_s","start_s","end_s","source_day","units")
+            prior=self.one("SELECT "+",".join(fields)+" FROM activity_revisions"+WHERE+
+                           " AND activity_id=? AND revision=?",old[0],old[1])
+            if old[3]==sport and prior and tuple(prior)==tuple(row.get(k) for k in fields):
+                return old[0]
         stamp = now()
         if old:
             require(old[3:]==(sport,row["start_s"]))
@@ -208,7 +212,11 @@ class Ingest(Scope):
                 for key,expected in (("labelId",label),("sportType",str(sport))):
                     if re.search(r"(?i)\b"+key+r"\b",data):
                         require(field(data,key)==expected)
-                vals = measures(data,sport)
+                vals = measures(data,sport,name)
+                if name==SUMMARY:
+                    units=json.loads(vals["units"])
+                    units["summary_v2"]=contract.summary(data,sport)
+                    vals["units"]=json.dumps(units,sort_keys=True)
                 duration=vals.pop("duration_s",None)
                 if duration is not None and "workout_s" not in vals:
                     vals["workout_s"]=duration
@@ -216,7 +224,7 @@ class Ingest(Scope):
                     units["workout_s"]=units.pop("duration_s")
                     vals["units"]=json.dumps(units,sort_keys=True)
                 require(len(vals)>1 or any(v is not None for v in samples.values()))
-                vals["units"]=json.dumps({k:v for k,v in json.loads(vals["units"]).items() if k in vals},sort_keys=True)
+                vals["units"]=json.dumps({k:v for k,v in json.loads(vals["units"]).items() if k in vals or k=="summary_v2"},sort_keys=True)
                 table = "activity_summaries" if name==SUMMARY else "activity_details"
                 self.db.execute("DELETE FROM "+table+WHERE+" AND activity_id=? AND revision=?",(*self.key,aid,rev))
                 if name==DETAIL:
@@ -239,6 +247,8 @@ class Ingest(Scope):
             self.lap_stage="groups"
             groups=data["lapGroups"]
             require(isinstance(groups,list) and 0<len(groups)<=512)
+            evidence=self.one("SELECT distance_m,pace_s_km FROM activity_summaries"+WHERE+" AND activity_id=? AND revision=?",aid,rev)
+            verified=contract.running_contract(groups,sport,*(evidence or (None,None)))
             self.db.execute("DELETE FROM lap_groups"+WHERE+" AND activity_id=? AND revision=?",(*self.key,aid,rev))
             count=0
             unindexed=False
@@ -250,14 +260,12 @@ class Ingest(Scope):
                     continue
                 self.lap_stage="rows"
                 require(isinstance(group.get("laps"),list))
-                leaves=[]
-                for entry in group["laps"]:
-                    leaves.extend(entry if isinstance(entry,list) else [entry])
+                leaves=list(contract.flatten(group["laps"]))
                 require(len(leaves)<=20000)
                 self.add("lap_groups",**link,group_no=i,request_id=rid)
                 last=start
                 seen={}
-                for lap in leaves:
+                for ordinal,lap in enumerate(leaves):
                     require(isinstance(lap,dict))
                     if lap.get("isTotal") is True or lap.get("type") in ("total","summary"):
                         continue
@@ -286,6 +294,18 @@ class Ingest(Scope):
                     for key,unit,target,scale in [("distance","km","meters",1000),("distance","m","meters",1),("distance","cm","meters",.01),("time","s","seconds",1),("time","ms","seconds",.001)]:
                         if lap.get(key) is not None and lap.get(key+"Unit")==unit:
                             extra[target]=number(lap[key])*scale
+                    extra.update(ordinal=ordinal,step=contract.step(lap),aggregate=verified and i==1,
+                                 uncertain_total=not verified and group.get("type")==-1 and len(leaves)==1)
+                    for k,v in [('groupType',group.get('type')),('mode',lap.get('mode'))]:
+                        if type(v) is int:
+                            extra[k]=v
+                    if verified:
+                        extra.update(meters=number(lap["distance"])/100,seconds=number(lap["time"]),contract="road-paired-v1")
+                        pace=number(lap.get("avgPace"))
+                        if pace and extra['meters'] and abs(1000*extra['seconds']/extra['meters']-pace)<=1:
+                            extra['pace']=pace
+                    elif sport in (100,102) and lap.get('paceUnit')=='s/km':
+                        extra['pace']=number(lap.get('avgPace')) or None
                     self.add("activity_laps",**link,group_no=i,lap_no=index,start_s=a,end_s=b,
                         source_distance=number(lap.get("distance")),source_time=number(lap.get("time")),
                         source_hr=number(lap.get("avgHr")),source_pace=number(lap.get("avgPace")),extension=json.dumps(extra))
@@ -293,7 +313,8 @@ class Ingest(Scope):
             if unindexed:
                 finding("unindexed_lap_omitted")
             self.db.execute("UPDATE activities SET lap_state='partial',updated_ms=?"+WHERE+" AND activity_id=?",(now(),*self.key,aid))
-            finding("lap_source_units_unverified")
+            if not verified:
+                finding("lap_source_units_unverified")
             return
         require(isinstance(data,str))
         from .indicators import assessment, personal, hourly

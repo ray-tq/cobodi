@@ -1,0 +1,37 @@
+# 004E · Sports Intelligence Readiness Gate
+
+Personal Alpha only. These minima are data sufficiency checks for the stated operation, not physiological thresholds. A single observation supports display only. Two observations allow a difference, not a reliable trend. Where no approved method defines an adequate sample, keep the capability gated. The live check had limited recent coverage. The seven-tool contract establishes no provider-wide absence. Gaps below are observations or adapter limits unless explicitly stated.
+
+|Capability and status|History and minimum rationale|Verified inputs|Gaps, calculation and validation needed|Next action|
+|---|---|---|---|---|
+|Basic activity analytics · READY WITH LIMITATIONS|One eligible record for a count, one known value per displayed sum|Local dates, scoped observations, run splits, activity seconds|Weighted fixtures and UI checked. History gaps, unit ambiguity outside paired road group|Show paired counts and partial labels|
+|Historical trends · INSUFFICIENT DATA|At least two completely scanned equal periods per sport to compare|Window checkpoints and local week/month reducers|No complete baseline. Unsynced days cannot be treated as rest|Resolve gaps and compare source totals|
+|Running assessment · INSUFFICIENT DATA|Repeated comparable runs in at least two windows to separate session variation from period change|Distance, pace and HR on supported runs|Workload, terrain, effort and representative history incomplete. No approved inference method|Validate intensity and comparability first|
+|Individual intensity profile · NOT IMPLEMENTED|At least one valid dated threshold assessment per sport and subsequent independent observations for calibration|Session HR and pace|No validated threshold source, tests or zones. Averages cannot establish thresholds|Agree threshold protocol before modeling|
+|Training load · PENDING VALIDATION|One session for display. Complete matched provider periods for trend and daily reconciliation|Session load label and dated EvoLab fixture|Provider estimate scale and aggregation across sports unverified|Reconcile provider daily series separately|
+|Recovery · INSUFFICIENT DATA|One aligned recovery series per displayed session, repeated comparable sessions for a baseline|Offset HR samples|Post-exercise HR is not sleep or readiness. Daily adapter and gaps need validation|Confirm time origins and recovery context|
+|Race performance · PENDING VALIDATION|One confirmed event with positive verified distance and elapsed duration, independent result for comparison|Manual race tag, watch interval, synthetic elapsed pace|No official-result linkage or finish-time validation|Compare a confirmed event without overwriting watch time|
+|Long-run progression · INSUFFICIENT DATA|Two explicit long runs for a difference, more periods before trend inference|Manual intent, dated distance series|No labeled longitudinal benchmark|Confirm long runs and coverage|
+|HR drift and aerobic decoupling · NOT IMPLEMENTED|At least two comparable steady segments with aligned HR and output samples, interval quality rules required|Lap means only for validated cases|No verified continuous in-session stream or approved pairing method|Audit sampling and gap rejection|
+|Running power · INSUFFICIENT DATA|One valid watt observation for display, repeated duration-matched samples with device provenance for comparison|Explicit average W fields|Sparse observations, no device calibration or power curve|Validate units and source comparability|
+|Trail intelligence · INSUFFICIENT DATA|Multiple comparable elevation and terrain profiles across periods|Trail code and gain parser|No verified route, grade series or terrain adjustment|Verify ascent and trail splits independently|
+|Swimming intelligence · PENDING VALIDATION|At least one independently reconciled swim per pool or open-water variant, repeated lengths for pace comparisons|Swim code, explicit metres and time|Lap group semantics, rests, stroke and SWOLF not validated|Obtain consented pool reference and check lengths|
+|Strength and Core · NOT IMPLEMENTED|One labeled set with movement, load or hold and repetitions, repeated comparable movements for progression|Distinct taxonomy and elapsed observations|No exercise-level adapter. Time alone cannot imply load|Define per-exercise contract|
+|Goal feasibility and adaptation · NOT IMPLEMENTED|A confirmed goal and constraints, representative baseline, feedback cycle and validated prerequisites above|User intent history and limited summaries|No feasibility, safety validation or planning engine. No approved sample threshold|Separate architecture and owner approval|
+
+## Athlete Assessment input contract · v1.0 · specification only
+
+A local snapshot requires contract version, opaque subject, connection generation, sport, IANA zone, as-of instant, inclusive requested dates, scanned windows, gaps, eligible and excluded counts and consent state. Scope every input by subject and authorized connection. No multi-user login or cloud transport is implied.
+
+Every datum carries a typed value or null, canonical unit, semantic name, time basis, observation interval, recorded and retrieved instants, effective and expiry dates when known, provenance (provider operation, revision, source field, parser version or user event), kind (observed, estimated, target, user-reported, derived or missing), quality state, freshness and applicable denominator. Derived values require a formula version and parent references. Unknown freshness stays unknown. Use only evidence available at the cutoff. Preserve conflicting observations separately and block inference on ambiguous units, identity, incomplete prerequisites or stale data without a validated freshness rule.
+
+|Input family|Required separation|
+|---|---|
+|History and personal records|Eligible activity revisions and provider PR dates with sport, verified units, completeness, workout edits and duplicates|
+|Race evidence|Actual result and evidence source, watch elapsed interval and provider prediction in separate fields. A target is never a result|
+|Fitness and intensity|Provider fitness estimates, threshold pace and threshold HR by sport, dated test and method|
+|Load, recovery and body|Session vs daily estimates, HR sample timing, sleep, soreness, recovery observations, optional body measurements with explicit source and units|
+|Goals and availability|Fixed deadline or open horizon, preferred sport, target, weekly availability, time slots, equipment and constraints|
+|Feedback and safety|User report date, effort, adherence context, explicit restrictions, uncertainty, exclusions and stop conditions. Missing feedback is not evidence of safety|
+
+Future scope preserves detailed workout prescription, proactive evidence discovery and constraint-aware planning. Skill-first, Free-first, optional multi-provider BYOK AI, COROS-first with manual imports, future isolation by user. No automated prescriptions or Phase 2 execution.

@@ -1,34 +1,71 @@
-# CB-001-004D-GIT · Closure & COROS macOS Activation Review
+# CB-001-004E V2 · Personal Alpha
 
-Updated 2026-12-24 03:49 UTC · Repository closed · Independent Mac activation verified · Await Architect Review
+## Final Architect Review & Sports Intelligence Readiness Gate · 2026-12-24 04:32 UTC
 
-## Approved baseline
+Conditional for Personal Alpha only. Stages 0–5 implemented through 9567beb628db4bcb539026915594f0b3444e7854. Branch feature/CB-001-004E-v2, [PR #3](https://github.com/ray-tq/cobodi/pull/3), [checks for the current PR head](https://github.com/ray-tq/cobodi/pull/3/checks). Require matching green checks before merge. Review-only changes since implementation cover this handoff, project status, decisions, limitations, findings pointer, canonical register and export manifest.
 
-[PR #1](https://github.com/ray-tq/cobodi/pull/1) merged into protected develop at [212710fbf8c2e408ac0d4951a476bd17788d4ba3](https://github.com/ray-tq/cobodi/commit/212710fbf8c2e408ac0d4951a476bd17788d4ba3). Reviewed head 1cae6b5 matched the approval exactly. [All three checks](https://github.com/ray-tq/cobodi/actions/runs/51359471514) passed including required validation. Merge tree identical to reviewed head. Local develop matched remote, protection verified, main unchanged. [Post-merge CI](https://github.com/ray-tq/cobodi/actions/runs/51363403840).
+- A · PR #2 closed the previous checkpoint. R02 cards, detail, optional intent and separate Race elapsed presentation shipped on the branch. Visual approval pending.
+- B · [Metric contract](docs/METRICS.md) and bounded private road comparison support paired splits and a separate total. No inferred step names. Other units, sport variants and effort terminology remain limited.
+- C · [Sync review](docs/SYNC_REVIEW.md) covers bounded history, manual and adaptive observation, restart, deduplication and retry controls. No complete history, natural refresh or new-event latency claim.
+- D · [Analytics](docs/ANALYTICS.md) covers paired denominators, local calendar and missing values. Recap export exercised. Broader source comparisons pending.
+- E · Clean Mac ARM64 archive, Python 3.11, fitdecode 0.11.0, SQLite 3.55.0, 138/138 tests in 62.842 s. Build, TypeScript and Chromium smoke passed including eight routes, keyboard, 320/768/1440 widths, pagination, history controls and PNG. Synthetic detection and storage share a timestamp. From storage to enrichment, calculation and render acknowledgement measured 16, 4588 and 4632 ms respectively. Live read-only UI checks passed separately. Database integrity OK, no foreign key violations. No schema migration. See [rollback limitations](docs/KNOWN_LIMITATIONS.md). No new registration, provider writes or live AI calls. Keep raw data, logs, screenshots and backups private. Verify publication checks on each revision.
+- F · [Readiness and assessment v1](docs/READINESS.md) reviewed across 14 capabilities. Only basic observed analytics ready with limitations.
 
-Implementation 23f4de5 retains SQLite v7, loopback, Free Mode, read-only provider controls and approved R02. Closure branch `feature/CB-001-004D-GIT-closure` updates this handoff, project status, decisions, limitations and the reviewed manifest only. No migration. See [decisions](docs/DECISION_LOG.md) for PO-GIT-01, PO-COROS-01, PO-DATA-01 and PO-LICENSE-01. License deferred.
+[Finding reconciliation](docs/REVIEW_FINDINGS.md) supersedes stage 5 placeholders. Architect Clarification 01 supplies reconstructed RV-094–122. RV-123–137 retain approved task wording. Historical test counts are reported evidence. Clean engineering rerun is separate from independent replication.
 
-## Independent OAuth client activation · [PR #2](https://github.com/ray-tq/cobodi/pull/2)
+Stop here. Architect to review remaining findings, visual fidelity and capability limits. Product Owner to decide acceptance and merge separately. No automatic Phase 2.
 
-The owner superseded the unavailable reuse path with a single independent public client approval. Registration succeeded once. Do not register again. The historical registration helper quarantined the response. Separate validation used public discovery and the runtime existing_client contract, including its default code response type and exact previously approved authorization scope. The client was activated locally. Original loopback callback, state and S256 retained.
+## Earlier stage records
 
-Live checks passed for browser consent, provider-reported scopes, verified MCP access, Keychain-backed restart persistence and matching active local connection. Automatic reconciliation stored recent COROS records and summaries. A manual recent read after restart completed without duplicate insertion. Detail and lap reads persisted with partial coverage. No history backfill, provider writes, Windows transfer or revocation. Auto Sync enabled while running. Windows operation remains unverified.
 
-Local Chromium checks passed for overview, feed, detail, R02 calendar, sync center, connection and sync controls. No live screenshots published. Only aggregate pass/fail findings belong here. No new application code, migrations or change to the tool allowlist.
+PR #2 merged into protected develop at 53fb9faa067b45253274eb948532a9184967571c after exact head 9679974 and [3 checks](https://github.com/ray-tq/cobodi/actions/runs/51503774909) passed. Identical tree verified. 004D-GIT closed. Main unchanged. Branch feature/CB-001-004E-v2. Use git log -1 for current SHA and [branch PR](https://github.com/ray-tq/cobodi/pulls?q=head%3Afeature%2FCB-001-004E-v2) for current checks. Do not merge or start Phase 2 without approval.
 
-Next: Architect Review of [limitations](docs/KNOWN_LIMITATIONS.md) and the documentation PR. Keep 004E, RV-097/RV-107 E2E, full brand rollout and [future requirements](docs/PRD.md) deferred.
+Read latest entry first. Follow AGENTS.md. Keep the persistent profile separate from demo and fixtures. SQLite v7, AI off. No new provider permissions, registration, writes or unrestricted history. Preserve existing Mac and Windows sessions.
 
-## Acceptance and evidence
+## Stage 0 · 2026-12-24 04:07 UTC · parent 53fb9fa
 
-|Source|Result and scope|
-|---|---|
-|Reported by Windows handoff|128 baseline tests plus three portability tests passed (131 total), production build passed. No local Windows rerun on Mac.|
-|Tested on macOS 26.6.2 ARM64|131/131 offline tests passed in 68.305 s with local socket binding allowed. Setup, pip check, production export, TypeScript and platform smoke passed. Native Python 3.11.18, SQLite 3.55.0 with serialize/deserialize, Node 24.21.0 and npm 11.19.0 used a session-local PATH. See [Mac setup](docs/MACOS.md).|
-|Tested UI|Loopback demo 8766 returned schema 7, live AI off and 13 synthetic activities. Overview, feed, detail, calendar, R02 preview, social recap, sync center and protection rendered. Chromium passed at 320/768/1440 and exported 1080-wide PNGs at heights 1080/1350/1920. System Chrome timed out capturing a screenshot. Use lockfile Chromium with BROWSER_CHANNEL unset. Eight screenshots remain private. [Reproducible browser checks](web/activity-smoke.mjs) use additional fixture data.|
-|Tested storage|A disposable login Keychain entry and temporary Vault passed encrypted write and fresh-process retrieval. Modified ciphertext and missing key failed closed. Deletion verified. No production vault access.|
-|Tested recovery|Synthetic encrypted same-owner restore, rollback and restart passed. Wrong owner and tampering rejected. Separate [portable archive](tests/test_portability.py) allowed reads and denied overwrite, sync writes and OAuth callback. No credential transfer, owner restore, physical cross-host transfer or continuous sync.|
-|Independently verified on GitHub|[Implementation run 51316111016](https://github.com/ray-tq/cobodi/actions/runs/51316111016) passed Windows validation and Ubuntu/macOS portability. See [PR checks](https://github.com/ray-tq/cobodi/pull/1/checks) for the current documentation head. CI uses mocks for Keychain.|
+Approved baseline verified and Mac runtime healthy.
 
-## Publication
+Changed docs/ROADMAP.md plus status, decisions, handoff and manifest. Validation: SQLite integrity ok, schema 7, verified connection and automatic reconciliation, no migration. Decision: Start 004E from protected develop on a dedicated branch.
 
-Keep private evidence, provider data and credentials outside Git. Review staged content, normalized export and CI under [the protocol](AGENTS.md). See the closure PR for the exact documentation revision and checks.
+Remaining and next action: Audit provider units and historical evidence before projection.
+
+## Stage 1 · 2026-12-24 04:13 UTC · parent 5d87ec6
+
+Scoped road lap normalization, summary extensions and field quality added.
+
+Changed backend/contract.py, backend/ingest.py, backend/quality.py, backend/readmodel.py, docs/METRICS.md, tests/test_contract.py, tests/test_revision2.py, web/app/center.tsx plus status, decisions, handoff and manifest. Validation: 29 synthetic contract, typed, revision and projection cases passed. No migration. Decision: Require paired group arithmetic and independent summary agreement. Classify unsupported import adapters separately.
+
+Remaining and next action: Validate bounded sync and reproject private evidence. Numeric step codes and other sport units remain open.
+
+## Stage 2 · 2026-12-24 04:15 UTC · parent 7d1d9c3
+
+Historical batches retain remaining essential enrichment and skip persisted layers on retry.
+
+Changed backend/history.py, backend/sync.py, docs/SYNC_REVIEW.md plus status, decisions, handoff and manifest. Validation: 31 synthetic sync/history/revision tests passed. Encrypted snapshot verified before atomic local reprocessing. One bounded live window verified. SQLite v7 unchanged. Decision: Keep v7 wire priorities and per-session validation. No additional provider tools.
+
+Remaining and next action: Implement context-aware R02 cards, classification and details. Keep session expiry and new-event latency open.
+
+## Stage 3 · 2026-12-24 04:21 UTC · parent 187252a
+
+Default R02, sport cards, six detail areas, metric icons, local workout edit history and race context implemented.
+
+Changed backend/app.py, backend/readmodel.py, backend/workouts.py, docs/BRAND_GUIDELINES.md, tests/test_workouts.py, web/app/center.tsx, web/app/experience.tsx, web/app/metrics.tsx, web/app/preview.css, web/app/preview.tsx, web/smoke.mjs plus status, decisions, handoff and manifest. Validation: Build, TypeScript, 5 app and workout tests, synthetic browser smoke including race reload and three PNG sizes, local live UI at three widths passed. Decision: Keep user annotations under owner preferences keyed by source and connection. Preserve null versus Other and never substitute moving time for race elapsed.
+
+Remaining and next action: Validate analytics by time basis. Numeric lap modes remain neutral. No GPS or unsupported coaching.
+
+## Stage 4 · 2026-12-24 04:23 UTC · parent 97e5852
+
+Separate time cohorts, paired pace, long-run series and typed revision equality verified.
+
+Changed backend/contract.py, backend/ingest.py, backend/readmodel.py, docs/ANALYTICS.md, tests/test_analytics.py, web/app/experience.tsx, web/app/metrics.tsx plus status, decisions, handoff and manifest. Validation: 26 analytics, contract, history, workout and projection tests passed. Live reference matched within documented scope. Decision: Retain revision history, reject ambiguous totals from individual display, use measured paired times for aggregate pace.
+
+Remaining and next action: Complete readiness matrix and clean validation. Full history, step labels and adjusted versus effort semantics remain open.
+
+## Stage 5 · 2026-12-24 04:26 UTC · parent def0179
+
+Fourteen capability reviews, assessment input v1, findings register and budget-preserving selected priority implemented.
+
+Changed README.md, backend/history.py, backend/sync.py, docs/ARCHITECTURE.md, docs/DECISION_LOG.md, docs/FINDINGS.md, docs/KNOWN_LIMITATIONS.md, docs/READINESS.md, docs/SYNC_REVIEW.md, foundation/typed.py, tests/test_workouts.py, web/app/experience.tsx plus status, decisions, handoff and manifest. Validation: Stage 4 clean install 137 tests passed. Priority follow-up 45 targeted cases passed. No schema migration. Decision: Limit positive readiness to scoped observed analytics and keep private evidence local.
+
+Remaining and next action: Recheck clean regression and CI, then await Final Architect Review. See docs/READINESS.md and docs/FINDINGS.md. Do not enable Phase 2.

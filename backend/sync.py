@@ -141,6 +141,7 @@ class Session(ActivityReader):
             repo.historical=True
             ids=fetch(LIST,window=self.window)
             pending=[aid for aid in ids if repo.one("SELECT summary_state FROM activities"+WHERE+" AND activity_id=?",aid)[0]=="detected"]
+            self.history_pending=pending
             if pending:
                 aid=max(pending,key=lambda a:repo.activity(a)[4])
                 self.target=aid
@@ -191,6 +192,10 @@ class Session(ActivityReader):
                         " AND expected_sport=? AND abs(expected_ms-?)<=?",(*repo.key,sport,end*1000,30*MIN))
             return {}
         for tool in (SUMMARY,DETAIL,LAP):
+            if self.priority==3:
+                done=repo.one("SELECT summary_state,detail_state,lap_state FROM activities"+WHERE+" AND activity_id=?",self.target)
+                if done[(SUMMARY,DETAIL,LAP).index(tool)] in ("persisted","partial","complete"):
+                    continue
             if self.priority==2:
                 # No extra session and no automatic replay of a committed LIST.
                 if (self.service.spent(repo)>=self.service.budget or
@@ -534,6 +539,24 @@ def install(app,store,conn):
     @app.post("/api/v1/sync/recent",status_code=202)
     def recent(request:Request):
         return sync.manual(request.headers.get("Idempotency-Key"))
+
+    @app.post("/api/v1/sync/prioritize/{aid}")
+    def prioritize(aid:str):
+        # Reorder existing essential work only. Never create a tool request
+        # on navigation, bypass retry delays or change budget accounting.
+        with closing(store.connect()) as db,db:
+            db.execute("BEGIN IMMEDIATE")
+            r=sync.current(db)
+            if not r:
+                raise HTTPException(409,"connection")
+            row=r.one("SELECT revision FROM activities"+WHERE+" AND activity_id=?",aid)
+            if not row:
+                raise HTTPException(404,"activity")
+            changed=db.execute("UPDATE sync_jobs SET trigger_kind='selected'"+WHERE+
+                " AND job_key=? AND priority=3 AND status='queued'",(*r.key,f"enrich/{aid}/{row[0]}")).rowcount
+        if changed:
+            sync.wake.set()
+        return {"promoted":bool(changed)}
 
     @app.post("/api/v1/sync/foreground")
     def foreground(online:bool=False):

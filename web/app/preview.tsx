@@ -2,12 +2,11 @@
 import {useEffect,useRef,useState} from 'react'
 import {Glyph,paths,paint} from './activity-icons'
 import {sports} from './sports'
-type A={source:string;start:number;hr:number|null;speed:number|null;pace:number|null;gain:number|null;laps:string;id:string;day:string;sport:string;title:string;icon:string;meters:number|null;seconds:number|null;candidate:boolean}
+import {Context,primary,Readings,workouts,km as distance,time as duration} from './metrics'
+type A=Context & {source:string;start:number;hr:number|null;speed:number|null;pace:number|null;gain:number|null;laps:string;id:string;day:string;sport:string;title:string;icon:string;meters:number|null;seconds:number|null;candidate:boolean}
 type Totals={count:number;days:number;seconds:number|null;missing_time:number;ambiguous:number;sports:Record<string,{count:number;meters:number|null;gain:number|null}>}
 type Period={today:string;week:Totals;recent:A[];load:{source_day:string;short_load:number|null;long_load:number|null}|null;first:string;last:string;days:{day:string;items:A[];state:string}[];weeks:Record<string,Totals>;totals:Totals;zone:string;coverage:{pending:boolean;last_update:number|null;history:{state:string;scanned:string[][];checkpoint?:number}}}
 const fmt=(s:string)=>s.split('-').reverse().join('/')
-const distance=(n:number|null)=>n==null?'—':(n/1000).toFixed(2)+' km'
-const duration=(n:number|null)=>n==null?'—':Math.round(n/60)+' phút'
 const labels:Record<string,string>={no_record:'Không có bản ghi',unscanned:'Chưa quét',partial:'Chưa đủ',pending:'Đang chờ',recorded:'Đã ghi nhận',unresolved:'Nghi trùng'}
 const names:Record<string,string>={...sports,race:'Thi đấu',recovery:'Phục hồi'}
 function move(s:string,n:number){
@@ -85,21 +84,13 @@ function Recap({p,month}:{p:Period;month:boolean}){
  <button className="btn" onClick={()=>{const a=document.createElement('a');a.download='COBODI-'+p.first+'.png';a.href=canvas.current!.toDataURL('image/png');a.click()}}>Tải PNG</button></div>
  <canvas ref={canvas} width={1080} height={height} role="img" aria-label={'Recap · '+quality(p)}/></section>
 }
-function ActivityCard({a,zone}:{a:A;zone:string}){
+export function ActivityCard({a,zone}:{a:A;zone:string}){
  const clock=new Date(a.start*1000).toLocaleTimeString('vi-VN',{timeZone:zone,hour:'2-digit',minute:'2-digit'})
- const strength=['strength','core'].includes(a.sport)
- const main=strength||a.meters==null?duration(a.seconds):distance(a.meters)
- const stats:string[]=[]
- if(!strength&&a.meters!=null&&a.seconds!=null)stats.push(duration(a.seconds))
- if(a.pace!=null&&['road','trail'].includes(a.sport))stats.push(Math.floor(a.pace/60)+':'+String(Math.floor(a.pace%60)).padStart(2,'0')+' /km')
- if(a.gain!=null)stats.push('↑ '+a.gain+' m')
- if(a.hr!=null)stats.push(a.hr+' bpm')
- if(a.sport==='cycling'&&a.speed!=null)stats.push((a.speed*3.6).toFixed(1)+' km/h')
- if(a.sport==='swim'&&a.laps==='partial')stats.push('Có vòng bơi')
- if(strength)stats.push('Chưa rõ số hiệp')
+ const intent=a.workout_type&&workouts[a.workout_type]
+ const stats=[a.hr!=null?a.hr+' bpm':'',a.gain!=null?'↑ '+a.gain+' m':'',a.load!=null?'Tải '+a.load:''].filter(Boolean)
  return <a className="sportCard sessionR" href={'/training/#'+a.id}>
- <div><Glyph kind={a.icon} size={48}/><div><b>{a.title}</b><small>{fmt(a.day)} · {clock}</small></div><span>↗</span></div>
- <strong>{main==='—'?'Chưa rõ thời lượng':main}</strong>
+ <div><Glyph kind={a.icon} size={48}/><div><b>{a.title}{intent?" · "+intent:""}</b><small>{fmt(a.day)} · {clock}</small></div><span>↗</span></div>
+ <Readings items={primary(a)}/>
  <p>{stats.join('   ·   ')||'Chưa đủ chỉ số bổ sung'}</p>
  <small>{a.source} {a.candidate?'· Nghi trùng, đã loại khỏi tổng':a.seconds==null?'· Thiếu thời lượng':''}</small></a>
 }
@@ -121,7 +112,7 @@ function Journal({zone,version}:{zone:string;version:string}){
  {feed&&feed.total>6&&<div className="row"><button disabled={!offset} onClick={()=>page(offset-6)}>← Trước</button><span>{offset+1}–{offset+feed.items.length} / {feed.total}</span><button disabled={offset+6>=feed.total} onClick={()=>page(offset+6)}>Tiếp →</button></div>}</section>
 }
 
-export default function Preview({version}:{version:string}){
+export default function Preview({version,part="all"}:{version:string;part?:"all"|"overview"|"calendar"}){
  const [mosaic,mode]=useState(false)
  const [p,set]=useState<Period>(),[month,switchMode]=useState(false),[anchor,go]=useState(''),[sport,choose]=useState(''),[selected,pick]=useState(''),[error,fail]=useState(false)
  useEffect(()=>{
@@ -135,7 +126,8 @@ export default function Preview({version}:{version:string}){
  const rows=days.flatMap(d=>d.items).reverse().filter(a=>!selected||a.day===selected)
  function jump(day:string){pick('');go(day)}
  return <div className="lab stack">
- <div className="row"><b>COBODI / REVISION 02 · CHỜ DUYỆT</b><a href="/training/">Thoát xem trước</a></div>
+ {part==="all"&&<a href="/training/">Về nhật ký</a>}
+ {part!=="calendar"&&<>
  <section className="overviewD stack healthR">
  <div className="row"><div><small>{fmt(p.today)} · {p.zone}</small><h2>Hôm nay</h2></div><a className="linkR" href="/settings/">Đồng bộ ↗</a></div>
  <div className="todayR"><article className="pulseD">
@@ -149,7 +141,9 @@ export default function Preview({version}:{version:string}){
  <div className="barsR">{Object.entries(p.week.sports).filter(([,s])=>s.count).map(([k,s])=><div key={k}><Glyph kind={k} size={24}/><span>{sports[k]}</span><i style={{width:(s.count/Math.max(1,p.week.count)*100)+'%'}}/><b>{s.count}</b></div>)}</div></div>
  <h2>Gần đây</h2><div className="cardsR">{p.recent.map(a=><ActivityCard key={a.id} a={a} zone={p.zone}/>)}{!p.recent.length&&<p>Chưa có hoạt động.</p>}</div>
  </section>
- <Journal version={version} zone={p.zone}/>
+ </>}
+ {part==="all"&&<Journal version={version} zone={p.zone}/>}
+ {part!=="overview"&&<>
  <section className={'card stack calendarR '+(mosaic?'mosaicR':'detailR')}><div className="row"><div><small>{fmt(p.first)} — {fmt(p.last)}</small><h2>Lịch hoạt động</h2></div><div className="segment">{['Tuần','Tháng'].map((s,i)=><button key={s} aria-pressed={month===!!i} onClick={()=>{switchMode(!!i);pick('')}}>{s}</button>)}</div></div>
  <div className="segment"><button aria-pressed={!mosaic} onClick={()=>mode(false)}>Chi tiết tập luyện</button><button aria-pressed={mosaic} onClick={()=>mode(true)}>Mosaic</button></div>
  <div className="periodR"><b>{v.count} buổi</b><span>{v.days} ngày tập</span><span>{duration(v.seconds)} đã ghi nhận</span></div>
@@ -164,8 +158,9 @@ export default function Preview({version}:{version:string}){
  {(!mosaic||selected)&&<div className="cardsR">{rows.slice(0,selected?rows.length:6).map(a=><ActivityCard key={a.id} a={a} zone={p.zone}/>)}{!rows.length&&<p>{selected?labels[days.find(d=>d.day===selected)?.state||'unscanned']:'Chưa có hoạt động trong kỳ.'}</p>}</div>}
  {!mosaic&&!selected&&rows.length>6&&<p>Hiển thị 6 buổi gần nhất. Chọn ngày để xem mọi buổi.</p>}</section>
  <section className="card navD"><h2>Không gian cá nhân</h2><a href="/training/"><Glyph kind="cardio"/>Nhật ký tập luyện <span>→</span></a><a href="/settings/"><Glyph kind="other"/>Kết nối và cài đặt <span>→</span></a></section>
- <Recap p={p} month={month}/>
+ <Recap p={p} month={month}/></>}
+ {part==="all"&&<>
  <section className="card stack"><h2>COBODI · Manrope</h2><div className="paletteD">{['85CED1','287A98','EAF7FA','F6FAFC','FFFFFF','163C50','607D90','FF806B'].map(c=><span key={c}><i style={{background:'#'+c}}/>#{c}</span>)}</div>
- <h2>Thư viện hoạt động</h2><div className="sheetD">{Object.keys(paths).map(k=><div key={k}><b>{names[k]} · {paths[k][0]}</b><div>{[16,24,32,48].map(s=><Glyph key={s} size={s} kind={k}/>)}</div></div>)}</div><p>13 nhóm · 16 / 24 / 32 / 48 px · Chữ Navy trên Aqua đạt AA. Phím Tab để di chuyển, Enter để chọn.</p></section>
+ <h2>Thư viện hoạt động</h2><div className="sheetD">{Object.keys(paths).map(k=><div key={k}><b>{names[k]} · {paths[k][0]}</b><div>{[16,24,32,48].map(s=><Glyph key={s} size={s} kind={k}/>)}</div></div>)}</div><p>13 nhóm · 16 / 24 / 32 / 48 px · Chữ Navy trên Aqua đạt AA. Phím Tab để di chuyển, Enter để chọn.</p></section></>}
  </div>
 }

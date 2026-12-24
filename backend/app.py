@@ -100,7 +100,7 @@ class Store:
 
     def read(self):
         with closing(self.connect()) as db:
-            row = db.execute("SELECT config FROM preferences WHERE owner=?", (OWNER,)).fetchone()
+            row = db.execute("SELECT json_remove(config,'$.workouts') FROM preferences WHERE owner=?", (OWNER,)).fetchone()
             return Preferences.model_validate_json(row[0]) if row else Preferences()
 
     def runtime(self):
@@ -183,7 +183,10 @@ def create_app(path=None):
     @app.put("/api/v1/settings")
     def update(settings: Preferences) -> Preferences:
         with closing(store.connect()) as db, db:
-            db.execute("INSERT OR REPLACE INTO preferences VALUES(?,?)", (OWNER,settings.model_dump_json()))
+            db.execute("""INSERT INTO preferences(owner,config) VALUES(?,?)
+                ON CONFLICT(owner) DO UPDATE SET config=CASE WHEN json_type(config,'$.workouts')='object'
+                THEN json_set(excluded.config,'$.workouts',json_extract(config,'$.workouts')) ELSE excluded.config END""",
+                (OWNER,settings.model_dump_json()))
         return settings
 
     @app.post("/api/v1/imports/{source}")

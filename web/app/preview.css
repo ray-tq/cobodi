@@ -41,3 +41,20 @@
 .lab .mosaicR .daysD button{border-radius:16px;min-height:84px;background:#f5fafc}.lab .mosaicR .daysD button:has(svg){background:#d9f5f6}.lab .mosaicR .daysD small{display:block}.linkR{text-decoration:underline}
 @media(max-width:900px){.cardsR{grid-template-columns:repeat(2,minmax(0,1fr))}.todayR{grid-template-columns:1fr}}
 @media(max-width:560px){.cardsR{grid-template-columns:1fr}.lab .mosaicR .daysD button{border-radius:7px}.lab .daysD svg{max-width:100%}.controlR label{width:100%}.lab .segment{flex-wrap:wrap}.lab .sessionR{width:100%}}
+
+/* Shared readings for activity cards and the expanded view. */
+.readings,.lab .sessionR>.readings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(124px,100%),1fr));width:100%;gap:14px 10px;margin:12px 0}
+.readings>div{min-width:0;overflow-wrap:anywhere}
+.readings small,.sessionR .readings small{display:flex;align-items:center;gap:5px;font-size:12px;color:#415971}
+.readings svg{color:#287a98;flex:none}
+.readings b{display:block;font-size:18px;letter-spacing:-.4px;color:#163c50;font-variant-numeric:tabular-nums}
+.metricHero{background:linear-gradient(118deg,#eaf7fa,#b9e6e7);border-radius:20px;padding:12px 18px;margin:18px 0}
+.metricHero b{font-size:clamp(21px,2.3vw,32px)}
+.intent{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:14px;font-size:14px;font-weight:700}
+.intent select{max-width:100%;padding:10px;background:white;border:1px solid #607d90;border-radius:12px}
+.effect{border-top:1px solid #cee5ea;padding-top:16px;margin-top:16px}
+.lapBars{display:grid;gap:6px;margin:12px 0;max-height:320px;overflow:auto}
+.lapBars div{display:grid;grid-template-columns:3em 1fr 3em;align-items:center;gap:8px;font-size:13px}
+.lapBars i{background:#287a98;height:10px;border-radius:8px}
+.lab .sessionR .readings{grid-template-columns:repeat(auto-fit,minmax(min(115px,100%),1fr))}
+.lab .sessionR{font:inherit}

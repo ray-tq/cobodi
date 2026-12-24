@@ -1,7 +1,5 @@
-# CB-001-004D-GIT · Closure & COROS macOS Activation Review
+# CB-001-004E V2 · Final Architect Review & Sports Intelligence Readiness Gate
 
-Repository checkpoint closed under PO-GIT-01. [PR #1](https://github.com/ray-tq/cobodi/pull/1) merged into protected develop at 212710f. Main unchanged. No release or schema change. Approved 004D V2 R02 design and ARM64 validation preserved.
+004D-GIT closed at 53fb9fa. Implementation through 9567beb. Conditional for Personal Alpha only. [Handoff and checks](../ENGINEERING_HANDOFF.md) · [44 finding dispositions](REVIEW_FINDINGS.md) · [14 capability decisions and assessment contract](READINESS.md).
 
-Independent Mac client activated once. Live consent, restart persistence, automatic recent sync, manual deduplication and UI checks passed. Detail and lap coverage remain partial. No athlete data migration. License deferred. See [handoff](../ENGINEERING_HANDOFF.md) and [limitations](KNOWN_LIMITATIONS.md).
-
-Await Architect Review. 004E, brand rollout, Sports Intelligence and adaptive planning have not started.
+Await Architect Review and Product Owner decision. No merge or Phase 2 authorization.
