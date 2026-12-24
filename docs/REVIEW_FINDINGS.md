@@ -1,0 +1,67 @@
+# CB-001-004E V2 · Finding reconciliation and dispositions
+
+## Provenance
+
+RV-094 through RV-122 use Architect Clarification 01, an authoritative reconstruction for this gate. Original wording was unavailable. The previous register at 9567beb held 27 placeholders and two substantive entries. RV-097 and RV-107 agree with [the existing distinction](KNOWN_LIMITATIONS.md) between setup cost and session reuse. Their provisional Medium estimates yield to P1. No material conflict identified. Retain any stronger originals alongside this baseline and refer material differences to Architect Review before changing dispositions.
+
+RV-123 through RV-137 retain the approved 004E V2 wording and prior engineering severity estimates. Related IDs share tests without sharing closure. Scoped pass covers only the stated check. All remaining limitations stay open. Causes are working explanations where evidence is incomplete.
+
+## Historical evidence supplied by the Architect
+
+|004D review|Activities|Distance|Pace|Duration|HR|Power|Suspected duplicates|Reported tests|Independent tests|
+|---|---|---|---|---|---|---|---|---|---|
+|Revision 01|33|29|21|9|3|2|0|115/115|101/113|
+|Revision 02|45|39|30|13|5|2|0|120/120|115/118|
+
+These field counts are historical observations with no sport adjustment. Neither review established complete history. Revision 01 rejected some HTTP-success lap structures. Revision 02 corrected fixtures, with live validation outstanding, four verified sport codes, substantial enrichment lag and three missing-fitdecode errors. Different suite sizes prevent one-to-one failure attribution.
+
+## Current review
+
+Implementation 9567beb passed 138/138 locally from a clean Git archive with fresh dependencies including fitdecode 0.11.0. This is an engineering rerun. Independent replication remains pending. See [metrics](METRICS.md), [sync](SYNC_REVIEW.md), [analytics](ANALYTICS.md), [readiness](READINESS.md) and [gate evidence](../ENGINEERING_HANDOFF.md). Private reference readings remain local.
+
+|ID|Priority or severity|Finding|Required review|Evidence and cause|Implementation and validation|Disposition and limitation|Related|
+|---|---|---|---|---|---|---|---|
+|RV-094|P0|Essential Field Completeness|Validate distance, duration, pace, HR and power coverage.|Sparse source fields and uneven enrichment|Scoped quality counts and applicable denominators in METRICS, synthetic contract and bounded local checks|Partial. HR and power remain sparse and older windows unknown|RV-095, RV-111|
+|RV-095|P0|Duration Completeness & Semantics|Validate duration availability, units and semantic definitions.|Bare durations lack clock semantics|Explicit clocks and separate bases tested in contract and road comparison|Partial. Ambiguous units excluded|RV-094, RV-111|
+|RV-096|P1|Lap Parser Reliability|Resolve rejected or unsupported lap response structures.|Nested groups and numeric strings rejected|Typed parser and contract fixtures plus one live road structure|Partial. Other shapes need samples|RV-112, RV-126|
+|RV-097|P1|MCP Handshake Overhead|Measure and reduce unnecessary MCP initialization overhead.|Repeated schema discovery adds cost|Measured session setup locally and verified batched tool calls in test_session_batch|Open. No fresh event latency benchmark|RV-107, RV-116|
+|RV-098|P0|Historical Coverage|Distinguish retrieved date range from verified historical coverage.|Retrieval dates can span gaps|Window tracking in test_history and one bounded live scan|Partial. Only verified intervals count|RV-111, RV-113|
+|RV-099|P1|Visual Consistency|Validate consistency with approved Brand Guidelines and Aqua Splash.|Two UI modes can drift|R02 default, contrast and responsive smoke passed|Pending Aqua Splash visual sign-off|—|
+|RV-100|P1|Recap Data Accuracy|Ensure partial data is not presented as complete.|Incomplete periods can distort totals|Recorded durations and contributing counts checked in analytics fixtures and PNG smoke|Partial. Full-period source comparison pending|—|
+|RV-101|P1|Independent Regression|Reconcile independent and reported regression results.|Historical suites and environments differ|Clean Mac run below with pinned dependencies|Pending independent rerun on identical SHA|RV-115|
+|RV-102|P1|Metric Presentation Labels|Validate metric labels, units and semantic consistency.|Source labels mix clock and pace concepts|Contract fixtures and road detail comparison|Partial. Total Time and effort equivalence unresolved|RV-123, RV-124, RV-125|
+|RV-103|P0|COROS Sport Mapping|Expand evidence-backed sport mapping and document unresolved codes.|Provider code evidence limited|Four verified codes retained with unknown fallback per METRICS|Open for additional verified mappings|RV-114, RV-120|
+|RV-104|P0|Sport-specific Metric Applicability|Distinguish applicable, unavailable and not applicable metrics.|Missing values have sport-dependent meaning|Scoped quality API and contract fixtures distinguish applicability|Partial. Unknown sports and unsupported fields remain|RV-119|
+|RV-105|P1|Data Sync Center UX|Improve sync progress, coverage, status and controls.|Backlog and progress hard to distinguish|History controls and selected queue priority tested, sync view rendered|Partial. Sustained backlog UX pending|RV-122|
+|RV-106|P2|Timezone Consistency|Validate local dates, calendar and analytics timezone handling.|Date boundaries depend on timezone|IANA start date and period tests per ANALYTICS|Partial. Travel and zone transitions need end-to-end checks|—|
+|RV-107|P1|MCP Session Reuse|Validate session reuse and request efficiency.|Setup recurs between jobs|Within-job reuse observed and fixture tested|Partial. Cross-job expiry safety unverified|RV-097, RV-116|
+|RV-108|P1|Overview Health Intelligence|Validate approved health intelligence information hierarchy.|Sparse health readings limit hierarchy review|Overview smoke passed|Pending hierarchy review with representative signals|—|
+|RV-109|P1|Activity Feed Card Experience|Validate card-based activity feed rather than table-first presentation.|Flat rows obscured activity context|Default cards, filters and keyboard navigation smoke|Scoped pass for tested layouts. Long lists pending|RV-117, RV-127|
+|RV-110|P1|Social Recap Design|Validate approved social-first recap design.|Export hierarchy needs design review|Preview and three PNG formats smoke tested|Pending social design approval|RV-121|
+|RV-111|P0|Essential Enrichment Lag|Reduce the gap between discovery and essential enrichment.|Discovery can outpace detail reads|Essential queue and targeted promotion tested, bounded enrichment observed|Open. Fresh-event lag unmeasured|RV-094, RV-095, RV-098, RV-113|
+|RV-112|P0|Live Lap Parser Revalidation|Validate corrected parser against bounded live COROS responses.|Prior fixture fixes lacked provider validation|One live paired road response reconciled with summary and split arithmetic|Scoped pass for that structure only|RV-096, RV-126|
+|RV-113|P1|Sync Budget Balance|Balance discovery and enrichment without starvation.|Shared budget can delay enrichment|Priority, retry and history tests passed|Partial. Sustained fairness unproven|RV-098, RV-111|
+|RV-114|P0|Limited Sport-code Coverage|Resolve or explicitly document the four-code mapping limitation.|Only four provider codes verified|METRICS documents evidence boundary, unknown fallback retained|Scoped pass for documentation only. Expansion under RV-103|RV-103, RV-120|
+|RV-115|P1|Independent Regression Reproducibility|Resolve dependency and environment discrepancies.|Earlier environment lacked fitdecode|Clean setup with pinned fitdecode passed current suite|Pending independent replication. Historical environment unknown|RV-101|
+|RV-116|P1|RV-097 Disposition|Explicitly resolve or link RV-097 with RV-107.|Earlier handshake item overlapped reuse|SYNC_REVIEW measures setup and documents reuse limits|Disposition recorded. Efficiency remains open|RV-097, RV-107|
+|RV-117|P2|Activity Feed Pagination UX|Validate pagination usability as activity history grows.|History growth increases navigation cost|Paginated feed rendered in smoke|Pending high-volume navigation and focus checks|RV-109|
+|RV-118|P1|Schema Version Documentation|Reconcile reported SQLite v6 with source schema v7.|Legacy v6 references persisted|Runtime v7 confirmed, legacy backup compatibility retained|Scoped pass for current version. No schema change|—|
+|RV-119|P1|Data Quality & Applicability Labels|Do not confuse provider limitations with adapter limitations or missing imports.|Missing source and unsupported adapter can look alike|Quality states documented and fixture tested|Partial. Provider absence needs explicit evidence|RV-104|
+|RV-120|P1|Canonical vs Presentation Registry|Separate canonical sports from Race, Recovery, Sleep and presentation groups.|Presentation groups can distort sport counts|Sport cohorts and separate manual race context tested|Partial. Wider taxonomy review pending|RV-103, RV-114|
+|RV-121|P2|Social Recap 9:16 Layout|Validate spacing and layout for portrait social exports.|Portrait spacing depends on content|9:16 export exercised in PNG smoke|Pending visual review of dense layouts|RV-110|
+|RV-122|P2|Mobile Data Sync Center|Improve mobile hierarchy and progressive disclosure.|Narrow controls can crowd progress|Mobile sync view passed width smoke|Pending progressive disclosure usability review|RV-105|
+|RV-123|High|Lap distance normalization.|See approved finding and scoped checks|Raw lap distance without units|Explicit conversions and paired road contract. Live and synthetic agreement|Partial. Other unlabeled sports remain hidden|RV-102, RV-124, RV-125|
+|RV-124|High|Duration and Pace formatting.|See approved finding and scoped checks|Raw clocks and pace|Shared clock and pace formatter. Road detail checked against local reference|Scoped pass. Other source variants require evidence|RV-102, RV-123, RV-125|
+|RV-125|High|Activity, Moving and Elapsed semantics.|See approved finding and scoped checks|Activity and moving labels mixed|Separate observation and context. Fallback and missing cases tested|Partial. Provider Total Time and effort terminology need verification|RV-102, RV-123, RV-124|
+|RV-126|High|Lap type and aggregate classification.|See approved finding and scoped checks|Duplicate group and numeric modes|Group arithmetic checked. Explicit steps supported, neutral fallback|Partial. Numeric step meanings unconfirmed|RV-096, RV-112|
+|RV-127|Medium|Overview and Activity Feed cards.|See approved finding and scoped checks|Flat activity rows|R02 recent cards and paginated feed. Browser navigation, filters and keyboard checked|Scoped pass for tested sports|RV-109|
+|RV-128|Medium|Activity Detail hierarchy.|See approved finding and scoped checks|No context hierarchy|Six areas and discrete recovery samples. Local render and keyboard checks|Partial. Limited exercise and structured workout evidence|—|
+|RV-129|Low|Metric Icon System.|See approved finding and scoped checks|Inconsistent reading labels|Metric layer and 16 icon mappings, build and mobile smoke|Pending owner visual review|—|
+|RV-130|Low|GPS Route Preview.|See approved finding and scoped checks|No verified route source|Unavailable state checked. No maps or GPS export|Deferred until approved verified coordinates exist|—|
+|RV-131|Medium|Training Effect visualization.|See approved finding and scoped checks|Effect labels absent|Source numeric readings verified against private reference|Partial. Provider classes and scale boundaries unverified|—|
+|RV-132|Medium|Sport-specific metric layout.|See approved finding and scoped checks|One layout for all sports|Run, strength, swim and unknown fixtures rendered|Partial. Stroke, sets and cycle cadence need adapters|—|
+|RV-133|High|COROS App ground-truth regression.|See approved finding and scoped checks|No independent app-to-source reconciliation|Road sample matched within documented scope. See ANALYTICS.md|Partial. More sports and semantic labels pending|—|
+|RV-134|Medium|Optional Workout Type, None default.|See approved finding and scoped checks|Intent absent|Null, explicit other, change and clear tested|Scoped pass for manual edits|RV-135, RV-136, RV-137|
+|RV-135|High|Context-aware Metric Presentation.|See approved finding and scoped checks|Time denominator ambiguous|Single context function shared by cards and detail, cohort tests|Partial. Structured main sets cannot be asserted without evidence|RV-134, RV-136, RV-137|
+|RV-136|High|Race Mode.|See approved finding and scoped checks|Elapsed substitution risk|Synthetic race, simulation, zero and missing inputs tested|Partial. Official event validation remains separate|RV-134, RV-135, RV-137|
+|RV-137|Medium|Manual Workout Type Override.|See approved finding and scoped checks|Edits at risk during sync|Scoped preference history, refresh, new DB connection and browser reload tested|Pending live user edit over subsequent source revision. No real classifications changed|RV-134, RV-135, RV-136|

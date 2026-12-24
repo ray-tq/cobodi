@@ -1,5 +1,23 @@
 # CB-001-004E V2 · Personal Alpha
 
+## Final Architect Review & Sports Intelligence Readiness Gate · 2026-12-24 04:32 UTC
+
+Conditional for Personal Alpha only. Stages 0–5 implemented through 9567beb628db4bcb539026915594f0b3444e7854. Branch feature/CB-001-004E-v2, [PR #3](https://github.com/ray-tq/cobodi/pull/3), [checks for the current PR head](https://github.com/ray-tq/cobodi/pull/3/checks). Require matching green checks before merge. Review-only changes since implementation cover this handoff, project status, decisions, limitations, findings pointer, canonical register and export manifest.
+
+- A · PR #2 closed the previous checkpoint. R02 cards, detail, optional intent and separate Race elapsed presentation shipped on the branch. Visual approval pending.
+- B · [Metric contract](docs/METRICS.md) and bounded private road comparison support paired splits and a separate total. No inferred step names. Other units, sport variants and effort terminology remain limited.
+- C · [Sync review](docs/SYNC_REVIEW.md) covers bounded history, manual and adaptive observation, restart, deduplication and retry controls. No complete history, natural refresh or new-event latency claim.
+- D · [Analytics](docs/ANALYTICS.md) covers paired denominators, local calendar and missing values. Recap export exercised. Broader source comparisons pending.
+- E · Clean Mac ARM64 archive, Python 3.11, fitdecode 0.11.0, SQLite 3.55.0, 138/138 tests in 62.842 s. Build, TypeScript and Chromium smoke passed including eight routes, keyboard, 320/768/1440 widths, pagination, history controls and PNG. Synthetic detection and storage share a timestamp. From storage to enrichment, calculation and render acknowledgement measured 16, 4588 and 4632 ms respectively. Live read-only UI checks passed separately. Database integrity OK, no foreign key violations. No schema migration. See [rollback limitations](docs/KNOWN_LIMITATIONS.md). No new registration, provider writes or live AI calls. Keep raw data, logs, screenshots and backups private. Verify publication checks on each revision.
+- F · [Readiness and assessment v1](docs/READINESS.md) reviewed across 14 capabilities. Only basic observed analytics ready with limitations.
+
+[Finding reconciliation](docs/REVIEW_FINDINGS.md) supersedes stage 5 placeholders. Architect Clarification 01 supplies reconstructed RV-094–122. RV-123–137 retain approved task wording. Historical test counts are reported evidence. Clean engineering rerun is separate from independent replication.
+
+Stop here. Architect to review remaining findings, visual fidelity and capability limits. Product Owner to decide acceptance and merge separately. No automatic Phase 2.
+
+## Earlier stage records
+
+
 PR #2 merged into protected develop at 53fb9faa067b45253274eb948532a9184967571c after exact head 9679974 and [3 checks](https://github.com/ray-tq/cobodi/actions/runs/51503774909) passed. Identical tree verified. 004D-GIT closed. Main unchanged. Branch feature/CB-001-004E-v2. Use git log -1 for current SHA and [branch PR](https://github.com/ray-tq/cobodi/pulls?q=head%3Afeature%2FCB-001-004E-v2) for current checks. Do not merge or start Phase 2 without approval.
 
 Read latest entry first. Follow AGENTS.md. Keep the persistent profile separate from demo and fixtures. SQLite v7, AI off. No new provider permissions, registration, writes or unrestricted history. Preserve existing Mac and Windows sessions.
