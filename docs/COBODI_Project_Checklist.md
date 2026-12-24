@@ -1,6 +1,6 @@
 # COBODI — Master Project Checklist
 
-Updated: 24/12/2026 | Checkpoint: 004G preparation / 004F merged | Commit reported: `0d4ba07d3d3a42732001911e4675485a9fe347d7`
+Updated: 24/12/2026 | Checkpoint: 004G Authorization Gate / 004F merged | Commit reported: `0d4ba07d3d3a42732001911e4675485a9fe347d7`
 
 **Status:** 004F V1 R03 CONDITIONAL PASS approved by Product Owner. PR #4 merged into develop. 004G preparation authorized. See checkpoint ledger below.
 
@@ -60,7 +60,7 @@ Actual baseline (reported, counts retained in private Architect original). Summa
 | 0 Product & Architecture | Completed | Preserve decision log and skills architecture |
 | 1 004A–004E Foundation | Closed with limitations | Maintain data quality and sync backlog |
 | 1 004F Mobile/Data | Conditional acceptance approved | Merged into develop |
-| 1 004G Free Cloud & Security | Preparation in progress | Feasibility and secure private deployment |
+| 1 004G Free Cloud & Security | Deployment authorization pending | Feasibility and secure private deployment |
 | 1 004H PWA & Real-device | Planned | Installability, mobile validation |
 | 2 Sports Intelligence | Gated | Capability-specific validated analytics |
 | 3 Knowledge & Proactive Coaching | Planned | Evidence-based skills and discovery |
@@ -132,3 +132,9 @@ Private read-only mode and Linux vault implemented. Five POSIX synthetic tests p
 ### Checkpoint 3 · 2026-12-24 09:58 UTC · parent 6a9ea28
 
 Release unit generator, operations command and verified backup prepared. Seven Mac POSIX tests passed, including loopback Uvicorn. Restore/restart also preserved a full synthetic 48-read ledger. Build, TypeScript and eight browser widths passed. See docs/PRIVATE_RUNBOOK.md. ARM64 service and off-host disaster recovery untested. Next review authorization gates.
+
+[Deployment decision package and acceptance gates](CLOUD.md) · [Runbook](PRIVATE_RUNBOOK.md) · [PR #5 checks](https://github.com/ray-tq/cobodi/pull/5/checks). Implementation f092174. Review CI for latest head. A PASS, B BLOCKED, C/D CONDITIONAL PASS, E BLOCKED, F/G PENDING AUTHORIZATION. Checkpoint 5 not started.
+
+### Checkpoint 4 · 2026-12-24 10:00 UTC · parent f092174
+
+CB-001-004G V1 — Deployment Authorization Gate. Mac 153/153 including 7 POSIX security and recovery cases. Build, TypeScript and browser smoke passed. ARM64 CI added. Keep Mac as sole owner. Await explicit decisions on eligibility, provider, billing, access, OAuth and transfer. No deployment or merge.

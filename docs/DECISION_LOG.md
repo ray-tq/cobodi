@@ -132,3 +132,4 @@
 |Engineering Decision F|Linux has no DPAPI or Apple Keychain|Vault recovery across restarts|AES-GCM with detached 256-bit credential and restricted state|Reuse established library|Host keyring|POSIX-only preview|Root access remains trusted|Implemented, synthetic|
 |Engineering Decision|Private preview|Authenticate owner separately from network|One high-entropy login and short server session|No signup or passwords in SQLite|Overlay alone|Read-only preview only|Login invalidates prior session|Synthetic validation|
 |Engineering Decision|Rehearse releases now|Maintainable isolated runtime|Native single-worker systemd and SQLite v7|Use existing architecture|Container|Versioned service and restore checks|Supervisor and ARM64 still unverified|Prepared|
+|Technical Constraint|Deployment gate|Verify OS compatibility|Add standard public Ubuntu ARM64 checks|Avoid inferring Linux support from Mac|x86 only|CI matrix expanded|No live systemd proof|Review at PR head|

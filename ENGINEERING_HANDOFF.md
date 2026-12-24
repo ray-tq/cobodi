@@ -19,3 +19,11 @@ Private read-only mode and Linux vault implemented. Five POSIX synthetic tests p
 ### Checkpoint 3 · 2026-12-24 09:58 UTC · parent 6a9ea28
 
 Release unit generator, operations command and verified backup prepared. Seven Mac POSIX tests passed, including loopback Uvicorn. Restore/restart also preserved a full synthetic 48-read ledger. Build, TypeScript and eight browser widths passed. See docs/PRIVATE_RUNBOOK.md. ARM64 service and off-host disaster recovery untested. Next review authorization gates.
+
+## Review entry point
+
+[Deployment decision and A–G gates](docs/CLOUD.md) · [Release, recovery and limitations](docs/PRIVATE_RUNBOOK.md) · [CI](https://github.com/ray-tq/cobodi/pull/5/checks). Implementation f092174. New files backend/private_access.py, scripts/private_runtime.py and tests/test_private.py. Existing local mode and seven-tool policy retained. Private service cannot synchronize. No actual activation evidence. Index and normalized export checked before each push. Hosted checks are commit-specific, never infer success from a prior revision.
+
+### Checkpoint 4 · 2026-12-24 10:00 UTC · parent f092174
+
+CB-001-004G V1 — Deployment Authorization Gate. Mac 153/153 including 7 POSIX security and recovery cases. Build, TypeScript and browser smoke passed. ARM64 CI added. Keep Mac as sole owner. Await explicit decisions on eligibility, provider, billing, access, OAuth and transfer. No deployment or merge.
