@@ -1,6 +1,6 @@
 # CB-001-004D-GIT · Closure & COROS macOS Activation Review
 
-Updated 2026-12-23 15:03 UTC · Repository closed · Mac activation blocked · Await Architect Review
+Updated 2026-12-24 03:49 UTC · Repository closed · Independent Mac activation verified · Await Architect Review
 
 ## Approved baseline
 
@@ -8,15 +8,15 @@ Updated 2026-12-23 15:03 UTC · Repository closed · Mac activation blocked · A
 
 Implementation 23f4de5 retains SQLite v7, loopback, Free Mode, read-only provider controls and approved R02. Closure branch `feature/CB-001-004D-GIT-closure` updates this handoff, project status, decisions, limitations and the reviewed manifest only. No migration. See [decisions](docs/DECISION_LOG.md) for PO-GIT-01, PO-COROS-01, PO-DATA-01 and PO-LICENSE-01. License deferred.
 
-## Activation gate
+## Independent OAuth client activation · [PR #2](https://github.com/ray-tq/cobodi/pull/2)
 
-Public discovery passed the existing issuer, resource, PKCE S256 and scope checks. No approved coros-client.txt or matching coros-registration.json was available in the native profile. No new registration or token exchange. No persistent server, athlete sync or live UI validation. Coverage, freshness, ownership, deduplication, provenance, enrichment and manual/auto sync remain unmeasured. Previous demo evidence is synthetic.
+The owner superseded the unavailable reuse path with a single independent public client approval. Registration succeeded once. Do not register again. The historical registration helper quarantined the response. Separate validation used public discovery and the runtime existing_client contract, including its default code response type and exact previously approved authorization scope. The client was activated locally. Original loopback callback, state and S256 retained.
 
-1. Resume only with owner-controlled encrypted transfer of the approved public client ID and matching public registration fields. Exclude tokens, secrets, DPAPI, logs and databases. Validate existing_client, device reuse eligibility and exact original scopes before browser consent. Stop on mismatch. Registration requires separate approval.
-2. Use the existing persistent app on loopback 8765 for the original callback, preserve state and S256, and let the owner sign in. Verify granted scopes, identity, local ownership and Keychain persistence after restart. Windows was untouched and its operation remains unverified.
-3. After verification, run bounded recent reads, check persisted records and gaps, validate manual and auto sync and live views. Keep tool eligibility, budgets, backoff and FIT restrictions. Avoid concurrent polling and historical backfill. No writes, migration or continuous cross-host sync.
+Live checks passed for browser consent, provider-reported scopes, verified MCP access, Keychain-backed restart persistence and matching active local connection. Automatic reconciliation stored recent COROS records and summaries. A manual recent read after restart completed without duplicate insertion. Detail and lap reads persisted with partial coverage. No history backfill, provider writes, Windows transfer or revocation. Auto Sync enabled while running. Windows operation remains unverified.
 
-Await Architect Review. Preserve [004E findings and CI debt](docs/KNOWN_LIMITATIONS.md), including RV-097/RV-107 live E2E. No 004E or [future product work](docs/PRD.md) started.
+Local Chromium checks passed for overview, feed, detail, R02 calendar, sync center, connection and sync controls. No live screenshots published. Only aggregate pass/fail findings belong here. No new application code, migrations or change to the tool allowlist.
+
+Next: Architect Review of [limitations](docs/KNOWN_LIMITATIONS.md) and the documentation PR. Keep 004E, RV-097/RV-107 E2E, full brand rollout and [future requirements](docs/PRD.md) deferred.
 
 ## Acceptance and evidence
 

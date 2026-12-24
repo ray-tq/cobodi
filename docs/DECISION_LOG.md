@@ -55,3 +55,12 @@
 |Technical Constraint|Independent local schedulers|Respect provider limits|Preserve per-tool eligibility and budgets, stagger polling where possible|Two hosts may share quota|Concurrent unrestricted polling|Avoid automatic backfill|Coverage can lag|Retained|
 |Engineering Decision|Protected develop|Publish closure evidence|Use a separate documentation PR|Keep approved merge immutable|Direct push|Traceable review|Separate merge decision|In review|
 |Open Question|Client metadata absent|Confirm reuse eligibility|Validate the existing registration before authorization|Discovery alone cannot verify an individual client|Assume portability|Preserves the Windows session boundary|Activation waits for owner-controlled transfer|Open|
+
+
+## Independent macOS activation · supersedes the PO-COROS-01 reuse blocker
+
+|Class|Trigger|Need|Decision|Reason|Alternative|Impact|Trade-off|Status|
+|---|---|---|---|---|---|---|---|---|
+|User Requirement|Existing client unavailable|Authorize Mac independently|Register exactly one public client with unchanged approved scope and no retry|Proceed without Windows access|Wait for secure transfer|Independent consent and local vault|Separate lifecycle and possible shared limits|Completed once|
+|Engineering Decision|Historical helper quarantined registration|Validate without another POST|Use discovery and runtime metadata checks before local activation|Approved OAuth scope matched and code default applies|Leave pending|Original callback and S256 preserved|Registration helper discrepancy remains|Verified through live consent and restart|
+|Engineering Decision|PO-DATA-01 authorization available|Check initial sync|Bounded automatic recent read and manual repeat|Verify storage and deduplication|Historical scan|No database transfer|Partial detail and lap coverage|Verified within scope|
