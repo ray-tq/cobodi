@@ -1,8 +1,8 @@
 # COBODI — Master Project Checklist
 
-Updated: 24/12/2026 | Checkpoint: 004G Authorization Gate / 004F merged | Commit reported: `0d4ba07d3d3a42732001911e4675485a9fe347d7`
+Updated: 24/12/2026 | Checkpoint: 004G Technical Closure Review / cloud deferred | Historical 004F commit: `0d4ba07d3d3a42732001911e4675485a9fe347d7`
 
-**Status:** 004F V1 R03 CONDITIONAL PASS approved by Product Owner. PR #4 merged into develop. 004G preparation authorized. See checkpoint ledger below.
+**Status:** 004F V1 R03 CONDITIONAL PASS approved by Product Owner. PR #4 merged into develop. 004G technical preparation under review. Provider selection and deployment deferred by PO. See checkpoint ledger below.
 
 Status: [x] accepted/completed within stated scope; [ ] outstanding. Evidence labels: Independent = checked in uploaded UI package; Reported = Codex report; Planned = not implemented/verified here.
 
@@ -21,7 +21,7 @@ Status: [x] accepted/completed within stated scope; [ ] outstanding. Evidence la
 - [x] Reviewed head matched, [3 CI checks passed](https://github.com/ray-tq/cobodi/actions/runs/51552300896), [PR #4](https://github.com/ray-tq/cobodi/pull/4) merged into develop at 41c4e4f386888b8204fa0e48ab8abe6f38014968. Identical tree verified by engineering.
 - [x] PO-004F-07: start 004G authorized; provisioning, private data transfer and costs remain separately gated.
 
-## 2. Acceptance gates
+## 2. Historical 004F acceptance gates
 
 | Gate | Status | Evidence / limitation |
 |---|---|---|
@@ -37,8 +37,8 @@ Status: [x] accepted/completed within stated scope; [ ] outstanding. Evidence la
 | ID | Priority | Work | Status | Next action |
 |---|---|---|---|---|
 | RV-094–137 | Existing | Prior data/UI/engineering findings | Carry forward existing register | Reconcile against docs/REVIEW_FINDINGS.md; do not bulk close |
-| RV-138 | Cloud blocker | Linux credential vault | Implemented, POSIX tests | 004G secure storage design and tests |
-| RV-139 | Cloud blocker | local-only auth/network | Private preview only | 004G authentication, private HTTPS |
+| RV-138 | Cloud blocker | Linux credential vault | Implemented, POSIX tests | Deferred service key delivery and rotation validation |
+| RV-139 | Cloud blocker | local-only auth/network | Private preview only | Deferred live HTTPS and perimeter validation |
 | RV-140 | P0 | Detail/Lap completeness | Partial | Validate endpoint-specific completeness |
 | RV-141 | P0 | Live throughput | Deferred | Observe real sync within budget |
 | RV-142 | P1 | Budget fairness | Open | Validate initial/daily scheduling |
@@ -60,8 +60,8 @@ Actual baseline (reported, counts retained in private Architect original). Summa
 | 0 Product & Architecture | Completed | Preserve decision log and skills architecture |
 | 1 004A–004E Foundation | Closed with limitations | Maintain data quality and sync backlog |
 | 1 004F Mobile/Data | Conditional acceptance approved | Merged into develop |
-| 1 004G Free Cloud & Security | Deployment authorization pending | Feasibility and secure private deployment |
-| 1 004H PWA & Real-device | Planned | Installability, mobile validation |
+| 1 004G Free Cloud & Security | Technical Closure Review | Engineering retained, selection and deployment deferred |
+| 1 004H PWA & Real-device | Not started | Proposed local mobile validation, independent of hosting |
 | 2 Sports Intelligence | Gated | Capability-specific validated analytics |
 | 3 Knowledge & Proactive Coaching | Planned | Evidence-based skills and discovery |
 | 4 Goal-based Adaptive Training | Planned | Goal feasibility, schedule, prescription, adaptation |
@@ -69,7 +69,9 @@ Actual baseline (reported, counts retained in private Architect original). Summa
 | 6 AI, Native & Cross-device | Planned | Optional BYOK, native app, device sync |
 | 7 Validation & Maturity | Planned | Backtesting, reliability and product quality |
 
-### 004G — Free Cloud Deployment & Security (preparation only)
+### 004G — Free Cloud Deployment & Security
+
+Open hosting and operational items below are deferred. Only technical review is current. No automatic restart.
 - [ ] Verify Oracle free-tier eligibility, availability, costs and alternatives; no guarantee of zero cost.
 - [x] Design Linux credential vault; authentication, user isolation, private HTTPS and OAuth callback policy.
 - [ ] Persistent storage, encrypted backups, restore/rollback, single sync owner and budget preservation.
@@ -115,7 +117,7 @@ R03 review checked all 12 screenshots visually (contact sheet and full Today A) 
 
 PO-004F-05/06/07 approved explicitly. No other approval inferred. Architect recommends staged 004G feasibility, synthetic security validation, then separately approved private deployment. Oracle and private overlay networking are candidates, not selected providers. No account creation, provisioning, cost commitment, credential transfer or repository merge performed by Architect.
 
-## 8. Engineering checkpoint ledger · 004G
+## 8. Historical engineering checkpoint ledger · 004G
 
 ### Checkpoint 0 · 2026-12-24 09:52 UTC · parent 41c4e4f
 
@@ -138,3 +140,11 @@ Release unit generator, operations command and verified backup prepared. Seven M
 ### Checkpoint 4 · 2026-12-24 10:00 UTC · parent f092174
 
 CB-001-004G V1 — Deployment Authorization Gate. Mac 153/153 including 7 POSIX security and recovery cases. Build, TypeScript and browser smoke passed. ARM64 CI added. Keep Mac as sole owner. Await explicit decisions on eligibility, provider, billing, access, OAuth and transfer. No deployment or merge.
+
+## 9. Current · 004G Technical Closure Review · 2026-12-24 16:46 UTC
+
+- [x] PO approved deferral of provider selection and deployment. Neither Oracle nor Google Cloud selected.
+- [x] Retain vault, authentication, backup, sync fence, runtime tools and operational documentation at implementation f092174 and CI baseline 37565d7.
+- [x] Review [security findings](REVIEW_FINDINGS.md), [current gate matrix and test evidence](PROJECT_STATUS.md) and [local mobile feasibility](ROADMAP.md).
+- [ ] Final Architect Review, latest [CI](https://github.com/ray-tq/cobodi/pull/5/checks) and PO closure/merge decision on [PR #5](https://github.com/ray-tq/cobodi/pull/5).
+- [ ] Separate approval to start 004H. Phase 2 remains gated. No change to analytical readiness.

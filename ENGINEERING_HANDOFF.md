@@ -1,4 +1,14 @@
-# CB-001-004G V1 · Free Cloud Deployment & Security
+# CB-001-004G V1 — Technical Closure Review
+
+Updated 2026-12-24 16:47 UTC · feature/CB-001-004G-v1 → develop · [PR #5](https://github.com/ray-tq/cobodi/pull/5) OPEN · implementation f092174 · reviewed baseline 37565d7. Use git rev-parse HEAD and [PR checks](https://github.com/ray-tq/cobodi/pull/5/checks) for current revision.
+
+**Current decision supersedes checkpoint 4.** The Product Owner deferred provider selection and cloud deployment. Keep Mac local runtime and Auto Sync as the sole active path. No provider selection, signup, billing review, deployment, migration or OAuth action pending. Preserve private read-only preview and all readiness limitations.
+
+- [Gate matrix and regression](docs/PROJECT_STATUS.md) · [Master Checklist](docs/COBODI_Project_Checklist.md) · [RV-138–143](docs/REVIEW_FINDINGS.md). Local regression 153/153 and isolated smoke passed. Hosted macOS capacity affected baseline CI.
+- Documentation and normalized manifest only. No runtime, workflow, secret, schema or migration change. Existing evidence, runbook and feasibility assessment retained. Recheck publication and export before push.
+- Seek final Architect Review and separate PO approval before merging. Proposed next checkpoint is [004H local mobile validation planning](docs/ROADMAP.md). Do not start 004H or Phase 2.
+
+## Historical 004G preparation · superseded by deferral
 
 Branch feature/CB-001-004G-v1 from develop. [PR #4](https://github.com/ray-tq/cobodi/pull/4) head 0d4ba07d3d3a42732001911e4675485a9fe347d7 merged at 41c4e4f386888b8204fa0e48ab8abe6f38014968 after three successful checks, identical tree. 004F CONDITIONAL PASS · Mobile-first Personal Alpha. Earlier handoff in Git. No changes to main. [Master checklist](docs/COBODI_Project_Checklist.md) separates Architect verification from reported results. Read newest entry first. Use git log -1 for current SHA and git show --stat for files. No schema change. Only synthetic validation. No provisioning, private transfer, OAuth changes, paid services, merge, 004H or Phase 2.
 

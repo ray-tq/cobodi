@@ -16,4 +16,4 @@ PO-004F-01 accepts synthetic history mechanism evidence independently of live co
 
 ## 004G
 
-Independent private mobile access with zero recurring cost target, local fallback, one owner and one sync worker. No automatic deployment or paid fallback. Separate deployment, credential, provider and transfer consent.
+Local-first Mac runtime remains primary. Independent hosting and provider selection are deferred. Future constraints include a zero recurring cost target, one owner and one sync worker. No automatic deployment or paid fallback. Separate deployment, credential, provider and transfer consent.

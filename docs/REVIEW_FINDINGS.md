@@ -116,3 +116,14 @@ Browser coverage and synthetic boundaries are recorded in [R03](004F_R03.md).
 ## 004G · private preview
 
 RV-138 implemented for POSIX with detached secrets and atomic encrypted storage. RV-139 has a separate owner login, strict host and origin, short server session and no provider access. Both remain conditional on actual ARM64 service, credential delivery, private TLS and perimeter verification. RV-140–143 remain as in R03.
+
+## 004G technical closure review · engineering evidence
+
+|Finding|Evidence reviewed|Disposition and exit condition|
+|---|---|---|
+|RV-138|[Linux ARM64 CI](https://github.com/ray-tq/cobodi/actions/runs/51561106074) exercised encrypted restart, wrong owner, tamper, missing key, permissions, deletion and interrupted replacement.|Conditional for engineering. Before deployment validate actual service-account key delivery, separation, rotation and recovery. Root compromise remains a risk.|
+|RV-139|Synthetic owner login, expiry, logout, bad cookie, invalid Host and Origin, missing Origin, throttling, provider denial and Uvicorn loopback. Local host policy remains restricted.|Conditional for engineering. Real HTTPS, proxy identity, remote perimeter and physical-device access unverified. Require an authenticated device and isolation review before a new access path.|
+|Recovery and sync|Synthetic SQLite snapshot restore retained 48 ledger entries. The preview rejects cloud sync ownership.|No cross-host cutover, independent disaster recovery or live provider claim. Retain Mac ownership.|
+|RV-140–143|No additional live evidence.|Retain partial completeness, deferred throughput, open fairness and partial ETA. Preserve earlier findings and all 14 readiness classifications.|
+
+Hosted macOS was cancelled for runner capacity on the baseline. Keep this separate from application failures and check [current CI](https://github.com/ray-tq/cobodi/pull/5/checks) before merge.

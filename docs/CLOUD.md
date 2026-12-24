@@ -1,5 +1,7 @@
 # 004G · Deployment decision package · 24 December 2026
 
+**Deferred by Product Owner.** Historical feasibility record only. Neither Oracle nor Google Cloud is selected. No hosting action requested. See [current technical gates](PROJECT_STATUS.md).
+
 Research only. No account, provisioning, transfer or consent. Free capacity, tenant eligibility and final bill remain unverified.
 
 ## Candidate and stop rules
@@ -38,7 +40,7 @@ Prefer fresh sync after separate approval, with Mac retained offline as rollback
 
 Single owner today is Mac. Cloud is fenced off even after restart. Future cutover requires pausing all manual and automatic reads, stopping and disabling old service, confirming no in-flight calls, recording last request and durable job state, then importing verified ledger and checkpoints or keeping both stopped for a full rolling day plus retry deadlines and clock margin if continuity is uncertain. Preserve original ledger for reconciliation. Recheck source IDs and deduplication before enabling a single writer. Reverse the same fence for rollback. Never overlap owners, reset a ledger or infer coordination from a copied lock file. Activation requires separately tested cutover controls.
 
-## Deployment Authorization Gate · 004G V1
+## Historical Deployment Authorization Gate · 004G V1
 
 Recommended decision now: retain local service. Approve only eligibility review if the owner accepts identity verification, Singapore data location and free-only terms. Confirm exact resource prices, stock, account type, no upgrade, verified backup destination, key custodian, MFA and overlay owner before any separately approved synthetic provisioning. If these fail, remain local. Revisit cloud COROS and private transfer independently after synthetic acceptance. No unattended consumption.
 
