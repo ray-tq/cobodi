@@ -1,8 +1,8 @@
 # COBODI
 
-Local-first athlete intelligence and adaptive coaching platform for multi-sport training. Alpha baseline v0.1.0-alpha.1. **004D V2 Revision 02 design approved, technical CONDITIONAL PASS.** This is a development build. COBODI is not a medical diagnosis system.
+Local-first athlete intelligence and adaptive coaching platform for multi-sport training. Alpha baseline v0.1.0-alpha.1. **004E V2 · Personal Alpha · Architect Review pending.** This is a development build. COBODI is not a medical diagnosis system.
 
-Review local FIT/CSV imports, connect an independently authorized COROS account, inspect typed metrics and gaps, manage sync and encrypted backups, and preview calendars and shareable PNGs. Aqua Splash, Manrope, Light Mode and 13 activity icon groups are approved. Preview at /training/?preview=1. Rollout and remaining integration fixes belong to 004E. Sports Intelligence, adaptive coaching and forecasting are future work.
+Review local FIT/CSV imports, connect an independently authorized COROS account, inspect typed metrics and gaps, manage sync and encrypted backups, and preview calendars and shareable PNGs. Aqua Splash, Manrope, Light Mode and 13 activity icon groups are approved. R02 is the default. Use /training/?preview=1 for the reference view and /training/?preview=0 for the compact layout. See [current handoff](ENGINEERING_HANDOFF.md). Sports Intelligence, adaptive coaching and forecasting are future work.
 
 Next.js, TypeScript and Tailwind build static pages served by FastAPI with local SQLite. Free Mode requires no key. No live AI, paid services, public server or automatic registration. You control your local data. Keep database files, logs, exports and backups private. COROS is a third-party service with its own terms. No endorsement or partnership is implied.
 

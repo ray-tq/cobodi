@@ -540,6 +540,24 @@ def install(app,store,conn):
     def recent(request:Request):
         return sync.manual(request.headers.get("Idempotency-Key"))
 
+    @app.post("/api/v1/sync/prioritize/{aid}")
+    def prioritize(aid:str):
+        # Reorder existing essential work only. Never create a tool request
+        # on navigation, bypass retry delays or change budget accounting.
+        with closing(store.connect()) as db,db:
+            db.execute("BEGIN IMMEDIATE")
+            r=sync.current(db)
+            if not r:
+                raise HTTPException(409,"connection")
+            row=r.one("SELECT revision FROM activities"+WHERE+" AND activity_id=?",aid)
+            if not row:
+                raise HTTPException(404,"activity")
+            changed=db.execute("UPDATE sync_jobs SET trigger_kind='selected'"+WHERE+
+                " AND job_key=? AND priority=3 AND status='queued'",(*r.key,f"enrich/{aid}/{row[0]}")).rowcount
+        if changed:
+            sync.wake.set()
+        return {"promoted":bool(changed)}
+
     @app.post("/api/v1/sync/foreground")
     def foreground(online:bool=False):
         return sync.trigger(online=online)

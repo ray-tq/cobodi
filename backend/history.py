@@ -98,7 +98,7 @@ def idle(service,r):
                     if summary=='detected' or 'pending' in (detail,laps):
                         key=f"enrich/{aid}/{rev}"
                         if not r.one("SELECT 1 FROM sync_jobs"+WHERE+" AND job_key=?",key):
-                            r.add("sync_jobs",job_id=uuid4().hex,job_key=key,priority=3,trigger_kind="enrich",status="queued")
+                            r.add("sync_jobs",job_id=uuid4().hex,job_key=key,priority=3,trigger_kind="history_enrich",status="queued")
             save(db,r.key,latest)
 
 

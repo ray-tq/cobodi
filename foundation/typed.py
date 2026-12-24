@@ -142,7 +142,11 @@ class Scope:
             if self.one("SELECT 1 FROM sync_jobs WHERE owner=? AND connection_id=? AND status='running'"):
                 return None
             row = self.one("""SELECT job_id,fence FROM sync_jobs WHERE owner=? AND connection_id=?
-                AND status='queued' AND next_ms<=? AND (? OR priority<>1) ORDER BY priority,created_ms LIMIT 1""",ts,auto)
+                AND status='queued' AND next_ms<=? AND (? OR priority<>1) ORDER BY
+                    CASE WHEN trigger_kind='selected' THEN 0
+                         WHEN trigger_kind='enrich' THEN 2
+                         WHEN trigger_kind='history_enrich' THEN 3
+                         ELSE priority END,created_ms,rowid LIMIT 1""",ts,auto)
             if row:
                 self.db.execute("""UPDATE sync_jobs SET status='running',lease_owner=?,lease_until_ms=?,
                     attempts=attempts+1,fence=fence+1,updated_ms=? WHERE owner=? AND connection_id=? AND job_id=?""",

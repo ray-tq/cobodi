@@ -80,6 +80,14 @@ function Dashboard({home,open,upload}:{home:Home;open:(id:string)=>void;upload:(
 function DetailView({data,close,reload}:{data:Detail;close:()=>void;reload:()=>void}){
  const a=data.activity
  const [saving,save]=useState(false),[warning,warn]=useState(false)
+ const [queue,report]=useState('')
+ async function prioritize(){
+  try{
+   const r=await fetch('/api/v1/sync/prioritize/'+encodeURIComponent(a.id),{method:'POST',headers:{'X-CoachBODI':'1'}})
+   if(!r.ok)throw Error()
+   report((await r.json()).promoted?'Đã ưu tiên trong hàng chờ.':'Không có yêu cầu đang chờ.')
+  }catch{report('Không thể cập nhật hàng chờ.')}
+ }
  const run=['road','trail'].includes(a.sport)
  const race=['race','simulation'].includes(a.workout_type||'')
  const extras:Metric[]=[['Nhịp tim TB',number(a.hr,' bpm'),'hr'],['Thời gian hoạt động',time(a.seconds),'time'],['Thời gian di chuyển',time(a.moving),'moving'],['Toàn trình theo đồng hồ',time(a.elapsed),'time']]
@@ -115,6 +123,8 @@ function DetailView({data,close,reload}:{data:Detail;close:()=>void;reload:()=>v
  <p>{date(a.day)} · {a.provenance.join(' + ')} · #{a.id.slice(0,8)}</p></div></div>
  <label className="intent">Loại buổi tập<select disabled={saving} value={a.workout_type||''} onChange={e=>void update(e.target.value)}>
  <option value="">Chưa phân loại</option>{Object.entries(workouts).filter(([k])=>run||k==='other'||(['cycling','swim','walking','hiking','trekking'].includes(a.sport)&&['race','simulation'].includes(k))).map(([k,v])=><option value={k} key={k}>{v}</option>)}</select></label>
+ {a.source==='COROS'&&(a.detail==='pending'||a.laps==='pending'||a.summary==='detected')&&<button className="btn" onClick={()=>void prioritize()}>Ưu tiên bổ sung</button>}
+ {queue&&<p role="status">{queue}</p>}
  {warning&&<p role="alert">Không lưu được phân loại trên máy.</p>}
  <div className="metricHero"><Readings items={primary(a)}/></div>
  <p className="sub">{race?'Toàn trình tính từ khi bắt đầu đến khi kết thúc trên đồng hồ, không phải thành tích chính thức.':a.display.basis==='moving'?'Thời gian di chuyển do nguồn cung cấp.':'Dùng thời gian tập do nguồn ghi nhận. Pace trung bình tính cho cả buổi.'}</p>

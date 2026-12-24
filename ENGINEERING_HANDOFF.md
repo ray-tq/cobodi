@@ -43,3 +43,11 @@ Separate time cohorts, paired pace, long-run series and typed revision equality 
 Changed backend/contract.py, backend/ingest.py, backend/readmodel.py, docs/ANALYTICS.md, tests/test_analytics.py, web/app/experience.tsx, web/app/metrics.tsx plus status, decisions, handoff and manifest. Validation: 26 analytics, contract, history, workout and projection tests passed. Live reference matched within documented scope. Decision: Retain revision history, reject ambiguous totals from individual display, use measured paired times for aggregate pace.
 
 Remaining and next action: Complete readiness matrix and clean validation. Full history, step labels and adjusted versus effort semantics remain open.
+
+## Stage 5 · 2026-12-24 04:26 UTC · parent def0179
+
+Fourteen capability reviews, assessment input v1, findings register and budget-preserving selected priority implemented.
+
+Changed README.md, backend/history.py, backend/sync.py, docs/ARCHITECTURE.md, docs/DECISION_LOG.md, docs/FINDINGS.md, docs/KNOWN_LIMITATIONS.md, docs/READINESS.md, docs/SYNC_REVIEW.md, foundation/typed.py, tests/test_workouts.py, web/app/experience.tsx plus status, decisions, handoff and manifest. Validation: Stage 4 clean install 137 tests passed. Priority follow-up 45 targeted cases passed. No schema migration. Decision: Limit positive readiness to scoped observed analytics and keep private evidence local.
+
+Remaining and next action: Recheck clean regression and CI, then await Final Architect Review. See docs/READINESS.md and docs/FINDINGS.md. Do not enable Phase 2.
