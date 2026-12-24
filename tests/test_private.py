@@ -131,3 +131,65 @@ class Private(unittest.TestCase):
         key.unlink()
         with self.assertRaises(FileNotFoundError):
             create_app()
+
+    def test_release_and_recovery(self):
+        from scripts.private_runtime import generate,inspect_state,snapshot,unit
+        from backend.protection import Protection
+        from backend.private_access import credential
+        keys=self.keys.parent/"offline"
+        generate(keys)
+        with self.assertRaises(FileExistsError):
+            generate(keys)
+        sha="a"*40
+        self.assertIn("/opt/cobodi/"+sha,unit(sha))
+        with self.assertRaises(ValueError):
+            unit("develop")
+        with closing(sqlite3.connect(self.state/"personal.db")) as db,db:
+            db.execute("PRAGMA foreign_keys=ON")
+            db.execute("INSERT INTO provider_connections(owner,connection_id) VALUES ('local','fixture')")
+            db.executemany("""INSERT INTO request_ledger(owner,connection_id,request_id,method,status,priority)
+                VALUES ('local','fixture',?,'querySportRecords','ok',3)""",[(str(i),) for i in range(48)])
+        name=snapshot(self.state,keys/"archive")
+        info=inspect_state(self.state,sha)
+        self.assertEqual((info["health"],info["background_24h"],info["worker"]),("ok",48,"fenced"))
+        self.assertTrue(info["latest_archive"])
+        guard=Protection(self.state/"personal.db")
+        password=credential(keys/"archive").hex()
+        with closing(sqlite3.connect(guard.path)) as db,db:
+            db.execute("INSERT INTO display_settings VALUES ('local','UTC',1)")
+        guard.inspect(name,password)
+        guard.inspect(name,password,True)
+        with closing(sqlite3.connect(guard.path)) as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM display_settings").fetchone(),(0,))
+        self.assertEqual(self.client(create_app()).get(API).status_code,401)
+        self.assertEqual(inspect_state(self.state,sha)["background_24h"],48)
+
+    def test_private_http(self):
+        from threading import Thread
+        import socket
+        import uvicorn
+        with socket.socket() as sock:
+            sock.bind(("127.0.0.1",0))
+            url="http://127.0.0.1:"+str(sock.getsockname()[1])
+            server=uvicorn.Server(uvicorn.Config(create_app(),access_log=False,proxy_headers=False,log_level="error"))
+            thread=Thread(target=server.run,kwargs={"sockets":[sock]},daemon=True)
+            thread.start()
+            try:
+                import time
+                for _ in range(200):
+                    if server.started:
+                        break
+                    time.sleep(.05)
+                self.assertTrue(server.started)
+                with httpx.Client(base_url=url,trust_env=False,headers={**self.headers,"host":HOST}) as c:
+                    self.assertEqual(c.get(API).status_code,401)
+                    res=c.post("/login",data=self.data)
+                    self.assertEqual(res.status_code,303)
+                    cookie=COOKIE+"="+res.cookies[COOKIE]
+                    self.assertEqual(c.get("/api/v1/health",headers={"cookie":cookie}).json()["schema"],7)
+                    if Path("web/out/index.html").exists():
+                        self.assertEqual(c.get("/",headers={"cookie":cookie}).status_code,200)
+            finally:
+                server.should_exit=True
+                thread.join(10)
+            self.assertFalse(thread.is_alive())

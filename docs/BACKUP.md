@@ -13,3 +13,7 @@ Stop other instances and external DB writers. Select the original file in the co
 Confirmation triggers an encrypted safety snapshot with the entered password, writer exclusion and transactional SQLite backup into the live DB. Post-check failure restores the previous in-memory copy. After a host failure, allow SQLite to recover its journal, verify integrity, then select the safety backup if required. Never delete WAL or journal files manually. Keep the password for the safety copy. If verification fails, leave the live profile unchanged and inspect the original environment. Synthetic tests exercise rollback without replacing a personal DB.
 
 [Portable archive procedure](MACOS.md) creates an isolated profile on another host. Mac automatic backup uses Keychain instead of DPAPI. Configure separately on each host.
+
+## 004G private preview
+
+Use [private runbook](PRIVATE_RUNBOOK.md) for detached archive keys, isolated restore and ledger reconciliation. Never copy a live SQLite file.

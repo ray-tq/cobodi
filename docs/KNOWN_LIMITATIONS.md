@@ -34,3 +34,5 @@ Synthetic acceptance leaves live throughput, fairness, ETA and field completenes
 ## 004G
 
 004F limitations remain. Live throughput and account-wide quota unknown. No authorization for an external runtime or private data transfer.
+
+Private mode has no active scheduler, provider transport or application writes. No account selection, cloud ARM64 execution, systemd integration, live TLS validation or off-host recovery yet. See [runbook](PRIVATE_RUNBOOK.md).
