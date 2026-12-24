@@ -102,6 +102,7 @@ function DetailView({data,close,reload}:{data:Detail;close:()=>void;reload:()=>v
    reload()
   }catch{warn(true)}finally{save(false)}
  }
+ const [point,inspect]=useState("")
  const [history,set]=useState<Row[]>([])
  const [metric,pick]=useState(['road','trail'].includes(a.sport)?'pace':'hr')
  const heading=useRef<HTMLHeadingElement>(null)
@@ -111,6 +112,7 @@ function DetailView({data,close,reload}:{data:Detail;close:()=>void;reload:()=>v
  return ()=>controller.abort()},[a.id,a.sport,a.day,a.start,data])
  const values:Record<string,[string,(r:Row)=>N,string]>={pace:['Pace',r=>r.display.pace??null,'/km'],hr:['HR',r=>r.hr,'bpm'],power:['Công suất',r=>r.power,'W'],cadence:['Nhịp bước',r=>r.cadence,'spm'],gain:['Leo cao',r=>r.gain,'m']}
  const [,read,unit]=values[metric]
+ const chosen=history.find(r=>r.id===point)
  const max=Math.max(1,...history.map(r=>read(r)||0))
  const bpm=data.recovery.filter(r=>r.bpm!=null)
  const maxLap=Math.max(1,...data.laps.map(x=>x.hr||0))
@@ -144,15 +146,15 @@ function DetailView({data,close,reload}:{data:Detail;close:()=>void;reload:()=>v
  <div className="row"><small>0 s</small><small>{maxOffset} s</small></div><details><summary>Xem mẫu theo giây</summary><p>{data.recovery.map(r=>r.offset_s+'s · '+(r.bpm??'—')).join(' / ')}</p></details></>:<p>Chưa có mẫu phục hồi hợp lệ. Phần này tách riêng HR trong buổi.</p>}</section>
  <section id="block2" tabIndex={-1} className="card"><h2><Layers aria-hidden/>{isExercise?'Bài tập và hiệp':'Các vòng tập'}</h2>
  {data.laps.length?<><p className="sub">COROS · — chưa xác minh đơn vị hoặc thiếu dữ liệu. Tổng nằm riêng.</p>
- {[...new Set(data.laps.map(l=>l.group_no))].map(g=><div className="dataTable" key={g}><table><caption>Nhóm {g+1}</caption><thead><tr>{['Lap','Distance','Time','Avg HR','Avg Pace'].map(k=><th key={k}>{k}</th>)}</tr></thead>
- <tbody>{data.laps.filter(l=>l.group_no===g).map(l=><tr key={l.lap_no}>{[(l.step==='lap'?'Lap':l.step)+' '+l.lap_no,km(l.meters),time(l.seconds,true),number(l.hr,' bpm'),pace(l.pace)].map((v,i)=><td key={i}>{v}</td>)}</tr>)}</tbody></table></div>)}</>:<p>{isExercise?'Chưa xác minh bài, hiệp, số lần, tải hoặc thời gian giữ.':'Chưa có lap được lưu.'}</p>}</section>
+ {[...new Set(data.laps.map(l=>l.group_no))].map(g=><div className="dataTable" key={g}><table><caption>Nhóm {g+1}</caption><thead><tr>{['Lap','Cự ly','Thời gian','HR TB','Pace TB'].map(k=><th key={k}>{k}</th>)}</tr></thead>
+ <tbody>{data.laps.filter(l=>l.group_no===g).map(l=><tr key={l.lap_no}>{[(l.step==='lap'?'Lap':l.step)+' '+l.lap_no,km(l.meters),time(l.seconds,true),number(l.hr,' bpm'),pace(l.pace)].map((v,i)=><td key={i} data-title={['Lap','Cự ly','Thời gian','HR TB','Pace TB'][i]}>{v}</td>)}</tr>)}</tbody></table></div>)}</>:<p>{isExercise?'Chưa xác minh bài, hiệp, số lần, tải hoặc thời gian giữ.':'Chưa có lap được lưu.'}</p>}</section>
  {data.unresolved_groups>0&&<p>Đã tách nhóm chưa xác minh khỏi các vòng riêng.</p>}
  {data.totals.map(l=><section className="card" key={l.group_no}><b>Tổng · {km(l.meters)} · {time(l.seconds,true)} · {pace(l.pace)}</b></section>)}
  <section id="block3" tabIndex={-1} className="card"><h2>Thực hiện</h2><p>{data.laps.some(l=>l.step!=='lap')?'Các bước có nhãn nguồn trong bảng vòng.':'Chưa xác nhận loại từng bước.'} Chưa có kế hoạch đối chiếu.</p></section>
  <section id="block4" tabIndex={-1} className="card trends"><h2><Activity/>So sánh các buổi</h2>
  <p className="sub">Cùng môn, phân loại và cơ sở thời gian · {unit} · không phải chuỗi cảm biến</p>
  <div className="segment metricTabs">{Object.entries(values).map(([k,[title]])=><button key={k} aria-pressed={metric===k} onClick={()=>pick(k)}>{title}</button>)}</div>
- {history.some(r=>read(r)!=null)?<div className="chartBars">{history.map(r=><div key={r.id}><b>{metric==='pace'?time(read(r)):number(read(r))}</b><div style={{height:(read(r)??0)/max*95}}/><small>{date(r.day).slice(0,5)}</small></div>)}</div>:<p>Chưa đủ dữ liệu cho chỉ số này.</p>}</section>
+ {history.filter(r=>read(r)!=null).length>=2?<><div className="chartBars inspect">{history.map(r=><button key={r.id} aria-pressed={point===r.id} onClick={()=>inspect(r.id)}><b>{metric==='pace'?time(read(r)):number(read(r))}</b><span style={{height:(read(r)??0)/max*95}}/><small>{date(r.day).slice(0,5)}</small></button>)}</div><p role="status">{chosen?date(chosen.day)+' · '+(metric==='pace'?pace(read(chosen)):number(read(chosen),' '+unit)):'Chạm vào cột để xem giá trị.'}</p></>:<p>Chưa đủ dữ liệu cho chỉ số này.</p>}</section>
  <section id="block5" tabIndex={-1} className="card"><h2>Nhận xét huấn luyện</h2><p>{a.candidate?'Bản ghi nghi trùng, đã loại khỏi thống kê.':a.detail==='partial'?'Chỉ có một phần dữ liệu chi tiết.':'Chưa đủ bằng chứng đánh giá mức hoàn thành.'} Chưa có GPS đã xác minh.</p></section>
 
  </>

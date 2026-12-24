@@ -31,6 +31,17 @@ try{
    await page.locator((mobile&&route!=='settings'?'.dock':mobile?'.hub:not([href*="#"])':'aside nav')+(mobile&&route==='settings'?'':' a')+'[href="/'+route+'/"]').click()
    await page.locator(sel).first().waitFor()
    await capture(width+'-'+route)
+   if(route==='training'&&width===390){
+    await page.locator('.daysD button').first().click()
+    await page.locator('.daysD button[aria-pressed=true]').waitFor()
+    const hidden=page.getByLabel('Ẩn ngày và lịch hoạt động')
+    await hidden.check()
+    const pending=page.waitForEvent('download')
+    await page.getByRole('button',{name:'Tải PNG'}).click()
+    const file=await pending
+    assert.equal(file.suggestedFilename(),'COBODI-recap.png')
+    await file.delete()
+   }
    if(route==='activity'){
     await page.locator('.sportCard').first().focus()
     await page.keyboard.press('Enter')
@@ -40,6 +51,12 @@ try{
     await page.locator('.jump button').nth(2).click()
     await page.locator('#block2:focus').waitFor()
     await capture(width+'-splits')
+    if(width===390){
+     const bar=page.locator('.inspect button').first()
+     await bar.click()
+     assert.equal(await bar.getAttribute('aria-pressed'),'true')
+     await page.locator('#block4 [role=status]').waitFor()
+    }
     await page.reload()
     await page.locator('.detailHead').waitFor()
     await page.goBack()

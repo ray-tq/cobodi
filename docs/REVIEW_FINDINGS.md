@@ -74,3 +74,14 @@ The 44 dispositions above remain the baseline. Open limitations carry forward.
 |---|---|---|---|---|---|---|
 |RV-138|P0 cloud|No Linux secure credential storage|RV-139|Existing OS vault only, source reviewed|backend/platform_store.py, no secure Linux implementation validated|Block 004G deployment, accepted local scope unaffected|
 |RV-139|P0 cloud|Local-only network and authentication|RV-138|Loopback controls retained, no cloud identity|backend/app.py and test_loopback, no remote authorization|Block 004G deployment, accepted local scope unaffected|
+|RV-140|P1 local|Layer status cannot certify completeness|RV-094, RV-111, RV-119|004F code inspection and scoped profile check. backend/ingest.py writes partial for successful Detail and Lap|Field counts and layer states separated in center. No complete response contract|Keep open, require source-specific completeness criteria|
+
+### 004F evidence updates
+
+All preceding definitions, priorities, provenance, related IDs and limitations carry forward. Treat the original disposition column as the recommended disposition where no update follows. No full closures. Earlier sparse power concerns reflect historical evidence. Current applicable running power fields are present in the bounded sample.
+
+- RV-098, RV-105, RV-111, RV-113, RV-122 · history subtraction, opt-in continuation, queue ageing and mobile layer counts implemented. test_history covers window overlap, budget suspension and renewal. Live progress and sustained fairness pending.
+- RV-094–096, RV-100, RV-102–104, RV-112, RV-114, RV-119–120, RV-123–126, RV-131–133 · test_contract and test_revision2 plus field audit. Separate effort semantics, mixed lap coverage and unknown codes. No new provider mapping or step confirmation.
+- RV-099, RV-108–110, RV-117, RV-121, RV-127–129, RV-134–137 · mobile-smoke.mjs, activity-smoke.mjs and test_workouts cover navigation, synthetic reload, context and pagination. Owner design review, live edits over new revisions and high-volume navigation remain open. GPS RV-130 stays deferred.
+- RV-101 and RV-115 · independent review received. See KNOWN_LIMITATIONS.md and 004F.md. Dependency pin verified locally. Independent environment parity remains pending.
+- RV-097, RV-107 and RV-116 · no cross-job reuse claim. RV-106 and RV-118 retain previous date and v7 scope.

@@ -208,3 +208,16 @@ section[id^=block]{scroll-margin-top:84px}
  .content .centerR input[type=date]{max-width:100%}
  .app main{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
 }
+.inspect{grid-auto-columns:minmax(48px,1fr);overflow-x:auto;padding:6px}
+.inspect button{display:grid;gap:6px;justify-items:center;font-size:12px;min-height:54px}
+.inspect button span{background:#287a98;border-radius:6px 6px 0 0;width:55%}
+.inspect button[aria-pressed=true]{background:#eaf7fa;outline:1px solid #287a98}
+@media(max-width:560px){
+ #block2 table,#block2 tbody{display:block;min-width:0;width:100%}
+ #block2 thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
+ #block2 tr{display:grid;grid-template-columns:1fr 1fr;background:#f6fafc;border-radius:14px;margin:10px 0}
+ #block2 td{display:grid;padding:8px 12px;white-space:normal;overflow-wrap:anywhere;text-align:left}
+ #block2 td:first-child{grid-column:1/-1;color:#163c50;font-weight:800;background:#eaf7fa}
+ #block2 td:not(:first-child):before{content:attr(data-title);color:#456378;font-size:12px}
+ .calendarR .row button{min-width:44px}
+}

@@ -35,3 +35,11 @@ Mobile detail, Today, recap privacy, sync diagnostics and field semantics valida
 Changed backend/ingest.py, backend/quality.py, backend/readmodel.py, docs/004F.md, docs/METRICS.md, scripts/smoke.py, tests/test_contract.py, web/app/center.tsx, web/app/experience.tsx, web/app/preview.tsx, web/app/style.css, web/mobile-smoke.mjs plus status, decisions, handoff and manifest. Validation: Contract 3 passed. Chromium navigation across eight viewports and existing smoke passed separately. Decision: Keep effort semantics unresolved and expose layer coverage independently.
 
 Remaining and next action: Clean install and CI verification
+
+## Checkpoint 5 · 2026-12-24 05:30 UTC · parent 4a638f2
+
+Regression, mobile lap cards, chart inspection, readiness and future deployment dependencies reviewed
+
+Changed docs/004F.md, docs/ARCHITECTURE.md, docs/KNOWN_LIMITATIONS.md, docs/READINESS.md, docs/REVIEW_FINDINGS.md, docs/SYNC_REVIEW.md, web/app/experience.tsx, web/app/preview.tsx, web/app/style.css, web/mobile-smoke.mjs plus status, decisions, handoff and manifest. Validation: Clean Mac backend 141 passed, refreshed build and eight simulated viewport checks passed. Decision: Keep all fourteen capability classifications unchanged pending stronger evidence.
+
+Remaining and next action: Check final head and submit gate matrix for review

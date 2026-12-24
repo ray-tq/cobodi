@@ -38,3 +38,24 @@ Future scope preserves detailed workout prescription, proactive evidence discove
 
 ## 004F review scope
 Retain all fourteen classifications and the v1.0 contract until evidence supports an explicit revision.
+
+### 004F reassessment
+
+Read together with the input, minimum history and dependencies in each matrix row above. The current bounded sample covers road, trail and swim. No new verified window since baseline. All current detail and lap layers remain partial by adapter design. Some individual fields are usable. No capability upgrade or approval for inference.
+
+|Capability|Coverage and field quality|Implementation and verification|Retain|
+|---|---|---|---|
+|Basic activity analytics|Observed distance and workout clocks, missing movement|Paired reducers and card fixtures tested|READY WITH LIMITATIONS|
+|Historical trends|No two complete equivalent intervals|Calendar observed only, period fixture|INSUFFICIENT DATA|
+|Running assessment|Road reference, no comparable workload baseline|Summary comparison only, no model|INSUFFICIENT DATA|
+|Individual intensity profile|No validated threshold series|No model or calibration|NOT IMPLEMENTED|
+|Training load|Session estimates, no verified complete daily series|Source display tested, no interpretation validation|PENDING VALIDATION|
+|Recovery|Discrete samples only, no longitudinal sleep or readiness|Sample rendering tested, no recovery score|INSUFFICIENT DATA|
+|Race performance|No verified result reference|Watch basis and missing context tests only|PENDING VALIDATION|
+|Long-run progression|Insufficient tagged comparable sessions|Explicit tags and reducer fixture only|INSUFFICIENT DATA|
+|HR drift and aerobic decoupling|No synchronized HR and output streams|No algorithm or validation|NOT IMPLEMENTED|
+|Running power|Observed session power, no calibrated history|Field coverage only, no trend validation|INSUFFICIENT DATA|
+|Trail intelligence|Sparse terrain and gain data|Trail card checked, no terrain inference|INSUFFICIENT DATA|
+|Swimming intelligence|Distance and duration, unresolved lap units and SWOLF|Swim layouts checked, stroke metrics unverified|PENDING VALIDATION|
+|Strength and Core|No verified sets or weight mapping|Synthetic empty states only|NOT IMPLEMENTED|
+|Goal feasibility and adaptation|No verified constraints or period baseline|No prescription or assessment engine|NOT IMPLEMENTED|
