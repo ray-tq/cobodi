@@ -11,3 +11,7 @@ PO-004F-05/06/07 recorded. Merge and tree verified, local read-only aggregate ba
 ### Checkpoint 1 · 2026-12-24 09:53 UTC · parent dd6f876
 
 Official pricing, threat model, sizing estimates, migration options and provider constraints reviewed in docs/CLOUD.md. Zero-cost entitlement and private OAuth blocked on confirmation. Next implement isolated security tests.
+
+### Checkpoint 2 · 2026-12-24 09:54 UTC · parent dd99ad6
+
+Private read-only mode and Linux vault implemented. Five POSIX synthetic tests passed on Mac for authentication, expiry, cross-owner rejection, vault recovery, tampering and sync fence. Hosted Linux results tracked in PR. No real HTTPS or Linux service claim. Next validate release and backup.

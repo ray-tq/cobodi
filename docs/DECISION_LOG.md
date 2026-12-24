@@ -129,3 +129,5 @@
 |Architect Recommendation E|Local trust boundary|Private mobile access|Overlay HTTPS plus owner login|Two checks|Public ingress|Restrict devices|Overlay dependency|Proposed|
 |Engineering Decision G|Shared budget|Prevent double reads|Keep Mac sole owner and fence preview|No distributed coordination|Active-active|No cloud reads|Backfill still Mac-dependent|Implemented policy|
 |Open Question|Before signup|Confirm cost and OAuth|Defer region, provider, authorization and transfer selection|No tenant evidence|Remain local|No cost incurred|Live gate pending|Open|
+|Engineering Decision F|Linux has no DPAPI or Apple Keychain|Vault recovery across restarts|AES-GCM with detached 256-bit credential and restricted state|Reuse established library|Host keyring|POSIX-only preview|Root access remains trusted|Implemented, synthetic|
+|Engineering Decision|Private preview|Authenticate owner separately from network|One high-entropy login and short server session|No signup or passwords in SQLite|Overlay alone|Read-only preview only|Login invalidates prior session|Synthetic validation|

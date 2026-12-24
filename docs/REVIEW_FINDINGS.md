@@ -112,3 +112,7 @@ All preceding definitions, priorities, provenance, related IDs and limitations c
 |150|Implemented, contract PASS|Shared Glyph and paint geometry and tokens. All 13 groups and Core alias tested.|
 
 Browser coverage and synthetic boundaries are recorded in [R03](004F_R03.md).
+
+## 004G · private preview
+
+RV-138 implemented for POSIX with detached secrets and atomic encrypted storage. RV-139 has a separate owner login, strict host and origin, short server session and no provider access. Both remain conditional on actual ARM64 service, credential delivery, private TLS and perimeter verification. RV-140–143 remain as in R03.

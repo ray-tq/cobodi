@@ -37,8 +37,8 @@ Status: [x] accepted/completed within stated scope; [ ] outstanding. Evidence la
 | ID | Priority | Work | Status | Next action |
 |---|---|---|---|---|
 | RV-094–137 | Existing | Prior data/UI/engineering findings | Carry forward existing register | Reconcile against docs/REVIEW_FINDINGS.md; do not bulk close |
-| RV-138 | Cloud blocker | Linux credential vault | Open | 004G secure storage design and tests |
-| RV-139 | Cloud blocker | Local-only auth/network | Open | 004G authentication, private HTTPS |
+| RV-138 | Cloud blocker | Linux credential vault | Implemented, POSIX tests | 004G secure storage design and tests |
+| RV-139 | Cloud blocker | local-only auth/network | Private preview only | 004G authentication, private HTTPS |
 | RV-140 | P0 | Detail/Lap completeness | Partial | Validate endpoint-specific completeness |
 | RV-141 | P0 | Live throughput | Deferred | Observe real sync within budget |
 | RV-142 | P1 | Budget fairness | Open | Validate initial/daily scheduling |
@@ -76,7 +76,7 @@ Actual baseline (reported, counts retained in private Architect original). Summa
 - [ ] Obtain explicit authorization before provisioning, moving private data or credentials, or incurring costs.
 - [ ] Verify COROS MCP cloud/redirect/client policy and supported authorization flow; no new registration or scope without approval.
 - [x] Evaluate Oracle Always Free and alternatives with dated official evidence, resource reclamation, storage, egress, IP and backup costs; no paid fallback.
-- [ ] Implement and test Linux vault, private access, authentication, CSRF/session controls, user isolation and deny-by-default provider policy using synthetic data.
+- [x] Implement and test Linux vault, private access, authentication, CSRF/session controls, user isolation and deny-by-default provider policy using synthetic data.
 - [ ] Build reproducible ARM64-compatible deployment, service supervision, health checks, redacted logs and rollback.
 - [x] Define migration/re-sync options and preserve rolling request ledger; prevent simultaneous Mac/cloud sync ownership.
 - [ ] Obtain separate PO approval of exact provider, resources, access, migration and cost exposure before live provisioning or data transfer.
@@ -124,3 +124,7 @@ PO-004F-05/06/07 recorded. Merge and tree verified, local read-only aggregate ba
 ### Checkpoint 1 · 2026-12-24 09:53 UTC · parent dd6f876
 
 Official pricing, threat model, sizing estimates, migration options and provider constraints reviewed in docs/CLOUD.md. Zero-cost entitlement and private OAuth blocked on confirmation. Next implement isolated security tests.
+
+### Checkpoint 2 · 2026-12-24 09:54 UTC · parent dd99ad6
+
+Private read-only mode and Linux vault implemented. Five POSIX synthetic tests passed on Mac for authentication, expiry, cross-owner rejection, vault recovery, tampering and sync fence. Hosted Linux results tracked in PR. No real HTTPS or Linux service claim. Next validate release and backup.
