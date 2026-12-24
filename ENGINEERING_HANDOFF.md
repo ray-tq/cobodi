@@ -19,3 +19,11 @@ Scoped road lap normalization, summary extensions and field quality added.
 Changed backend/contract.py, backend/ingest.py, backend/quality.py, backend/readmodel.py, docs/METRICS.md, tests/test_contract.py, tests/test_revision2.py, web/app/center.tsx plus status, decisions, handoff and manifest. Validation: 29 synthetic contract, typed, revision and projection cases passed. No migration. Decision: Require paired group arithmetic and independent summary agreement. Classify unsupported import adapters separately.
 
 Remaining and next action: Validate bounded sync and reproject private evidence. Numeric step codes and other sport units remain open.
+
+## Stage 2 · 2026-12-24 04:15 UTC · parent 7d1d9c3
+
+Historical batches retain remaining essential enrichment and skip persisted layers on retry.
+
+Changed backend/history.py, backend/sync.py, docs/SYNC_REVIEW.md plus status, decisions, handoff and manifest. Validation: 31 synthetic sync/history/revision tests passed. Encrypted snapshot verified before atomic local reprocessing. One bounded live window verified. SQLite v7 unchanged. Decision: Keep v7 wire priorities and per-session validation. No additional provider tools.
+
+Remaining and next action: Implement context-aware R02 cards, classification and details. Keep session expiry and new-event latency open.

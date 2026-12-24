@@ -141,6 +141,7 @@ class Session(ActivityReader):
             repo.historical=True
             ids=fetch(LIST,window=self.window)
             pending=[aid for aid in ids if repo.one("SELECT summary_state FROM activities"+WHERE+" AND activity_id=?",aid)[0]=="detected"]
+            self.history_pending=pending
             if pending:
                 aid=max(pending,key=lambda a:repo.activity(a)[4])
                 self.target=aid
@@ -191,6 +192,10 @@ class Session(ActivityReader):
                         " AND expected_sport=? AND abs(expected_ms-?)<=?",(*repo.key,sport,end*1000,30*MIN))
             return {}
         for tool in (SUMMARY,DETAIL,LAP):
+            if self.priority==3:
+                done=repo.one("SELECT summary_state,detail_state,lap_state FROM activities"+WHERE+" AND activity_id=?",self.target)
+                if done[(SUMMARY,DETAIL,LAP).index(tool)] in ("persisted","partial","complete"):
+                    continue
             if self.priority==2:
                 # No extra session and no automatic replay of a committed LIST.
                 if (self.service.spent(repo)>=self.service.budget or

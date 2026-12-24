@@ -91,6 +91,14 @@ def idle(service,r):
                 latest["state"]="partial"
             if session.delay:
                 db.execute("UPDATE sync_control SET blocked_ms=max(blocked_ms,?)"+WHERE,(now()+session.delay,*r.key))
+            # Queue all remaining essential reads once, scoped to the current revision.
+            if session.list_ok and state not in ("paused","cancelled"):
+                for aid in getattr(session,"history_pending",()):
+                    rev,summary,detail,laps=r.one("SELECT revision,summary_state,detail_state,lap_state FROM activities"+WHERE+" AND activity_id=?",aid)
+                    if summary=='detected' or 'pending' in (detail,laps):
+                        key=f"enrich/{aid}/{rev}"
+                        if not r.one("SELECT 1 FROM sync_jobs"+WHERE+" AND job_key=?",key):
+                            r.add("sync_jobs",job_id=uuid4().hex,job_key=key,priority=3,trigger_kind="enrich",status="queued")
             save(db,r.key,latest)
 
 

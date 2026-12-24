@@ -1,0 +1,13 @@
+# 004E · Sync review
+
+The active SQLite v7 connection and Keychain persisted across orderly restarts. Observed manual and adaptive reads retained unique labels. The bounded live run scanned one two-day provider window before prior coverage with cap one. The worker reported verified_range without truncation. This establishes only the requested provider interval. Outside explicit scanned windows coverage is unknown. Provider availability timestamps were unavailable. No forced expiry, account switch or outage on live credentials.
+
+GET /api/v1/history returns requested dates, scanned, todo, failed, truncated, lease and retry state. Coverage is local to the connection generation. The start/pause/resume/cancel endpoints bound slices to seven days, bisect full windows and flag saturated single days. Cancellation cannot retract in-flight reads. No absence-based deletion. A recent list revision is immutable, re-enrichment replaces typed projections within the same revision.
+
+Priority classes are logical. SQLite v7 wire numbers remain stable. P0 manual recent uses 0, P1 automatic detection uses 1, P2 essential recent enrichment uses 3 before idle P3 history (transport 2). A historical window uses one shared session for list and at most one immediate enrichment. Other detected revisions join the essential queue. This shares retry limits and may delay other jobs. P4 advanced adapters remain disabled. Explicit targeted UI refresh and strict five-way arbitration remain open. The background ceiling of 48 reads per rolling day is internal. Preserve existing manual and expected-event policy, Retry-After and backoff.
+
+## RV-097 and RV-107
+
+Measure sessions from initialize rows and sum mean initialize, initialized notification and tools/list latencies as an estimate of setup cost. MCP discovery dominated setup in the local sample. Multiple tool calls reused one initialized session in an enrichment batch and the bounded history batch. The fixture test_session_batch checks four tools and seven total request rows. Session reuse across jobs has no verified expiry recovery contract and remains deferred. Do not remove schema discovery for speed. No live end-to-end benchmark of a newly finished activity. Never substitute the age of a historical record for discovery latency.
+
+Synthetic coverage: test_sync, test_history, test_revision2, test_typed, test_coros and test_protection exercise isolated transport failures, retries, fencing, deduplication, account boundaries, controls, revisions, expiry and recovery. No real account disruption. Natural renewal and sustained operation remain pending until observed. Exact private counts and measurements stay outside Git.
