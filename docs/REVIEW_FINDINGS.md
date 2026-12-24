@@ -94,3 +94,21 @@ All preceding definitions, priorities, provenance, related IDs and limitations c
 |RV-141 P0 local|Initial throughput limited by shared rolling budget and setup cost|097, 107, 111|Release bound and actual ledger restart verified. No new live window|Blocked on capacity and measured throughput|
 |RV-142 P1|Initial and daily workloads compete for the same slots|113, 141|Separate scheduling policies, common governor and ageing. Synthetic overlap and renewal tests|Open until sustained fairness observed|
 |RV-143 P1|No reliable historical progress estimate across unknown density and backoff|098, 105, 141|Counters, empty windows and earliest eligibility in Sync Center. Synthetic progress and controls verified|Partial. Await observed throughput, no completion ETA|
+
+## 004F R03 · current dispositions under PO-004F-01–04
+
+|RV|Disposition|Evidence or next review|
+|---|---|---|
+|140|Partial|Only scoped road distance and duration meet narrow criteria. Preserve partial detail and lap flags.|
+|141|Deferred live|Budget exhaustion and restart demonstrated. Measure actual throughput separately.|
+|142|Open|Shared allowance remains. Observe fairness over sustained competing work.|
+|143|Partial|Progress, empty windows and resumption demonstrated. No reliable ETA.|
+|144|Implemented, browser PASS|Today P0 above weekly load and compact recent links. Two labelled profiles and missing-data assertions.|
+|145|Improved|Date controls collapse. Search and sport remain visible. Review density on device.|
+|146|Improved|Essentials precede classification. Further editing separation deferred for visual review.|
+|147|Implemented|Coach is the default name. AI remains an optional setting.|
+|148|Implemented|Error and layer diagnostics expand separately from status and controls.|
+|149|Improved|Portrait recap heading and spacing adjusted. Further composition polish deferred.|
+|150|Implemented, contract PASS|Shared Glyph and paint geometry and tokens. All 13 groups and Core alias tested.|
+
+Browser coverage and synthetic boundaries are recorded in [R03](004F_R03.md).

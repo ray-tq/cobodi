@@ -1,11 +1,12 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 import {Glyph,paths,paint} from './activity-icons'
+import {Today,type Daily} from './today'
 import {sports} from './sports'
 import {Context,primary,Readings,workouts,km as distance,time as duration} from './metrics'
 type A=Context & {source:string;start:number;hr:number|null;speed:number|null;pace:number|null;gain:number|null;laps:string;id:string;day:string;sport:string;title:string;icon:string;meters:number|null;seconds:number|null;candidate:boolean}
 type Totals={count:number;days:number;seconds:number|null;missing_time:number;ambiguous:number;sports:Record<string,{count:number;meters:number|null;gain:number|null}>}
-type Period={today:string;week:Totals;recent:A[];load:{source_day:string;short_load:number|null;long_load:number|null}|null;first:string;last:string;days:{day:string;items:A[];state:string}[];weeks:Record<string,Totals>;totals:Totals;zone:string;coverage:{pending:boolean;last_update:number|null;history:{state:string;scanned:string[][];checkpoint?:number}}}
+export type Period={demoProfiles?:Record<'A'|'B',Daily>;today:string;week:Totals;recent:A[];load:{source_day:string;load_ratio:number|null;short_load:number|null;long_load:number|null}|null;first:string;last:string;days:{day:string;items:A[];state:string}[];weeks:Record<string,Totals>;totals:Totals;zone:string;coverage:{pending:boolean;last_update:number|null;history:{state:string;scanned:string[][];checkpoint?:number}}}
 const fmt=(s:string)=>s.split('-').reverse().join('/')
 const labels:Record<string,string>={no_record:'Không có bản ghi',unscanned:'Chưa quét',partial:'Chưa đủ',pending:'Đang chờ',recorded:'Đã ghi nhận',unresolved:'Nghi trùng'}
 const names:Record<string,string>={...sports,race:'Thi đấu',recovery:'Phục hồi'}
@@ -41,8 +42,8 @@ function Recap({p,month}:{p:Period;month:boolean}){
    if(!hideDates)line(fmt(p.first)+'   —   '+fmt(p.last),64,139,29)
    const numbers=[['count',String(v.count),'buổi tập'],['days',String(v.days),'ngày tập'],['seconds',v.seconds==null?'—':String(Math.round(v.seconds/60)),v.missing_time?'phút có dữ liệu':'phút tập']].filter(([k])=>show.includes(k))
    const first=numbers.shift()
-   const top=H*.22+65
-   line(first?.[1]||'COBODI',52,top,wide?165:210,'#163C50',480,900)
+   const top=H*(H===1920?.205:.22)+65
+   line(first?.[1]||'COBODI',52,top,wide?165:H===1920?242:210,'#163C50',480,900)
    line(first?.[2]||'Nhật ký',64,top+54,44)
    numbers.forEach(([,n,label],i)=>{line(n+' '+label,568,top-56+i*70,42,'#163C50',458)})
    const entries=Object.entries(v.sports).filter(([,a])=>a.count>0)
@@ -60,8 +61,8 @@ function Recap({p,month}:{p:Period;month:boolean}){
    })
    const y0=top+100+Math.ceil(entries.length/nCols)*step
    const lead=(new Date(p.first).getUTCDay()+6)%7,lines=Math.ceil((p.days.length+lead)/7)
-   const gap=Math.min(month?125:195,(H-138-y0-52)/lines)
-   const yBase=y0+Math.max(0,(H-138-y0-52-lines*gap)*.45)
+   const gap=Math.min(month?145:230,(H-138-y0-52)/lines)
+   const yBase=y0+Math.max(0,(H-138-y0-52-lines*gap)*.52)
    if(!hideDates)['T2','T3','T4','T5','T6','T7','CN'].forEach((s,i)=>line(s,97+i*138,yBase+31,24))
    if(!hideDates)p.days.forEach((d,i)=>{
     const x=60+((lead+i)%7)*138,y=yBase+45+Math.floor((lead+i)/7)*gap
@@ -130,23 +131,7 @@ export default function Preview({version,part="all"}:{version:string;part?:"all"
  function jump(day:string){pick('');go(day)}
  return <div className="lab stack">
  {part==="all"&&<a href="/training/">Về nhật ký</a>}
- {part!=="calendar"&&<>
- <section className="overviewD stack healthR">
- <div className="row"><div><small>{fmt(p.today)} · {p.zone}</small><h2>Hôm nay</h2></div><a className="linkR" href="/settings/">Đồng bộ ↗</a></div>
- <div className="dailyPlan"><article className="card"><Glyph kind="recovery" size={32}/><h2>Phục hồi và giấc ngủ</h2><p>Chưa có dữ liệu được cấp quyền.</p></article>
- <article className="card"><Glyph kind="race" size={32}/><h2>Kế hoạch hôm nay</h2><p>Chưa có bài tập theo kế hoạch.</p></article></div>
- <h2>Gần đây</h2><div className="cardsR">{p.recent.map(a=><ActivityCard key={a.id} a={a} zone={p.zone}/>)}{!p.recent.length&&<p>Chưa có hoạt động.</p>}</div>
- <div className="todayR"><article className="pulseD">
- <div className="row"><b>Nhịp tập luyện</b><small>ƯỚC TÍNH COROS</small></div>
- <strong>{p.load?.short_load??'—'}</strong><p>Tải ngắn hạn</p>
- <div className="loadR">Dài hạn · {p.load?.long_load??'—'}<span>{p.load?fmt(p.load.source_day)+(p.load.source_day!==p.today?' · dữ liệu cũ':''):'Chưa có dữ liệu'}</span></div>
- <p>Trạng thái tập luyện chưa được xác minh.</p></article>
-</div>
- <p>Mục tiêu và lịch thi đấu chưa được thiết lập.</p>
- <div className="card weekR"><div><small>TUẦN NÀY · COBODI TỔNG HỢP</small><h2>{p.week.count} buổi · {p.week.days} ngày tập</h2><p>{duration(p.week.seconds)} · có thời lượng {p.week.count-p.week.missing_time}/{p.week.count} buổi</p></div>
- <div className="barsR">{Object.entries(p.week.sports).filter(([,s])=>s.count).map(([k,s])=><div key={k}><Glyph kind={k} size={24}/><span>{sports[k]}</span><i style={{width:(s.count/Math.max(1,p.week.count)*100)+'%'}}/><b>{s.count}</b></div>)}</div></div>
- </section>
- </>}
+ {part!=="calendar"&&<Today p={p}/>}
  {part==="all"&&<Journal version={version} zone={p.zone}/>}
  {part!=="overview"&&<>
  <section className={'card stack calendarR '+(mosaic?'mosaicR':'detailR')}><div className="row"><div><small>{fmt(p.first)} — {fmt(p.last)}</small><h2>Lịch hoạt động</h2></div><div className="segment">{['Tuần','Tháng'].map((s,i)=><button key={s} aria-pressed={month===!!i} onClick={()=>{switchMode(!!i);pick('')}}>{s}</button>)}</div></div>

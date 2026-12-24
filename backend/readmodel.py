@@ -321,6 +321,8 @@ def install(app,store):
             payload["today"]=str(today)
             payload["week"]=aggregate([r for r in rows if str(today-timedelta(days=today.weekday()))<=r["day"]<=str(today)])
             payload["recent"]=rows[:3]
+            if getattr(app.state,"demo_profiles",None):
+                payload["demoProfiles"]=app.state.demo_profiles
             return payload
 
     @app.get(prefix+"/overview")

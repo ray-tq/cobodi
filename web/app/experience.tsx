@@ -24,7 +24,7 @@ const get=async<T,>(part:string,signal?:AbortSignal):Promise<T>=>{
  if(!r.ok)throw Error()
  return r.json()
 }
-function Badge({sport}:{sport:string}){return <Glyph kind={sport==='core'?'strength':sport} size={48}/>}
+function Badge({sport}:{sport:string}){return <Glyph kind={sport} size={48}/>}
 function Cards({rows,open}:{rows:Row[];open:(id:string)=>void}){
  return <div className="lab"><div className="cardsR">{rows.map(a=><button className="sportCard sessionR" key={a.id} onClick={()=>open(a.id)}>
  <div><Badge sport={a.sport}/><div><b>{a.title}{a.workout_type?' · '+workouts[a.workout_type]:''}</b><small>{date(a.day)} · {a.local_time}</small></div><ChevronRight/></div>
@@ -124,8 +124,6 @@ function DetailView({data,close,reload}:{data:Detail;close:()=>void;reload:()=>v
  <div className="jump" role="navigation" aria-label="Mục phân tích">{['Tổng quan','Hiệu suất','Vòng tập','Thực hiện','So sánh','Nhận xét'].map((v,i)=><button key={v} onClick={()=>{const el=document.getElementById('block'+i);el?.focus({preventScroll:true});el?.scrollIntoView({block:'start'})}}>{v}</button>)}</div>
  <section id="block0" tabIndex={-1} className="card detailHead"><div className="sportName"><Badge sport={a.sport}/><div><h2 tabIndex={-1} ref={heading}>{a.title}</h2>
  <p>{date(a.day)} · {a.provenance.join(' + ')}</p></div></div>
- <label className="intent">Loại buổi tập<select disabled={saving} value={a.workout_type||''} onChange={e=>void update(e.target.value)}>
- <option value="">Chưa phân loại</option>{Object.entries(workouts).filter(([k])=>run||k==='other'||(['cycling','swim','walking','hiking','trekking'].includes(a.sport)&&['race','simulation'].includes(k))).map(([k,v])=><option value={k} key={k}>{v}</option>)}</select></label>
  {a.source==='COROS'&&(a.detail==='pending'||a.laps==='pending'||a.summary==='detected')&&<button className="btn" onClick={()=>void prioritize()}>Ưu tiên bổ sung</button>}
  {queue&&<p role="status">{queue}</p>}
  {warning&&<p role="alert">Không lưu được phân loại trên máy.</p>}
@@ -133,6 +131,8 @@ function DetailView({data,close,reload}:{data:Detail;close:()=>void;reload:()=>v
  <p className="sub">{race?'Toàn trình tính từ khi bắt đầu đến khi kết thúc trên đồng hồ, không phải thành tích chính thức.':a.display.basis==='moving'?'Thời gian di chuyển do nguồn cung cấp.':'Dùng thời gian tập do nguồn ghi nhận. Pace trung bình tính cho cả buổi.'}</p>
  <Readings items={extras}/>
  {(a.aerobic!=null||a.anaerobic!=null)&&<div className="effect"><b>Training Effect · COROS</b><p>Ước tính từ nguồn · chưa xác minh ngưỡng phân loại</p><Readings items={[["Aerobic",number(a.aerobic,'',1),'load'],['Anaerobic',number(a.anaerobic,'',1),'load']]}/></div>}
+ <label className="intent">Loại buổi tập<select disabled={saving} value={a.workout_type||''} onChange={e=>void update(e.target.value)}>
+ <option value="">Chưa phân loại</option>{Object.entries(workouts).filter(([k])=>run||k==='other'||(['cycling','swim','walking','hiking','trekking'].includes(a.sport)&&['race','simulation'].includes(k))).map(([k,v])=><option value={k} key={k}>{v}</option>)}</select></label>
  <p className="sub">{a.source==='COROS'?('Tổng hợp '+stage(a.summary)+' · Chi tiết '+stage(a.detail)+' · Lap '+stage(a.laps)):'Tệp nhập · pace chạy tính từ thời lượng và quãng đường'} · — chưa có giá trị xác minh.</p>
  {a.candidate&&<p className="coverage">Có thể trùng với một nguồn khác. Hai bản ghi vẫn được giữ riêng.</p>}</section>
  <section id="block1" tabIndex={-1} className="card"><h2>Hiệu suất</h2>
@@ -205,14 +205,15 @@ export default function Experience({view,training,upload,empty,refresh}:{view:st
  if(uid)return detail&&detail.activity.id===uid?<DetailView key={uid} data={detail} close={close} reload={()=>change(String(Date.now()))}/>:<section className="card"><button onClick={close}>Quay lại</button><p>{fail?'Không thể mở hoạt động này.':'Đang tải chi tiết…'}</p></section>
  if(!home||fail&&!training)return <section className="card" role="status">{fail?'Không thể đọc dữ liệu.':'Đang đọc dữ liệu…'}{fail&&<button className="btn" onClick={()=>change(String(Date.now()))}>Tải lại</button>}</section>
  if(view==='coach')return <><section className="card stack"><h2>Nhìn lại quá trình tập</h2><p>{home.coverage.count} buổi đã lưu. Chỉ tổng hợp dữ liệu đã ghi nhận. Chưa có đánh giá thể lực hoặc giáo án cá nhân.</p><Link href="/settings/">Cài đặt Coach</Link></section>{home.coverage.count>0&&<Trends home={home}/>}</>
- if(!training&&!legacy&&home.coverage.count)return <><Preview version={version} part="overview"/><Indicators home={home}/><Trends home={home}/><SyncNow/><Coverage home={home}/><button className="btn" onClick={upload}>Nhập dữ liệu</button></>
+ if(!training&&!legacy&&!home.coverage.count)return <><Preview version={version} part="overview"/>{empty}</>
+ if(!training&&!legacy&&home.coverage.count)return <><Preview version={version} part="overview"/><details className="card"><summary>Xu hướng và kỷ lục cá nhân</summary><Indicators home={home}/><Trends home={home}/></details><SyncNow/><Coverage home={home}/><button className="btn" onClick={upload}>Nhập dữ liệu</button></>
  if(!training)return home.coverage.count?<Dashboard home={home} open={open} upload={upload}/>:empty
  return <>{!legacy&&view==="training"&&<Preview version={version} part="calendar"/>}<section className="card">
  <div className="row"><h2>Nhật ký hoạt động</h2><button className="btn" onClick={upload}><Upload/>Nhập dữ liệu</button></div>
  <div className="filters"><label><Search size={14}/>Tìm kiếm<input type="search" placeholder="Môn, nguồn, ngày…" value={q} onChange={e=>{search(e.target.value);page(0)}}/></label>
  <label>Môn thể thao<select value={sport} onChange={e=>{choose(e.target.value);page(0)}}><option value="">Tất cả</option>{Object.entries(sports).map(([key,val])=><option key={key} value={key}>{val}</option>)}</select></label>
- <label>Từ ngày<input type="date" value={start} onChange={e=>{from(e.target.value);page(0)}}/></label>
- <label>Đến ngày<input type="date" value={end} onChange={e=>{to(e.target.value);page(0)}}/></label></div>
+ <details className="periodFilter"><summary>{start||end?"Đang lọc ngày":"Khoảng ngày"}</summary><label>Từ ngày<input type="date" value={start} onChange={e=>{from(e.target.value);page(0)}}/></label>
+ <label>Đến ngày<input type="date" value={end} onChange={e=>{to(e.target.value);page(0)}}/></label></details></div>
  {fail?<p role="alert">{start&&end&&start>end?'Ngày kết thúc phải sau hoặc bằng ngày bắt đầu.':'Không đọc được nhật ký. Hãy tải lại.'}</p>:!feed?<p role="status">Đang tải hoạt động…</p>:feed.items.length?<Cards rows={feed.items} open={open}/>:<p>Không có hoạt động phù hợp.</p>}
  {feed&&feed.total>12&&<div className="row paging"><button disabled={!offset} onClick={()=>page(offset-12)}>← Trước</button><span>{offset+1}–{offset+feed.items.length} / {feed.total}</span><button disabled={offset+12>=feed.total} onClick={()=>page(offset+12)}>Tiếp →</button></div>}</section>
  <SyncNow/><Coverage home={home}/>

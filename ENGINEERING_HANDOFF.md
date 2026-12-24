@@ -4,7 +4,11 @@ Branch feature/CB-001-004F-v1 from develop. [PR #3](https://github.com/ray-tq/co
 
 Read latest checkpoint below first. Keep personal evidence local. Use existing read permissions only. No schema change planned. No deployment, PWA, AI or Phase 2. No merge of 004F without explicit approval.
 
-## Revision 02 · Architect Review
+## Current · R03 · Final Architect Review & Demo Acceptance
+
+Read [R03 execution report and gates](docs/004F_R03.md) first. PO-004F-01–04 supersede the R02 live requirement. [PR #4](https://github.com/ray-tq/cobodi/pull/4) remains open against develop. Use git log -1 and [head checks](https://github.com/ray-tq/cobodi/pull/4/checks) for the exact implementation revision. Timestamp, files and validation below under Checkpoint R03. No migration. Synthetic gallery outside Git. Live history deferred. Request Architect review and explicit PO acceptance before merge.
+
+## Historical · Revision 02 · Architect Review
 
 Read [budget investigation, progress, contract and gates](docs/004F_R02.md) first. PR #4 remains open on feature/CB-001-004F-v1. The current review revision supersedes the earlier checkpoint. Data BLOCKED pending a newly eligible live history window. Mobile evidence ready for independent review. Machine-specific ledger report and synthetic UI-only archive stay outside Git. See [head checks](https://github.com/ray-tq/cobodi/pull/4/checks).
 
@@ -98,3 +102,11 @@ Revision 02 Architect Review. Close reopened test connection before Windows clea
 Changed docs/004F_R02.md, tests/test_history.py plus status, decisions, handoff and manifest. Validation: All 15 history tests passed after explicit close. Decision: Release fixture handles explicitly across platforms.
 
 Remaining and next action: Verify final PR 4 checks and await review. Preserve existing queue
+
+## Checkpoint R03 · 2026-12-24 06:41 UTC · parent 2dd1cf7
+
+Final Architect Review and Demo Acceptance. Synthetic history, Today A and B, target comparison and 13 shared icons implemented.
+
+Changed ENGINEERING_HANDOFF.md, backend/readmodel.py, docs/004F_R03.md, docs/DECISION_LOG.md, docs/KNOWN_LIMITATIONS.md, docs/PRD.md, docs/READINESS.md, docs/REVIEW_FINDINGS.md, docs/ROADMAP.md, scripts/activity_fixture.py, scripts/smoke.py, tests/test_history_demo.py, web/app/activity-icons.tsx, web/app/center.tsx, web/app/experience.tsx, web/app/layout.tsx, web/app/preview.tsx, web/app/shell.tsx, web/app/target.ts, web/app/today.css, web/app/today.tsx, web/contract-smoke.mjs, web/mobile-smoke.mjs plus status, decisions, handoff and manifest. Validation: Local regression, TypeScript, build, browser and public index checks detailed in docs/004F_R03.md. Verify hosted results by SHA on PR 4. Decision: Keep presentation samples in the disposable app and replay temporary history responses for UI evidence.
+
+Remaining and next action: Await Architect and PO review. Keep PR open. No next phase.

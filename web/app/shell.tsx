@@ -11,7 +11,7 @@ import Coros,{label as corosLabel,type State} from './coros'
 import {api,type Overview,type Preferences,type Mode,type Activity} from './api'
 
 const nav=[
- ['','Tổng quan',LayoutDashboard],['training','Tập luyện',Pulse],['coach','AI Coach',MessagesSquare],
+ ['','Tổng quan',LayoutDashboard],['training','Tập luyện',Pulse],['coach','Coach',MessagesSquare],
  ['nutrition','Dinh dưỡng',Utensils],['recovery','Cơ thể & Hồi phục',HeartPulse],['race','Thi đấu',Flag],
  ['knowledge','Kho kiến thức',BookOpen],['settings','Cài đặt',Settings],['activity','Hoạt động',Pulse],['profile','Hồ sơ',UserRound]
 ] as const
@@ -23,7 +23,7 @@ function Profile(){
 }
 const modeName={free:'Free Mode',local:'Local AI',cloud:'Cloud AI'}
 const features:Record<string,string>={daily:'Phân tích hằng ngày',weekly:'Phân tích chuyên sâu tuần',research:'Nghiên cứu thể thao',discovery:'Tìm cơ hội cải thiện',plan:'Lập giáo án',vision:'Phân tích ảnh bữa ăn',chat:'Trò chuyện với AI Coach'}
-const messages:Record<string,string>={coach:'AI Coach chưa kết nối mô hình. Bạn có thể thiết lập quyền AI trong Cài đặt.',nutrition:'Chưa có nhật ký bữa ăn. Tính năng ghi nhận dinh dưỡng đang được phát triển.',recovery:'Chưa có dữ liệu phục hồi. Ứng dụng chưa hỗ trợ đồng bộ giấc ngủ và HRV.',race:'Chưa có giải đấu. Lịch thi đấu và mục tiêu sẽ được bổ sung ở giai đoạn sau.',knowledge:'Chưa có phương pháp được duyệt. Mỗi phương pháp cần được kiểm tra bằng chứng và tính an toàn.'}
+const messages:Record<string,string>={coach:'Dữ liệu quan sát trên máy.',nutrition:'Chưa có nhật ký bữa ăn. Tính năng ghi nhận dinh dưỡng đang được phát triển.',recovery:'Chưa có dữ liệu phục hồi. Ứng dụng chưa hỗ trợ đồng bộ giấc ngủ và HRV.',race:'Chưa có giải đấu. Lịch thi đấu và mục tiêu sẽ được bổ sung ở giai đoạn sau.',knowledge:'Chưa có phương pháp được duyệt. Mỗi phương pháp cần được kiểm tra bằng chứng và tính an toàn.'}
 function Sidebar({page,mode,close}:{page:string;mode?:Mode;close:()=>void}){
  return <aside><div className="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden><rect width="36" height="36" rx="11" fill="var(--primary)"/><path d="M5 24 15 9h6L11 24zm9 0 9-14 8 14h-6l-2-5-3 5z" fill="var(--primary-fg)"/></svg>CO<strong>BODI</strong><button className="mobile ml-auto" onClick={close} aria-label="Đóng"><X/></button></div>
  <nav>{nav.map(([id,label,Icon],i)=><div key={id}>{[0,6].includes(i)&&<small>{i?'Thư viện & hệ thống':'Không gian cá nhân'}</small>}<Link href={id?'/'+id+'/':'/'} onClick={close} aria-current={page===id?'page':undefined}><Icon/>{label}</Link></div>)}</nav>

@@ -59,3 +59,7 @@ Read together with the input, minimum history and dependencies in each matrix ro
 |Swimming intelligence|Distance and duration, unresolved lap units and SWOLF|Swim layouts checked, stroke metrics unverified|PENDING VALIDATION|
 |Strength and Core|No verified sets or weight mapping|Synthetic empty states only|NOT IMPLEMENTED|
 |Goal feasibility and adaptation|No verified constraints or period baseline|No prescription or assessment engine|NOT IMPLEMENTED|
+
+## 004F R03 · [review boundary](004F_R03.md)
+
+All capability ratings above carry forward unchanged. The relative target index is display arithmetic only. No verified new health, race prediction, readiness, adherence or adaptive coaching capability. Deployment remains documentation only.

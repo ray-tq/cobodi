@@ -27,6 +27,16 @@ try{
    assert.ok(await dock.locator('a').evaluateAll(items=>items.every(a=>a.offsetHeight>=44&&a.offsetWidth>=44&&a.getBoundingClientRect().bottom<=innerHeight)))
   }
   await capture(width+'-today')
+  assert.match(await page.locator('.focusGoal').innerText(),/94\.1%/)
+  assert.match(await page.locator('.focusGoal').innerText(),/\+15 phút/)
+  assert.ok(await page.locator('.smallRecent .sessionR').count()<=3)
+  if(width<=430)assert.ok(await page.locator('.todayWorkout').evaluate(el=>el.getBoundingClientRect().bottom<=2*innerHeight),'P0 '+width)
+  await page.locator('.demoStrip a[href="/?demo=B"]').click()
+  await page.locator('.demoStrip [aria-current="page"][href="/?demo=B"]').waitFor()
+  assert.equal(await page.locator('.signal,.goalStats,.fitnessRows,.workTitle').count(),0)
+  assert.match(await page.locator('.focusGoal').innerText(),/Chưa có dự đoán/)
+  assert.match(await page.locator('.todayWorkout').innerText(),/Chưa có bài tập/)
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   for(const [route,sel] of [['training','.calendarR .daysD button'],['activity','.filters'],['coach','.trends'],['profile','.hub'],['settings','.centerR']]){
    await page.locator((mobile&&route!=='settings'?'.dock':mobile?'.hub:not([href*="#"])':'aside nav')+(mobile&&route==='settings'?'':' a')+'[href="/'+route+'/"]').click()
    await page.locator(sel).first().waitFor()

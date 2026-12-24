@@ -46,7 +46,7 @@ export default function Center(){
  <div className="syncNumbers">{[['Thành công gần nhất',time(s.last_success)],['Mốc kiểm tra hằng ngày',s.enabled&&s.connected?time(Math.max(s.next_ms||0,s.budget_release||0)):'—'],['Lượt đọc nền · 24 giờ',s.spent+' / '+s.budget],['Chờ bổ sung',s.pending??0]].map(([k,v])=><div key={k}><small>{k}</small><b>{v}</b></div>)}</div>
  <p>Giới hạn nội bộ trong 24 giờ trượt. {s.budget_release?'Lượt nền có thể mở từ '+time(s.budget_release)+' · '+s.zone+'.':''}</p>
  <p>Tạm dừng tự động chỉ dừng dò hoạt động mới. Công việc lịch sử và bổ sung đã xếp hàng được quản lý riêng.</p>
- <details><summary>Lỗi gần đây · {s.errors.length}</summary>{s.errors.map((e,i)=><p key={i}>{time(e.at)} · {e.method} · {e.http===200?'Phản hồi không lưu được':e.http||'Mất kết nối'}</p>)}</details></section>
+ <details><summary>Chẩn đoán nâng cao · Lỗi gần đây · {s.errors.length}</summary>{s.errors.map((e,i)=><p key={i}>{time(e.at)} · {e.method} · {e.http===200?'Phản hồi không lưu được':e.http||'Mất kết nối'}</p>)}</details></section>
  <section className="card stack"><h2><CalendarRange/> Lịch sử COROS</h2>
  <div><b>{c.coros.count} buổi</b> · {c.coros.first||'—'} → {c.coros.last||'—'}<p>{h.scanned.length} khoảng đã quét · {h.todo.length} đang chờ · {h.failed.length+h.truncated.length} chưa giải quyết</p></div>
  <div className="initialSync"><b>Tải ban đầu · {h.requested?.join(' → ')||'Chưa chọn khoảng'}</b>
@@ -63,7 +63,7 @@ export default function Center(){
  <button className="btn" disabled={busy||!s.connected||running||resumable||!first||!last||first>last} onClick={()=>send('history/start?first='+first+'&last='+last+'&cap=2&continuous='+continuous)}>Tải lịch sử</button></div>
  <p>Mỗi đợt quét tối đa hai khoảng, mỗi khoảng tối đa 7 ngày. Bổ sung dữ liệu dùng chung ngân sách nền. Lượt đang gửi có thể hoàn tất khi dừng.</p>
  <div className="controlR">{[['pause','Tạm dừng tải'],['resume?cap=2','Tiếp tục tải'],['cancel','Hủy tải']].map(([key,label],i)=><button className="btn" key={key} disabled={busy||!s.connected||!(i===0?running:i===1?resumable:running||resumable)} onClick={()=>send('history/'+key)}>{label}</button>)}</div></section>
- <section className="card stack"><h2>Dữ liệu đã nhận</h2>
+ <details className="card"><summary>Chẩn đoán nâng cao · Dữ liệu đã nhận</summary>
  <p>Tổng hợp đã lưu · {c.enrichment.summary?.persisted||0}/{c.coros.count}</p>
  {Object.entries({detail:'Chi tiết',laps:'Vòng tập'}).map(([key,name])=>{
   const e=c.endpoints[key]
@@ -78,7 +78,7 @@ export default function Center(){
  {Object.entries(c.unknown_codes).map(([k,n])=><p key={k}>Mã môn chưa rõ {k} · {n} buổi</p>)}
  <details><summary>Độ đầy đủ theo môn</summary><div className="row"><select aria-label="Môn kiểm tra" value={selected||''} onChange={e=>pick(e.target.value)}>{Object.keys(c.metrics).map(k=><option value={k} key={k}>{sports[k]}</option>)}</select></div>
  <p>Đã xác minh / số buổi có áp dụng · mọi nguồn · loại nghi trùng</p>
- <div className="syncNumbers">{Object.entries(c.metrics[selected]||{}).map(([k,m])=><div key={k}><small>{fields[k]}</small><b>{m.applicable?m.verified+' / '+m.applicable:'—'}</b><small>{Object.entries(m).filter(([key])=>meanings[key]).map(([key,v])=>meanings[key]+' '+v).join(' · ')}</small></div>)}</div></details></section>
+ <div className="syncNumbers">{Object.entries(c.metrics[selected]||{}).map(([k,m])=><div key={k}><small>{fields[k]}</small><b>{m.applicable?m.verified+' / '+m.applicable:'—'}</b><small>{Object.entries(m).filter(([key])=>meanings[key]).map(([key,v])=>meanings[key]+' '+v).join(' · ')}</small></div>)}</div></details></details>
  <section className="card stack"><h2><Globe2/> Múi giờ hiển thị</h2><div className="controlR"><label>Tên IANA<input list="zones" aria-label="Múi giờ IANA" value={zone??s.zone} onChange={e=>edit(e.target.value)}/></label><datalist id="zones">{['Asia/Ho_Chi_Minh','Asia/Bangkok','Asia/Tokyo','America/New_York','Europe/Paris','UTC'].map(z=><option key={z}>{z}</option>)}</datalist><button className="btn" disabled={busy||!zone||zone===s.zone} onClick={()=>send('sync/options?zone='+encodeURIComponent(zone!))}>Lưu múi giờ</button></div><p>Đang dùng {s.zone}. Áp dụng ngay, giữ nguyên thời điểm gốc.</p></section>
  <p role="status">{msg}</p></div>
 }

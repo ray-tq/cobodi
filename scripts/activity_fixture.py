@@ -40,6 +40,7 @@ def add(app,i,code):
 
 def seed(app):
     s=app.state.sync
+    app.state.demo_profiles=examples()
     s.stop.set()
     s.wake.set()
     s.conn.http.close()
@@ -75,3 +76,20 @@ def timing(app):
          USING(owner,connection_id,activity_id,revision) WHERE label_id='500'""",(app.state.fixture_enrichment_end,)).fetchone()
         assert values and values[-1] is not None,values
         print("Synthetic ms: detect to store, store to enriched / calculated / render ack",values)
+
+
+def examples():
+    """Presentation fixtures for the disposable app only, never persisted."""
+    day=datetime.now(ZONE).date().isoformat()
+    goal=dict(name="HCMC Marathon",meters=42195,date="2027-01-17",seconds=14400,basis="elapsed",sub=True)
+    estimate=dict(meters=42195,seconds=15300,basis="elapsed",source="Nguồn mô phỏng",asOf=day,kind="fitness")
+    return dict(A=dict(
+        source="Giả lập",asOf=day,
+        health=dict(recovery=82,status="Phục hồi tốt",sleep=27000,quality="Tốt",hrv=58,rest=52),
+        fitness=dict(vo2=48,level=72,threshold=320,hr=165,trend="Ổn định"),
+        goal=dict(goal,prediction=estimate),
+        workout=dict(kind="planned",sport="road",name="Chạy nhẹ",objective="Sức bền cơ bản",
+                     seconds=2400,meters=6000,pace=400,heart="125–140",
+                     structure="10 phút khởi động · 25 phút chạy nhẹ · 5 phút thả lỏng",
+                     note="Thông số minh họa, không dùng làm chỉ định tập luyện.")),
+        B=dict(goal=goal))

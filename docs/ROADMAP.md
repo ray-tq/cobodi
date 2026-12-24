@@ -8,3 +8,7 @@
 - Phase 5 Nutrition, Body & Race
 - Phase 6 AI, Native App & Cross-device
 - Phase 7 Validation & Product Maturity
+
+## 004F R03 · [review boundary](004F_R03.md)
+
+Final Architect Review and Demo Acceptance precedes any merge. Track actual historical retrieval separately. No 004G, 004H or Phase 2 start.
