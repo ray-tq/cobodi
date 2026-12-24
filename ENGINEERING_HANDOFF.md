@@ -11,3 +11,11 @@ Approved baseline verified and Mac runtime healthy.
 Changed docs/ROADMAP.md plus status, decisions, handoff and manifest. Validation: SQLite integrity ok, schema 7, verified connection and automatic reconciliation, no migration. Decision: Start 004E from protected develop on a dedicated branch.
 
 Remaining and next action: Audit provider units and historical evidence before projection.
+
+## Stage 1 · 2026-12-24 04:13 UTC · parent 5d87ec6
+
+Scoped road lap normalization, summary extensions and field quality added.
+
+Changed backend/contract.py, backend/ingest.py, backend/quality.py, backend/readmodel.py, docs/METRICS.md, tests/test_contract.py, tests/test_revision2.py, web/app/center.tsx plus status, decisions, handoff and manifest. Validation: 29 synthetic contract, typed, revision and projection cases passed. No migration. Decision: Require paired group arithmetic and independent summary agreement. Classify unsupported import adapters separately.
+
+Remaining and next action: Validate bounded sync and reproject private evidence. Numeric step codes and other sport units remain open.

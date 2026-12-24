@@ -8,7 +8,7 @@ type Quality={verified:number;applicable:number;[key:string]:number}
 type Coverage={coros:{first:string;last:string;count:number};metrics:Record<string,Record<string,Quality>>;history:{state:string;scanned:string[][];todo:string[][];failed:string[][];truncated:string[][];calls:number;cap:number}}
 const fields:Record<string,string>={seconds:'Thời lượng',hr:'HR buổi',meters:'Cự ly',pace:'Pace',power:'Công suất',gain:'Leo cao',cadence:'Nhịp bước',speed:'Tốc độ',moving:'Di chuyển',elapsed:'Tổng thời gian',swolf:'SWOLF',sets:'Hiệp',lap_duration:'Thời gian vòng'}
 const stages:Record<string,string>={scanning:'Đang quét',backfilling:'Đang tải',partial:'Một phần',paused:'Tạm dừng',verified_range:'Đã quét khoảng yêu cầu',potentially_truncated:'Có thể thiếu',not_started:'Chưa bắt đầu',cancelled:'Đã hủy',failed:'Có lỗi'}
-const meanings:Record<string,string>={not_enriched:'Chưa bổ sung',missing:'Thiếu',parser_rejected:'Lỗi đọc',provider_unsupported:'Nguồn chưa hỗ trợ',unit_unverified:'Chưa rõ đơn vị',unknown_applicability:'Chưa rõ áp dụng',not_applicable:'Không áp dụng'}
+const meanings:Record<string,string>={not_enriched:'Chưa bổ sung',missing:'Thiếu',parser_rejected:'Lỗi đọc',adapter_unsupported:'Chưa hỗ trợ đọc',partial:'Một phần',provider_unsupported:'Nguồn chưa hỗ trợ',unit_unverified:'Chưa rõ đơn vị',unknown_applicability:'Chưa rõ áp dụng',not_applicable:'Không áp dụng'}
 async function request<T>(path:string,post=false):Promise<T>{
  const r=await fetch('/api/v1/'+path,{method:post?'POST':'GET',headers:{'X-CoachBODI':'1'},cache:'no-store'})
  if(!r.ok)throw Error(String(r.status))

@@ -39,7 +39,7 @@ def unified(db,key):
             coalesce(s.distance_m,d.distance_m,v.distance_m) AS meters,coalesce(s.workout_s,d.workout_s,v.duration_s) AS seconds,
             v.elapsed_s AS elapsed,coalesce(s.moving_s,d.moving_s) AS moving,coalesce(s.pace_s_km,d.pace_s_km,v.pace_s_km) AS pace,
             coalesce(s.hr_bpm,d.hr_bpm) AS hr,coalesce(s.power_w,d.power_w) AS power,coalesce(s.gain_m,d.gain_m) AS gain,coalesce(s.cadence_spm,d.cadence_spm) AS cadence,
-            coalesce(s.speed_m_s,d.speed_m_s,v.speed_m_s) AS speed,s.updated_ms AS summary_at,
+            coalesce(s.speed_m_s,d.speed_m_s,v.speed_m_s) AS speed,s.updated_ms AS summary_at,s.units AS summary_units,
             d.recovery_count,d.updated_ms AS detail_at,
             (SELECT count(*) FROM activity_laps l WHERE (l.owner,l.connection_id,l.activity_id,l.revision)=(a.owner,a.connection_id,a.activity_id,a.revision) AND l.source_time IS NOT NULL) AS has_lap_time,
             (SELECT count(*) FROM activity_laps l WHERE (l.owner,l.connection_id,l.activity_id,l.revision)=(a.owner,a.connection_id,a.activity_id,a.revision) AND json_extract(l.extension,'$.seconds') IS NOT NULL) AS known_lap_time,
@@ -53,6 +53,7 @@ def unified(db,key):
             labels[f"coros:{key[1]}:{item.pop('label_id')}"]=item
             item.update(source="COROS",sport=SPORTS.get(item["code"],"other"),source_day=item["day"],provider_name=None,candidate=False,
                         provenance=["COROS"],quality="partial" if item["detail"]!="complete" else "observed")
+            item.update(json.loads(item.pop("summary_units") or "{}").get("summary_v2",{}))
             result.append(item)
     for source,external,sport,stamp,duration,distance in db.execute(
             "SELECT source,external_id,sport,observed_at,duration_s,distance_m FROM sessions WHERE owner=?",
@@ -84,6 +85,8 @@ def unified(db,key):
             if (a["source"]!=b["source"] or a["source"]!="COROS") and (similar(a,b) or plausible):
                 a["candidate"]=b["candidate"]=True
     for a in result:
+        a["local_time"]=datetime.fromtimestamp(a["start"],zone).strftime("%H:%M")
+        a["fields"]={field:quality.state(a,field) for field in quality.APPLIES}
         a["match"]="unresolved" if a["candidate"] else "equivalent" if len(a["provenance"])>1 else "distinct"
     return result
 
@@ -177,11 +180,15 @@ def details(db,key,a):
     if key and a["source"]=="COROS":
         clause=SCOPE+" AND activity_id=? AND revision=?"
         args=(*key,a["id"],a["revision"])
-        laps=[dict(x) for x in db.execute("SELECT group_no,lap_no,source_distance,source_time,source_hr,source_pace,start_s,end_s,json_extract(extension,'$.seconds') AS seconds,json_extract(extension,'$.meters') AS meters FROM activity_laps"+clause+
-                                        " ORDER BY group_no,lap_no",args)]
+        laps=[dict(x) for x in db.execute("SELECT extension,group_no,lap_no,source_distance,source_time,source_hr,source_pace,start_s,end_s,json_extract(extension,'$.seconds') AS seconds,json_extract(extension,'$.meters') AS meters FROM activity_laps"+clause+
+                                        " ORDER BY group_no,coalesce(json_extract(extension,'$.ordinal'),lap_no)",args)]
+        for lap in laps:
+            extra=json.loads(lap.pop('extension'))
+            lap.update(step=extra.get('step','lap'),aggregate=extra.get('aggregate',False),pace=extra.get('pace'),
+                       hr=lap['source_hr'] if extra.get('contract') and 0<(lap['source_hr'] or 0)<=300 else None)
         samples=[dict(x) for x in db.execute("SELECT offset_s,bpm FROM recovery_samples"+clause+" ORDER BY offset_s",args)]
-    return dict(activity=a,laps=laps,recovery=samples,hr_kind="post_workout",unit="bpm",
-                granularity="summary",missing="unavailable",lap_units="unverified")
+    return dict(activity=a,laps=[l for l in laps if not l["aggregate"]],totals=[l for l in laps if l["aggregate"]],recovery=samples,hr_kind="post_workout",unit="bpm",
+                granularity="summary",missing="unavailable",lap_units="verified" if laps and all(l["seconds"] and l["meters"] is not None for l in laps) else "unverified")
 
 
 class Projection:
@@ -301,6 +308,16 @@ def install(app,store):
                 return stats
             return dict(coverage=cv,analytics=stats,indicators=indicators(db,key),recent=rows[:5],
                         source_counts=Counter(a["source"] for a in rows))
+
+    @app.get(prefix+"/quality")
+    def audit(start:date|None=None,end:date|None=None,sport:str=""):
+        if start and end and start>end or sport and sport not in TITLES:
+            raise HTTPException(422,"range")
+        with closing(store.connect()) as db:
+            rows,_=cache.page(db,scope(db),limit=-1)
+            rows=[a for a in rows if (not sport or sport==a["sport"]) and (not start or a["day"]>=str(start)) and (not end or a["day"]<=str(end))]
+            return dict(metrics=quality.report(rows),operations={op:Counter(a[k] for a in rows if a['source']=='COROS')
+                for op,k in [('queryActivitySummary','summary'),('queryActivityDetail','detail'),('queryActivityLapData','laps')]})
 
     @app.get(prefix+"/list")
     def feed(sport:str="",q:str=Query("",max_length=100),start:date|None=None,end:date|None=None,

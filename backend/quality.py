@@ -5,7 +5,7 @@ from .registry import TITLES
 
 RUN={"road","trail"}
 LAND=RUN|{"walking","hiking","trekking","cycling"}
-APPLIES={"seconds":None,"hr":None,"meters":LAND|{"swim"},"pace":RUN,"power":RUN|{"cycling"},
+APPLIES={"adjusted":RUN,"moving_pace":RUN,"calories":None,"load":None,"aerobic":None,"anaerobic":None,"seconds":None,"hr":None,"meters":LAND|{"swim"},"pace":RUN,"power":RUN|{"cycling"},
          "gain":LAND,"cadence":RUN,"speed":{"cycling"},"moving":LAND,"elapsed":None,
          "swolf":{"swim"},"sets":{"core","strength"},"lap_duration":LAND|{"swim"}}
 
@@ -27,7 +27,7 @@ def state(row,field):
     if row.get(field) is not None:
         return "verified"
     if row["source"]!="COROS":
-        return "provider_unsupported" if field not in ("meters","seconds","pace") else "missing"
+        return "adapter_unsupported" if field not in ("meters","seconds","pace") else "missing"
     if field in ("lap_duration","swolf","sets"):
         if row["laps"]=="failed":
             return "parser_rejected"
@@ -37,7 +37,7 @@ def state(row,field):
             return "verified"
         if field=="lap_duration" and row.get("has_lap_time") or field=="swolf" and row.get("has_swolf"):
             return "unit_unverified"
-        return "missing"
+        return "adapter_unsupported" if field=="sets" else "missing"
     if row["summary"]=="failed" or row["detail"]=="failed":
         return "parser_rejected"
     if row["summary"]=="detected" or row["detail"]=="pending":

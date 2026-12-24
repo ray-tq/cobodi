@@ -52,7 +52,7 @@ class Revision(unittest.TestCase):
         self.assertEqual(state(dict(a,sport='other'),'pace'),'unknown_applicability')
         self.assertEqual(state(a,'hr'),'not_enriched')
         self.assertEqual(state(dict(a,laps='failed'),'sets'),'parser_rejected')
-        self.assertEqual(state(dict(a,source='CSV'),'hr'),'provider_unsupported')
+        self.assertEqual(state(dict(a,source='CSV'),'hr'),'adapter_unsupported')
         self.assertEqual(state(dict(a,detail='partial',summary='persisted'),'hr'),'missing')
         self.assertEqual(report([a])['strength']['meters']['applicable'],0)
 

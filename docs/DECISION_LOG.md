@@ -71,3 +71,4 @@
 |Class|Trigger|Need|Decision|Reason|Alternative|Impact|Trade-off|Status|
 |---|---|---|---|---|---|---|---|---|
 |User Requirement|004E stage 0|Evidence-based readiness|Start 004E from protected develop on a dedicated branch|Approved baseline verified and Mac runtime healthy.|Defer stage|SQLite integrity ok, schema 7, verified connection and automatic reconciliation, no migration|Audit provider units and historical evidence before projection.|Review|
+|Engineering Decision|004E stage 1|Evidence-based readiness|Require paired group arithmetic and independent summary agreement. Classify unsupported import adapters separately|Scoped road lap normalization, summary extensions and field quality added.|Defer stage|29 synthetic contract, typed, revision and projection cases passed. No migration|Validate bounded sync and reproject private evidence. Numeric step codes and other sport units remain open.|Review|
