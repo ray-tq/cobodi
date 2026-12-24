@@ -30,3 +30,13 @@ Revision 02 distinguishes paired road time and distance from legacy layer flags.
 ## 004F R03 · [review boundary](004F_R03.md)
 
 Synthetic acceptance leaves live throughput, fairness, ETA and field completeness unresolved. Demo health, target, coaching and workout examples are presentation fixtures. Device review and optional visual polish remain.
+
+## 004G
+
+004F limitations remain. Live throughput and account-wide quota unknown. No authorization for an external runtime or private data transfer.
+
+Private mode has no active scheduler, provider transport or application writes. No account selection, cloud ARM64 execution, systemd integration, live TLS validation or off-host recovery yet. See [runbook](PRIVATE_RUNBOOK.md).
+
+## 004G Technical Closure Review
+
+Local access and Auto Sync require the Mac backend running and awake. No remote availability or independent sync is established. Oracle and Google Cloud eligibility, pricing, capacity, private OAuth, off-host recovery and Mac-off operation are deferred. No active cloud owner. Reassess only if hosting is reopened. A real phone cannot directly use the Mac loopback address. See [device feasibility](ROADMAP.md). Existing analytical limitations and RV-140–143 remain unchanged.

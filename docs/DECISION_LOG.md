@@ -116,3 +116,24 @@
 |Technical Constraint|Limited verified inputs|Avoid false claims|Leave unverified capabilities unavailable|No validated prediction model|Broader provider access|No new permissions|Sparse actual profile|Active|
 |Open Question|R03 review|Close revision|Does PO accept residual visual work and separate live follow-up?|Preserve explicit approval|Request focused revision|PR remains open|No automatic merge|Pending|
 |Engineering Decision|004F stage R03|Evidence-based readiness|Keep presentation samples in the disposable app and replay temporary history responses for UI evidence|Final Architect Review and Demo Acceptance. Synthetic history, Today A and B, target comparison and 13 shared icons implemented.|Defer stage|Local regression, TypeScript, build, browser and public index checks detailed in docs/004F_R03.md. Verify hosted results by SHA on PR 4|Await Architect and PO review. Keep PR open. No next phase.|Review|
+
+## 004G · Decisions (trigger includes why now)
+
+|Class and ID|Trigger / timing|Need|Decision|Rationale|Alternative|Impact|Trade-off|Status|
+|---|---|---|---|---|---|---|---|---|
+|User Requirement A · PO-004F-05/06|R03 accepted|Close mobile milestone|Merge reviewed PR into develop|Approved limited scope|Wait for live history|004F Conditional PASS|Carry RV-140–143|Approved and merged|
+|User Requirement B · PO-004F-07|Mac downtime|Independent mobile runtime|Start private cloud preparation|Test continuity|Local only|Research and synthetic implementation|More maintenance|Preparation approved|
+|User Requirement C|Hosting evaluation|Free-first|USD 0 recurring target|Avoid billing surprises|Paid service|No auto-upgrade|Capacity uncertain|Required|
+|User Requirement H|Private records at risk|Control publication and cost|Separate approval before provisioning, registration and migration|Minimize exposure|Automatic deployment|Authorization gate|Extra review|Required|
+|Architect Recommendation D|Hosting shortlist|Durable free compute|Evaluate OCI A1 Singapore|Persistent disk and headroom|Google e2-micro or Mac|Console verification required|Capacity and idle risk|Candidate only|
+|Architect Recommendation E|Local trust boundary|Private mobile access|Overlay HTTPS plus owner login|Two checks|Public ingress|Restrict devices|Overlay dependency|Proposed|
+|Engineering Decision G|Shared budget|Prevent double reads|Keep Mac sole owner and fence preview|No distributed coordination|Active-active|No cloud reads|Backfill still Mac-dependent|Implemented policy|
+|Open Question|Before signup|Confirm cost and OAuth|Defer region, provider, authorization and transfer selection|No tenant evidence|Remain local|No cost incurred|Live gate pending|Open|
+|Engineering Decision F|Linux has no DPAPI or Apple Keychain|Vault recovery across restarts|AES-GCM with detached 256-bit credential and restricted state|Reuse established library|Host keyring|POSIX-only preview|Root access remains trusted|Implemented, synthetic|
+|Engineering Decision|Private preview|Authenticate owner separately from network|One high-entropy login and short server session|No signup or passwords in SQLite|Overlay alone|Read-only preview only|Login invalidates prior session|Synthetic validation|
+|Engineering Decision|Rehearse releases now|Maintainable isolated runtime|Native single-worker systemd and SQLite v7|Use existing architecture|Container|Versioned service and restore checks|Supervisor and ARM64 still unverified|Prepared|
+|Technical Constraint|Deployment gate|Verify OS compatibility|Add standard public Ubuntu ARM64 checks|Avoid inferring Linux support from Mac|x86 only|CI matrix expanded|No live systemd proof|Review at PR head|
+|User Requirement / Product Owner Decision · 004G deferral|Account verification competes with current product priorities|Continue core COBODI development|Defer provider selection and deployment, retain local Mac runtime|Preserve portable engineering and prioritize product features|Continue signup and provisioning|Hosting removed from immediate path|App and Auto Sync depend on Mac uptime|Approved|
+|Architect Recommendation|Mobile validation should proceed independently of hosting|Evaluate real-device UX safely|Plan Mac-hosted synthetic mobile checks|Reuse local runtime and preserve boundaries|Wait for cloud|004H can be planned separately|Device-specific connectivity must be validated|Proposed only|
+|Technical Constraint|No verified cloud configuration|Preserve evidence limits|Keep cloud OAuth, free eligibility and independent runtime unverified|CI covers synthetic engineering only|Assume portability|Keep live gates open|No Mac-independent service|Deferred|
+|Open Question|Only if hosting reopens|Determine deployment viability|Which eligible provider, supported OAuth callback and Mac-off validation plan can be approved?|Requires current evidence|Continue locally|Reassess before provisioning|No provider selected|Deferred|

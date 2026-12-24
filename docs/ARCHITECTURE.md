@@ -16,3 +16,7 @@ Require Linux secret storage with scoped access and rotation, application authen
 ## 004H · PWA prerequisites only
 
 After the security design, review HTTPS, manifest, installability, app icons, standalone launch and route restoration. Plan a versioned service worker for approved static assets only with invalidation, upgrade recovery and offline unavailable states. Keep health data, accounts, callbacks and API responses out of persistent caches. Specify authentication renewal, logout cleanup and device loss handling. Test install, updates, safe areas, accessibility and network transitions on real devices. Native framework undecided.
+
+## 004G · preview boundary
+
+[Threat model, access, cost, provider and ownership design](CLOUD.md). Private read-only service must never inherit local scheduler or OAuth transport. Owner-bound database with one application session. Local mode remains independent.

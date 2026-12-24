@@ -13,3 +13,7 @@ Scientific Core, Playful Experience. One local React app, touch-first and deskto
 ## 004F R03 · approved amendment
 
 PO-004F-01 accepts synthetic history mechanism evidence independently of live coverage and intelligence. PO-004F-02 orders Today by health and recovery, current performance, target, Coach and workout, followed by weekly load and compact recent history. Preserve missing values, provenance and freshness. Keep planned, suggested, rest and unconfigured separate. PO-004F-03 preserves all 13 activity identities across surfaces. PO-004F-04 requires RV-144 and icon consistency and permits documented visual follow-up. [Contract and gates](004F_R03.md).
+
+## 004G
+
+Local-first Mac runtime remains primary. Independent hosting and provider selection are deferred. Future constraints include a zero recurring cost target, one owner and one sync worker. No automatic deployment or paid fallback. Separate deployment, credential, provider and transfer consent.

@@ -109,6 +109,19 @@ class Store:
 
 
 def create_app(path=None):
+    mode=os.environ.get("COBODI_MODE","local")
+    if mode not in ("local","private"):
+        raise ValueError("deployment mode")
+    access=None
+    if mode=="private":
+        from .private_access import prepare,offline
+        import httpx
+        if path is not None or os.environ.get("COBODI_SYNC_OWNER")!="mac":
+            raise ValueError("private preview requires fenced sync")
+        path,access,vault=prepare(Path(os.environ["COBODI_STATE"]),Path(os.environ["CREDENTIALS_DIRECTORY"]),
+                                  os.environ["COBODI_HOST"],os.environ["COBODI_OWNER"])
+    elif any(k in os.environ for k in ("COBODI_HOST","COBODI_OWNER","COBODI_STATE","COBODI_SYNC_OWNER")):
+        raise ValueError("private settings in local mode")
     if path is None:
         from .platform_store import profile
         path = profile()/"coach.sqlite3"
@@ -119,9 +132,22 @@ def create_app(path=None):
             if protection.schema(previous)==6:
                 guard.automatic(migration=True)
     store = Store(path)
+    if access:
+        path.chmod(0o600)
+        with closing(store.connect()) as db:
+            if db.execute("PRAGMA journal_mode=WAL").fetchone()!=("wal",):
+                raise ValueError("WAL unavailable")
     @asynccontextmanager
     async def lifespan(app):
         service=app.state.sync
+        if access:
+            try:
+                yield
+            finally:
+                service.conn.http.close()
+                with closing(store.connect()) as db:
+                    db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+            return
         service.bind()
         service.stop.clear()
         thread=Thread(target=service.loop,name="coachbodi-sync",daemon=True)
@@ -134,12 +160,19 @@ def create_app(path=None):
             thread.join(20)
 
     app = FastAPI(docs_url=None, redoc_url=None,lifespan=lifespan)
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost","127.0.0.1"])
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=[access.host] if access else ["localhost","127.0.0.1"])
     gateway = Gateway(store.runtime, {}, lambda _: False)
     gateway.ledger = Ledger(store)
     app.state.gateway = gateway
-    attach(app, Connection(path.parent))
+    if access:
+        conn=Connection(path.parent,httpx.Client(transport=httpx.MockTransport(offline)))
+        conn.vault=vault
+        attach(app,conn)
+    else:
+        attach(app, Connection(path.parent))
     install(app,store,app.state.coros)
+    if access:
+        app.state.sync.paused=True
     install_activity(app,store)
     protection.install(app,guard)
     active=0
@@ -205,6 +238,18 @@ def create_app(path=None):
             raise HTTPException(503,"database unavailable") from None
         except Exception:
             raise HTTPException(422,"invalid activity file") from None
+
+    if access:
+        @app.middleware("http")
+        async def authenticate(request: Request,call_next):
+            try:
+                response=await access.handle(request,call_next)
+            except Exception:
+                response=JSONResponse({"detail":"private service unavailable"},status_code=503)
+            response.headers.update({"Cache-Control":"no-store","X-Frame-Options":"DENY",
+                "Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff",
+                "Content-Security-Policy":"frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"})
+            return response
 
     if (ROOT/"web/out/index.html").is_file():
         app.mount("/", StaticFiles(directory=ROOT/"web/out",html=True),name="ui")
