@@ -30,6 +30,14 @@ class Contract(unittest.TestCase):
         self.assertFalse(running_contract(groups,100,800,500))
         self.a.fetch(base.response(dict(labelId="001",sportType=100,lapGroups=groups)),LAP,"enrich",aid)
         rows=[json.loads(r[0]) for r in self.db.execute("SELECT extension FROM activity_laps ORDER BY group_no,lap_no")]
+        from backend.quality import paired_complete
+        context=dict(code=100,summary_m=1500,summary_pace=500)
+        items=[(0,1,rows[0]),(0,2,rows[1]),(1,1,rows[2])]
+        self.assertTrue(paired_complete(context,items))
+        for corrupt in (items[:-1],items[1:],items+items[-1:]):
+            self.assertFalse(paired_complete(context,corrupt))
+        for changed in (dict(code=300),dict(omitted_lap=True),dict(summary_m=1600)):
+            self.assertFalse(paired_complete({**context,**changed},items))
         self.assertEqual(sum(r["meters"] for r in rows if not r["aggregate"]),1500)
         self.assertEqual([r["step"] for r in rows],["warmup","lap","lap"])
         self.assertEqual(self.db.execute("SELECT workout_s,gain_m,json_extract(units,'$.summary_v2.aerobic') FROM activity_summaries").fetchone(),(750,14,2.4))

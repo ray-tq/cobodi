@@ -85,3 +85,12 @@ All preceding definitions, priorities, provenance, related IDs and limitations c
 - RV-099, RV-108–110, RV-117, RV-121, RV-127–129, RV-134–137 · mobile-smoke.mjs, activity-smoke.mjs and test_workouts cover navigation, synthetic reload, context and pagination. Owner design review, live edits over new revisions and high-volume navigation remain open. GPS RV-130 stays deferred.
 - RV-101 and RV-115 · independent review received. See KNOWN_LIMITATIONS.md and 004F.md. Dependency pin verified locally. Independent environment parity remains pending.
 - RV-097, RV-107 and RV-116 · no cross-job reuse claim. RV-106 and RV-118 retain previous date and v7 scope.
+
+### 004F Revision 02 · Architect proposals evaluated
+
+|ID and priority|Definition and cause|Related|Implementation and validation evidence|Disposition|
+|---|---|---|---|---|
+|RV-140 P1|Legacy layer flags conflate storage and full interpretation|094, 111, 119|Scoped endpoint projection. test_contract, sealed reference and local aggregate inspection in 004F_R02.md|Partial. Paired road distance/time only. Full Detail and other sports unresolved|
+|RV-141 P0 local|Initial throughput limited by shared rolling budget and setup cost|097, 107, 111|Release bound and actual ledger restart verified. No new live window|Blocked on capacity and measured throughput|
+|RV-142 P1|Initial and daily workloads compete for the same slots|113, 141|Separate scheduling policies, common governor and ageing. Synthetic overlap and renewal tests|Open until sustained fairness observed|
+|RV-143 P1|No reliable historical progress estimate across unknown density and backoff|098, 105, 141|Counters, empty windows and earliest eligibility in Sync Center. Synthetic progress and controls verified|Partial. Await observed throughput, no completion ETA|

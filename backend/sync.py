@@ -142,6 +142,8 @@ class Session(ActivityReader):
             ids=fetch(LIST,window=self.window)
             pending=[aid for aid in ids if repo.one("SELECT summary_state FROM activities"+WHERE+" AND activity_id=?",aid)[0]=="detected"]
             self.history_pending=pending
+            self.history_unique=len(ids)
+            self.history_new=repo.history_new
             if pending:
                 aid=max(pending,key=lambda a:repo.activity(a)[4])
                 self.target=aid
@@ -272,9 +274,16 @@ class Sync:
         pref=db.execute("SELECT auto FROM display_settings WHERE owner=?",(OWNER,)).fetchone()
         return bool(pref[0]) if pref else True
 
+    def budget_status(self,r):
+        ts=now()
+        stamps=[t for t, in r.db.execute("SELECT created_ms FROM request_ledger"+WHERE+
+            " AND priority>0 AND method LIKE 'query%' AND created_ms>=? ORDER BY created_ms",
+            (*r.key,ts-DAY))]
+        # Inclusive lower bound. More than budget can be present after expected events.
+        return len(stamps),stamps[-self.budget]+DAY+1 if len(stamps)>=self.budget else None
+
     def spent(self,r):
-        return r.one("SELECT count(*) FROM request_ledger"+WHERE+
-                     " AND priority>0 AND method LIKE 'query%' AND created_ms>=?",now()-DAY)[0]
+        return self.budget_status(r)[0]
 
     def control(self,r):
         cursor=r.db.execute("SELECT * FROM sync_control"+WHERE,r.key)
@@ -519,9 +528,17 @@ def install(app,store,conn):
         data=sync.status()
         with closing(store.connect()) as db:
             r=sync.current(db)
-            data.update(zone=zone(db,ZONE).key,budget=sync.budget,spent=sync.spent(r) if r else 0,
+            used,release=sync.budget_status(r) if r else (0,None)
+            data.update(zone=zone(db,ZONE).key,budget=sync.budget,spent=used,budget_release=release,
                         enabled=sync.auto(db),errors=[])
             if r:
+                control=sync.control(r)
+                job=history.load(db,r.key)
+                constraints=[release or 0,control["blocked_ms"],job.get("lease",0),job.get("due",0)]
+                if job.get("continuous") and job["calls"]>=job["cap"]:
+                    constraints.append(job["renew_ms"])
+                if job["state"] in ("scanning","backfilling") and control["last_error"]!="auth":
+                    data["history_after"]=max(constraints)
                 data["errors"]=[dict(method=m,http=h,at=t) for m,h,t in db.execute(
                     "SELECT method,http,created_ms FROM request_ledger"+WHERE+" AND status='failed' ORDER BY rowid DESC LIMIT 5",r.key)]
         return data

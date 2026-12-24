@@ -221,3 +221,6 @@ section[id^=block]{scroll-margin-top:84px}
  #block2 td:not(:first-child):before{content:attr(data-title);color:#456378;font-size:12px}
  .calendarR .row button{min-width:44px}
 }
+.initialSync{padding:16px;border-radius:16px;background:#eaf7fa;color:#163c50;overflow-wrap:anywhere}
+.initialSync p{margin:8px 0;color:inherit}
+.initialSync [role=status]{font-weight:800}

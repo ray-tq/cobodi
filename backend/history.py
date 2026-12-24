@@ -108,6 +108,14 @@ def idle(service,r):
                 return
             state=latest["state"]
             advance(latest,session.full,None if session.list_ok else session.error or "failed",session.delay)
+            if session.list_ok:
+                # Count observations per response. Only first revisions count as new.
+                latest["last_progress"]=latest["checkpoint"]
+                if hasattr(session,"history_unique"):
+                    latest["observations"]=latest.get("observations",0)+session.history_unique
+                    latest["new_records"]=latest.get("new_records",0)+session.history_new
+                    if session.history_unique==0:
+                        latest.setdefault("empty",[]).append(list(map(str,session.window)))
             if state in ("paused","cancelled"):
                 latest["state"]=state
             if not latest.get("continuous") and latest["calls"]>=latest["cap"] and latest["state"]=="backfilling":

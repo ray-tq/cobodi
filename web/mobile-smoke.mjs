@@ -30,6 +30,10 @@ try{
   for(const [route,sel] of [['training','.calendarR .daysD button'],['activity','.filters'],['coach','.trends'],['profile','.hub'],['settings','.centerR']]){
    await page.locator((mobile&&route!=='settings'?'.dock':mobile?'.hub:not([href*="#"])':'aside nav')+(mobile&&route==='settings'?'':' a')+'[href="/'+route+'/"]').click()
    await page.locator(sel).first().waitFor()
+   await page.waitForURL(base+"/"+route+"/")
+   if(route==="activity")await page.locator(".sportCard").first().waitFor()
+   if(route==="settings")await page.locator("#sync-center .initialSync").waitFor()
+   await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}))
    await capture(width+'-'+route)
    if(route==='training'&&width===390){
     await page.locator('.daysD button').first().click()

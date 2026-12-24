@@ -4,7 +4,13 @@ Branch feature/CB-001-004F-v1 from develop. [PR #3](https://github.com/ray-tq/co
 
 Read latest checkpoint below first. Keep personal evidence local. Use existing read permissions only. No schema change planned. No deployment, PWA, AI or Phase 2. No merge of 004F without explicit approval.
 
-## Current review
+## Revision 02 · Architect Review
+
+Read [budget investigation, progress, contract and gates](docs/004F_R02.md) first. PR #4 remains open on feature/CB-001-004F-v1. The current review revision supersedes the earlier checkpoint. Data BLOCKED pending a newly eligible live history window. Mobile evidence ready for independent review. Machine-specific ledger report and synthetic UI-only archive stay outside Git. See [head checks](https://github.com/ray-tq/cobodi/pull/4/checks).
+
+Next action is to inspect the persisted request after rolling capacity returns. Preserve original permissions and the 365-day engineering scope. No forced retry or ledger reset. No schema migration, no merge, no 004G, 004H or Phase 2. The original 004F review and evidence below are historical.
+
+## Previous review
 
 [PR #4](https://github.com/ray-tq/cobodi/pull/4) into develop · [CI for current head](https://github.com/ray-tq/cobodi/pull/4/checks) · [Gate matrix](docs/004F.md) · [Findings](docs/REVIEW_FINDINGS.md) · [Readiness](docs/READINESS.md).
 
@@ -57,3 +63,11 @@ Final Architect Review and Mobile/Data Readiness Gate. Data blocked on live prog
 Changed ENGINEERING_HANDOFF.md, docs/004F.md, docs/SYNC_REVIEW.md, web/mobile-smoke.mjs plus status, decisions, handoff and manifest. Validation: Combined smoke and TypeScript passed. See docs/004F.md and current PR checks. Decision: Preserve background limit and wait for live evidence.
 
 Remaining and next action: Await Architect and Product Owner review of PR 4. No merge or new phase
+
+## Checkpoint R02 · 2026-12-24 05:50 UTC · parent 9cdc793
+
+Revision 02 Architect Review. Initial sync waiting on budget. Mobile evidence ready for review
+
+Changed ENGINEERING_HANDOFF.md, backend/history.py, backend/ingest.py, backend/quality.py, backend/readmodel.py, backend/sync.py, docs/004F_R02.md, docs/DECISION_LOG.md, docs/KNOWN_LIMITATIONS.md, docs/REVIEW_FINDINGS.md, tests/test_contract.py, tests/test_history.py, web/app/center.tsx, web/app/style.css, web/mobile-smoke.mjs plus status, decisions, handoff and manifest. Validation: 15 history and 3 contract cases passed, build, TypeScript, 8 viewports, simulated Sync Center and live restart verified. Decision: Keep legacy layer flags and expose separate contract assessments.
+
+Remaining and next action: Observe eligible live window and await review of PR 4

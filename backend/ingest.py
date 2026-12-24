@@ -195,6 +195,8 @@ class Ingest(Scope):
                 require(all(str(day[0])<=r["source_day"]<=str(day[1]) for r in rows))
             ids=list(dict.fromkeys(self.upsert(r,rid) for r in rows))
             if historical:
+                self.history_new=self.one("SELECT count(*) FROM activity_revisions"+WHERE+
+                    " AND request_id=? AND revision=1",rid)[0]
                 for ident in ids:
                     self.db.execute("UPDATE outbox SET delivered_ms=?"+WHERE+
                         " AND kind='detected' AND activity_id=? AND delivered_ms IS NULL",(now(),*self.key,ident))
