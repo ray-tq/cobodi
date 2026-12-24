@@ -280,7 +280,7 @@ class Sync:
             " AND priority>0 AND method LIKE 'query%' AND created_ms>=? ORDER BY created_ms",
             (*r.key,ts-DAY))]
         # Inclusive lower bound. More than budget can be present after expected events.
-        return len(stamps),stamps[-self.budget]+DAY+1 if len(stamps)>=self.budget else None
+        return len(stamps),stamps[-self.budget]+DAY+1 if 0<self.budget<=len(stamps) else None
 
     def spent(self,r):
         return self.budget_status(r)[0]

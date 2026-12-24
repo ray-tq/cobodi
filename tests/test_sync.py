@@ -130,6 +130,7 @@ class SyncTests(unittest.TestCase):
 
     def test_budget(self):
         self.s.budget=0
+        self.assertEqual(self.s.budget_status(self.r),(0,None))
         self.s.tick()
         self.assertEqual(self.calls,[])
         self.s.trigger(True)

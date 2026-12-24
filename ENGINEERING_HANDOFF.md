@@ -71,3 +71,14 @@ Revision 02 Architect Review. Initial sync waiting on budget. Mobile evidence re
 Changed ENGINEERING_HANDOFF.md, backend/history.py, backend/ingest.py, backend/quality.py, backend/readmodel.py, backend/sync.py, docs/004F_R02.md, docs/DECISION_LOG.md, docs/KNOWN_LIMITATIONS.md, docs/REVIEW_FINDINGS.md, tests/test_contract.py, tests/test_history.py, web/app/center.tsx, web/app/style.css, web/mobile-smoke.mjs plus status, decisions, handoff and manifest. Validation: 15 history and 3 contract cases passed, build, TypeScript, 8 viewports, simulated Sync Center and live restart verified. Decision: Keep legacy layer flags and expose separate contract assessments.
 
 Remaining and next action: Observe eligible live window and await review of PR 4
+
+### Revision 02 · Budget boundary follow-up
+The first local full run exposed one zero-budget error. See docs/004F_R02.md. Production allowance unchanged. Verify final SHA on PR #4. Live backfill still awaits capacity.
+
+## Checkpoint R02-final · 2026-12-24 05:52 UTC · parent bc705ad
+
+Revision 02 Architect Review. Zero-budget release time corrected
+
+Changed ENGINEERING_HANDOFF.md, backend/sync.py, docs/004F_R02.md, tests/test_sync.py plus status, decisions, handoff and manifest. Validation: 17 targeted sync cases passed after correction. See exact head CI. Decision: A disabled allowance has no predicted opening time.
+
+Remaining and next action: Preserve live queue and await Architect Review of PR 4
