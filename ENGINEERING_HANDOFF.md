@@ -4,6 +4,12 @@ Branch feature/CB-001-004F-v1 from develop. [PR #3](https://github.com/ray-tq/co
 
 Read latest checkpoint below first. Keep personal evidence local. Use existing read permissions only. No schema change planned. No deployment, PWA, AI or Phase 2. No merge of 004F without explicit approval.
 
+## Current review
+
+[PR #4](https://github.com/ray-tq/cobodi/pull/4) into develop · [CI for current head](https://github.com/ray-tq/cobodi/pull/4/checks) · [Gate matrix](docs/004F.md) · [Findings](docs/REVIEW_FINDINGS.md) · [Readiness](docs/READINESS.md).
+
+Implementation through c97037e. Final checkpoint selects a stable road fixture for the comparison test and clarifies read_timing evidence. Local Personal Alpha only. A blocked on live historical progress with no spare background budget. B conditional on visual review and simulated devices. Preserve the queued request. No schema, provider permissions or host changes. No cloud, PWA or Phase 2 implementation. Public records exclude local counts, route data, diagnostics, images and credentials. See docs/004F.md for rollback and validation. Stop for Architect and Product Owner review.
+
 ## Checkpoint 1 · 2026-12-24 05:19 UTC · parent 1a1ab29
 
 004E closed and approved roadmap recorded
@@ -43,3 +49,11 @@ Regression, mobile lap cards, chart inspection, readiness and future deployment 
 Changed docs/004F.md, docs/ARCHITECTURE.md, docs/KNOWN_LIMITATIONS.md, docs/READINESS.md, docs/REVIEW_FINDINGS.md, docs/SYNC_REVIEW.md, web/app/experience.tsx, web/app/preview.tsx, web/app/style.css, web/mobile-smoke.mjs plus status, decisions, handoff and manifest. Validation: Clean Mac backend 141 passed, refreshed build and eight simulated viewport checks passed. Decision: Keep all fourteen capability classifications unchanged pending stronger evidence.
 
 Remaining and next action: Check final head and submit gate matrix for review
+
+## Checkpoint 6 · 2026-12-24 05:32 UTC · parent c97037e
+
+Final Architect Review and Mobile/Data Readiness Gate. Data blocked on live progress, UX conditional
+
+Changed ENGINEERING_HANDOFF.md, docs/004F.md, docs/SYNC_REVIEW.md, web/mobile-smoke.mjs plus status, decisions, handoff and manifest. Validation: Combined smoke and TypeScript passed. See docs/004F.md and current PR checks. Decision: Preserve background limit and wait for live evidence.
+
+Remaining and next action: Await Architect and Product Owner review of PR 4. No merge or new phase

@@ -43,7 +43,8 @@ try{
     await file.delete()
    }
    if(route==='activity'){
-    await page.locator('.sportCard').first().focus()
+    await page.locator('.filters select').selectOption('road')
+    await page.locator('.sportCard').filter({has:page.getByText('Chạy',{exact:true})}).first().focus()
     await page.keyboard.press('Enter')
     await page.locator('.detailHead h2:focus').waitFor()
     await capture(width+'-detail')
