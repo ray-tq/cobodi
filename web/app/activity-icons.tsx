@@ -106,14 +106,15 @@ export const paths:Record<string,string[]>={
   "M12 16Q24 23 36 16M17 38V29Q24 25 31 29V38M20 32H28M24 17V23"
  ]
 }
+const outline=2.6
 export function asset(kind:string){return paths[taxonomy[kind]?.icon||kind]||paths.other}
 export function Glyph({kind,size=28,label}:{kind:string,size?:number,label?:string}){
  const [,fill,stroke,...layers]=asset(kind)
- return <svg role={label?'img':undefined} aria-label={label} aria-hidden={!label} width={size} height={size} viewBox="0 0 48 48" style={{flexShrink:0}}>
- {layers.map((d,i)=>d&&<path key={i} d={d} fill={i===2?'none':fill} stroke={stroke} strokeWidth={size<25?3.1:2.6} strokeLinecap="round" strokeLinejoin="round"/>)}</svg>
+ return <svg data-activity={taxonomy[kind]?.icon||kind} role={label?'img':undefined} aria-label={label} aria-hidden={!label} width={size} height={size} viewBox="0 0 48 48" style={{flexShrink:0}}>
+ {layers.map((d,i)=>d&&<path key={i} d={d} fill={i===2?'none':fill} stroke={stroke} strokeWidth={outline} strokeLinecap="round" strokeLinejoin="round"/>)}</svg>
 }
 export function paint(ctx:CanvasRenderingContext2D,kind:string){
  const [,fill,stroke,...layers]=asset(kind)
- ctx.fillStyle=fill;ctx.strokeStyle=stroke;ctx.lineWidth=2.8;ctx.lineJoin='round';ctx.lineCap='round'
+ ctx.fillStyle=fill;ctx.strokeStyle=stroke;ctx.lineWidth=outline;ctx.lineJoin='round';ctx.lineCap='round'
  layers.forEach((d,i)=>{if(d){const path=new Path2D(d);if(i!==2)ctx.fill(path);ctx.stroke(path)}})
 }

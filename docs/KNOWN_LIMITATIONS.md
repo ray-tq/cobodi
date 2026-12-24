@@ -19,3 +19,14 @@ RV-097 concerns the overhead of repeating the MCP initialization handshake. RV-1
 ## Personal Alpha boundaries
 
 See [findings](REVIEW_FINDINGS.md) and [readiness gates](READINESS.md). Explicit numeric step labels, unknown sport mappings, complete historical coverage, official results and cross-device concurrency remain unverified. Source summary values are rounded by the provider. Typed observations and selected lap metadata are retained locally, not a full arbitrary raw payload archive. Settings and workout edits share v7 preferences. Use the compact UI flag for presentation rollback. Before reverting server code use a matching pre-edit snapshot because older strict settings readers do not recognize annotation metadata.
+
+## 004F
+Independent 004E review reported 133/136 with three missing-fitdecode errors and no assertion failures. Earlier 138/138 used full dependencies. Collection and execution totals differ. No definitive cause for the two-test count difference. Current target Python 3.11 with requirements.txt including fitdecode 0.11.0, Node 24 and npm ci. Local-only vault and network limitations block future cloud use.
+
+RV-140 limits layer-level conclusions. Persisted Summary, partial Detail and partial Lap can coexist with verified fields. Missing units, unverified semantics and unavailable sensors are not reasons to replay identical responses. Persistent scanning requires the local process, an authorized connection and spare budget. No guarantee of new activity latency, absolute account boundary or multi-day fairness. Wider history requires further bounded date selections. Browser simulation cannot verify physical safe areas, touch ergonomics or assistive technology. No change to existing rollback requirement for old preferences.
+
+Revision 02 distinguishes paired road time and distance from legacy layer flags. Full Detail is still unverified. Empty windows and observation counters apply prospectively. No new historical progress while waiting for budget. See [revision review](004F_R02.md).
+
+## 004F R03 · [review boundary](004F_R03.md)
+
+Synthetic acceptance leaves live throughput, fairness, ETA and field completeness unresolved. Demo health, target, coaching and workout examples are presentation fixtures. Device review and optional visual polish remain.

@@ -40,7 +40,13 @@ def unified(db,key):
             v.elapsed_s AS elapsed,coalesce(s.moving_s,d.moving_s) AS moving,coalesce(s.pace_s_km,d.pace_s_km,v.pace_s_km) AS pace,
             coalesce(s.hr_bpm,d.hr_bpm) AS hr,coalesce(s.power_w,d.power_w) AS power,coalesce(s.gain_m,d.gain_m) AS gain,coalesce(s.cadence_spm,d.cadence_spm) AS cadence,
             coalesce(s.speed_m_s,d.speed_m_s,v.speed_m_s) AS speed,s.updated_ms AS summary_at,s.units AS summary_units,
-            d.recovery_count,d.updated_ms AS detail_at,
+            d.recovery_count,d.updated_ms AS detail_at,d.unparsed_count,
+            s.distance_m AS summary_m,s.pace_s_km AS summary_pace,
+            EXISTS(SELECT 1 FROM recovery_samples x WHERE (x.owner,x.connection_id,x.activity_id,x.revision)=
+                (a.owner,a.connection_id,a.activity_id,a.revision) AND x.bpm IS NOT NULL) AS valid_recovery,
+            EXISTS(SELECT 1 FROM lap_groups l JOIN quality_findings f USING(owner,connection_id,request_id)
+                WHERE (l.owner,l.connection_id,l.activity_id,l.revision)=(a.owner,a.connection_id,a.activity_id,a.revision)
+                AND f.reason='unindexed_lap_omitted') AS omitted_lap,
             (SELECT count(*) FROM activity_laps l WHERE (l.owner,l.connection_id,l.activity_id,l.revision)=(a.owner,a.connection_id,a.activity_id,a.revision) AND l.source_time IS NOT NULL) AS has_lap_time,
             (SELECT count(*) FROM activity_laps l WHERE (l.owner,l.connection_id,l.activity_id,l.revision)=(a.owner,a.connection_id,a.activity_id,a.revision) AND json_extract(l.extension,'$.seconds') IS NOT NULL) AS known_lap_time,
             EXISTS(SELECT 1 FROM activity_laps l WHERE (l.owner,l.connection_id,l.activity_id,l.revision)=(a.owner,a.connection_id,a.activity_id,a.revision) AND json_extract(l.extension,'$.swolf') IS NOT NULL) AS has_swolf
@@ -315,6 +321,8 @@ def install(app,store):
             payload["today"]=str(today)
             payload["week"]=aggregate([r for r in rows if str(today-timedelta(days=today.weekday()))<=r["day"]<=str(today)])
             payload["recent"]=rows[:3]
+            if getattr(app.state,"demo_profiles",None):
+                payload["demoProfiles"]=app.state.demo_profiles
             return payload
 
     @app.get(prefix+"/overview")
@@ -331,6 +339,11 @@ def install(app,store):
             cv=coverage(db,key,rows)
             if path=="coverage":
                 cv["metrics"]=quality.report(rows)
+                cv["endpoints"]=quality.endpoint_report(db,key,rows)
+                cv["unknown_codes"]=dict(Counter(a["code"] for a in rows
+                    if a["source"]=="COROS" and a["sport"]=="other"))
+                cv["essential_jobs"]=dict(db.execute("""SELECT status,count(*) FROM sync_jobs
+                    WHERE owner=? AND connection_id=? AND priority=3 GROUP BY status""",key).fetchall()) if key else {}
                 return cv
             stats=analytics(rows,datetime.now(quality.zone(db,ZONE)).date())
             if path=="analytics":

@@ -1,7 +1,7 @@
 'use client'
 import {useEffect,useState,useRef} from 'react'
 import Link from 'next/link'
-import {LayoutDashboard,Activity as Pulse,HeartPulse,Flag,BookOpen,Settings,Utensils,MessagesSquare,Moon,Sun,Upload,Menu,X,ChevronRight,ChevronLeft,CalendarDays,Watch,ArrowRight,ShieldCheck,CloudOff,FolderUp,LoaderCircle,Check,Route,Timer,Mountain,Monitor,Cloud,Leaf,Database,Info} from 'lucide-react'
+import {UserRound,LayoutDashboard,Activity as Pulse,HeartPulse,Flag,BookOpen,Settings,Utensils,MessagesSquare,Moon,Sun,Upload,Menu,X,ChevronRight,ChevronLeft,CalendarDays,Watch,ArrowRight,ShieldCheck,CloudOff,FolderUp,LoaderCircle,Check,Route,Timer,Mountain,Monitor,Cloud,Leaf,Database,Info} from 'lucide-react'
 import SyncNow from './sync'
 import Center from './center'
 import Protection from './protection'
@@ -11,13 +11,19 @@ import Coros,{label as corosLabel,type State} from './coros'
 import {api,type Overview,type Preferences,type Mode,type Activity} from './api'
 
 const nav=[
- ['','Tổng quan',LayoutDashboard],['training','Tập luyện',Pulse],['coach','AI Coach',MessagesSquare],
+ ['','Tổng quan',LayoutDashboard],['training','Tập luyện',Pulse],['coach','Coach',MessagesSquare],
  ['nutrition','Dinh dưỡng',Utensils],['recovery','Cơ thể & Hồi phục',HeartPulse],['race','Thi đấu',Flag],
- ['knowledge','Kho kiến thức',BookOpen],['settings','Cài đặt',Settings]
+ ['knowledge','Kho kiến thức',BookOpen],['settings','Cài đặt',Settings],['activity','Hoạt động',Pulse],['profile','Hồ sơ',UserRound]
 ] as const
+const tabs=[['','Hôm nay',LayoutDashboard],['training','Lịch',CalendarDays],['activity','Hoạt động',Pulse],['coach','Coach',MessagesSquare],['profile','Hồ sơ',UserRound]] as const
+function Profile(){
+ return <section className="card stack"><h2>Hồ sơ trên máy</h2><p>Chưa thiết lập hồ sơ vận động viên hoặc mục tiêu cá nhân.</p>
+ <Link className="hub" href="/settings/#sync-center"><Database/>Trung tâm đồng bộ<ChevronRight/></Link>
+ {nav.slice(3,8).map(([id,label,Icon])=><Link className="hub" key={id} href={'/'+id+'/'}><Icon/>{label}{id!=='settings'&&<small>Sắp có</small>}<ChevronRight/></Link>)}</section>
+}
 const modeName={free:'Free Mode',local:'Local AI',cloud:'Cloud AI'}
 const features:Record<string,string>={daily:'Phân tích hằng ngày',weekly:'Phân tích chuyên sâu tuần',research:'Nghiên cứu thể thao',discovery:'Tìm cơ hội cải thiện',plan:'Lập giáo án',vision:'Phân tích ảnh bữa ăn',chat:'Trò chuyện với AI Coach'}
-const messages:Record<string,string>={coach:'AI Coach chưa kết nối mô hình. Bạn có thể thiết lập quyền AI trong Cài đặt.',nutrition:'Chưa có nhật ký bữa ăn. Tính năng ghi nhận dinh dưỡng đang được phát triển.',recovery:'Chưa có dữ liệu phục hồi. Ứng dụng chưa hỗ trợ đồng bộ giấc ngủ và HRV.',race:'Chưa có giải đấu. Lịch thi đấu và mục tiêu sẽ được bổ sung ở giai đoạn sau.',knowledge:'Chưa có phương pháp được duyệt. Mỗi phương pháp cần được kiểm tra bằng chứng và tính an toàn.'}
+const messages:Record<string,string>={coach:'Dữ liệu quan sát trên máy.',nutrition:'Chưa có nhật ký bữa ăn. Tính năng ghi nhận dinh dưỡng đang được phát triển.',recovery:'Chưa có dữ liệu phục hồi. Ứng dụng chưa hỗ trợ đồng bộ giấc ngủ và HRV.',race:'Chưa có giải đấu. Lịch thi đấu và mục tiêu sẽ được bổ sung ở giai đoạn sau.',knowledge:'Chưa có phương pháp được duyệt. Mỗi phương pháp cần được kiểm tra bằng chứng và tính an toàn.'}
 function Sidebar({page,mode,close}:{page:string;mode?:Mode;close:()=>void}){
  return <aside><div className="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden><rect width="36" height="36" rx="11" fill="var(--primary)"/><path d="M5 24 15 9h6L11 24zm9 0 9-14 8 14h-6l-2-5-3 5z" fill="var(--primary-fg)"/></svg>CO<strong>BODI</strong><button className="mobile ml-auto" onClick={close} aria-label="Đóng"><X/></button></div>
  <nav>{nav.map(([id,label,Icon],i)=><div key={id}>{[0,6].includes(i)&&<small>{i?'Thư viện & hệ thống':'Không gian cá nhân'}</small>}<Link href={id?'/'+id+'/':'/'} onClick={close} aria-current={page===id?'page':undefined}><Icon/>{label}</Link></div>)}</nav>
@@ -90,10 +96,10 @@ export default function Shell({page}:{page:string}){
  {mode&&<Link className="badge" href="/settings/"><Leaf size={15}/>{modeName[mode]}{mode!=='free'?' · cấu hình':''}</Link>}
  </div></div></header>
  <div className="content stack">{error?<section className="card stack"><h2><CloudOff/>Không kết nối được máy chủ</h2><p>Kiểm tra FastAPI trên máy này và thử lại.</p><button className="btn self-start" onClick={reload}>Thử lại</button></section>:!data?<div className="empty" role="status"><LoaderCircle className="animate-spin"/>Đang tải dữ liệu…</div>:
- !page||page==='training'?<Experience training={!!page} upload={open} refresh={data} empty={<><section className="hero"><div className="intro"><div className="eyebrow"><span/>NHẬT KÝ TẬP LUYỆN</div><h2>{data.activities.length?'Tiếp tục hành trình':'Bắt đầu hành trình'}</h2><p>{data.activities.length?'Nhập thêm hoạt động để cập nhật nhật ký tập luyện.':'Nhập buổi tập đầu tiên để theo dõi tiến độ và xây dựng nhật ký của riêng bạn.'}</p><button className="btn heroAction" onClick={open}><Upload/>Nhập dữ liệu</button></div></section>
+ page==='profile'?<Profile/>:!page||page==='training'||page==='activity'||page==='coach'?<Experience view={page} training={page==='training'||page==='activity'} upload={open} refresh={data} empty={<><section className="hero"><div className="intro"><div className="eyebrow"><span/>NHẬT KÝ TẬP LUYỆN</div><h2>{data.activities.length?'Tiếp tục hành trình':'Bắt đầu hành trình'}</h2><p>{data.activities.length?'Nhập thêm hoạt động để cập nhật nhật ký tập luyện.':'Nhập buổi tập đầu tiên để theo dõi tiến độ và xây dựng nhật ký của riêng bạn.'}</p><button className="btn heroAction" onClick={open}><Upload/>Nhập dữ liệu</button></div></section>
  <SyncNow/><div className="gridMain"><Week rows={data.activities}/><Connections open={open} state={data.coros}/></div><History rows={data.activities}/></>}/>:
  page==='settings'?<SettingsForm refresh={reload} data={data} save={settings=>update({...data,settings})}/>:<section className="card placeholder"><span className="icon"><Icon/></span><h2>{title}</h2><p>{messages[page]}</p><Link href={page==='coach'?'/settings/':'/'}>{page==='coach'?'Mở cài đặt':'Về tổng quan'} <ArrowRight/></Link></section>}
- </div></main>
+ </div><div className="dock" role="navigation" aria-label="Điều hướng chính">{tabs.map(([id,name,Icon])=><Link key={id} href={id?'/'+id+'/':'/'} aria-current={(tabs.some(t=>t[0]===page)?page:'profile')===id?'page':undefined}><Icon aria-hidden size={21}/>{name}</Link>)}</div></main>
  <dialog ref={dialog}><div className="stack"><div className="row"><h2>Nhập hoạt động</h2><button aria-label="Đóng" onClick={()=>dialog.current?.close()}><X/></button></div><p>Chọn tệp FIT hoặc CSV tối đa 16 MB. Dữ liệu chỉ được lưu trên máy này.</p><label className="drop"><FolderUp/> {busy?'Đang nhập…':'Chọn tệp từ máy'}<input className="sr-only" disabled={busy} type="file" accept=".csv,.fit" onChange={e=>{const f=e.target.files?.[0];if(f)void upload(f);e.target.value=''}}/></label><a download="cobodi.csv" href="data:text/csv;charset=utf-8,external_id,sport,start_utc,duration_s,distance_m%0A">Tải mẫu CSV</a><p role="status">{note}</p></div></dialog>
  </div>
 }

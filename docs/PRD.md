@@ -5,3 +5,11 @@ Local-first multi-sport activity review and training history with optional read-
 Athletes can set fixed-deadline goals or open-ended goals. Adaptive training must respect the athlete's available time, equipment, recovery and safety constraints. Coaching should proactively identify evidence-based opportunities, explain the supporting observations and disclose gaps. Detailed prescriptions should specify the ordered steps, intensity, duration or distance, recovery and feasibility within the available time. See [workout design](WORKOUT_PRESCRIPTION_SPEC.md).
 
 Skill-first, Free-first, Optional AI. Deterministic skills must support the core experience without a paid API. Future optional AI should support multiple providers through user-supplied keys (BYOK). COROS is the first activity provider. Keep manual imports available independently. This direction grants no permission for provider writes, new scopes, AI calls or implementation in Addendum 01.
+
+## 004F · Approved mobile-first direction
+
+Scientific Core, Playful Experience. One local React app, touch-first and desktop compatible. Today, Training, Activity, Coach and Profile share APIs and sport-aware semantics. Keep existing secondary routes. No simulated plans, scores, advice or GPS. Distinguish requested history, observed rows, scanned windows, unresolved limits and verified applicable measurements. Preserve seven tool permissions and bounded resumable work. See ROADMAP.md.
+
+## 004F R03 · approved amendment
+
+PO-004F-01 accepts synthetic history mechanism evidence independently of live coverage and intelligence. PO-004F-02 orders Today by health and recovery, current performance, target, Coach and workout, followed by weekly load and compact recent history. Preserve missing values, provenance and freshness. Keep planned, suggested, rest and unconfigured separate. PO-004F-03 preserves all 13 activity identities across surfaces. PO-004F-04 requires RV-144 and icon consistency and permits documented visual follow-up. [Contract and gates](004F_R03.md).

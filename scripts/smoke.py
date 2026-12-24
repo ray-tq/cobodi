@@ -27,11 +27,13 @@ def main():
                 sleep(.05)
             if not server.started:
                 raise RuntimeError("smoke server unavailable")
+            subprocess.run(["node","contract-smoke.mjs"],cwd=ROOT/"web",env=env,check=True,timeout=90)
             subprocess.run(["node","smoke.mjs"],cwd=ROOT/"web",env=env,check=True,timeout=150)
             from scripts.activity_fixture import seed, timing
             seed(app)
             subprocess.run(["node","activity-smoke.mjs"],cwd=ROOT/"web",env=env,check=True,timeout=150)
             timing(app)
+            subprocess.run(["node","mobile-smoke.mjs"],cwd=ROOT/"web",env=env,check=True,timeout=300)
         finally:
             server.should_exit=True
             thread.join(5)

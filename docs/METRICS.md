@@ -28,3 +28,6 @@ Registry codes 100 road, 102 trail, 300 swim, 402 strength. Keep other codes unm
 |Other|Only explicit common observations|Unknown applicability|
 
 GET /api/v1/activity/quality filters inclusive local start, end and sport. Count verified, unit_unverified, missing, not_applicable, not_enriched, partial, parser_rejected, adapter_unsupported, provider_unsupported only with provider evidence, unknown_applicability. Partial is also a layer status. Exclude candidates and non-applicable or unknown fields from coverage denominators. Current ledger preserves request evidence, not complete historical response text.
+
+## 004F
+Effort pace is a separate analytical input. Presence of Adjusted Pace yields semantics_unverified for effort while preserving the source label. No effort equivalence inferred. Mixed validated and unresolved lap times yield partial. Unknown sport codes are counted by the local coverage endpoint. See test_contract and test_revision2. Reference comparison from 004E remains bounded to the paired road sample. No fresh multi-sport application reference was available.

@@ -1,11 +1,12 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 import {Glyph,paths,paint} from './activity-icons'
+import {Today,type Daily} from './today'
 import {sports} from './sports'
 import {Context,primary,Readings,workouts,km as distance,time as duration} from './metrics'
 type A=Context & {source:string;start:number;hr:number|null;speed:number|null;pace:number|null;gain:number|null;laps:string;id:string;day:string;sport:string;title:string;icon:string;meters:number|null;seconds:number|null;candidate:boolean}
 type Totals={count:number;days:number;seconds:number|null;missing_time:number;ambiguous:number;sports:Record<string,{count:number;meters:number|null;gain:number|null}>}
-type Period={today:string;week:Totals;recent:A[];load:{source_day:string;short_load:number|null;long_load:number|null}|null;first:string;last:string;days:{day:string;items:A[];state:string}[];weeks:Record<string,Totals>;totals:Totals;zone:string;coverage:{pending:boolean;last_update:number|null;history:{state:string;scanned:string[][];checkpoint?:number}}}
+export type Period={demoProfiles?:Record<'A'|'B',Daily>;today:string;week:Totals;recent:A[];load:{source_day:string;load_ratio:number|null;short_load:number|null;long_load:number|null}|null;first:string;last:string;days:{day:string;items:A[];state:string}[];weeks:Record<string,Totals>;totals:Totals;zone:string;coverage:{pending:boolean;last_update:number|null;history:{state:string;scanned:string[][];checkpoint?:number}}}
 const fmt=(s:string)=>s.split('-').reverse().join('/')
 const labels:Record<string,string>={no_record:'Không có bản ghi',unscanned:'Chưa quét',partial:'Chưa đủ',pending:'Đang chờ',recorded:'Đã ghi nhận',unresolved:'Nghi trùng'}
 const names:Record<string,string>={...sports,race:'Thi đấu',recovery:'Phục hồi'}
@@ -17,6 +18,7 @@ function quality(p:Period){
  return ['Chỉ tính dữ liệu đã lưu',v.ambiguous?'loại '+v.ambiguous+' buổi nghi trùng':'',v.missing_time?'thiếu thời lượng '+v.missing_time+' buổi':'',p.coverage.pending?'đang đồng bộ':''].filter(Boolean).join(' · ')
 }
 function Recap({p,month}:{p:Period;month:boolean}){
+ const [hideDates,hide]=useState(false)
  const canvas=useRef<HTMLCanvasElement>(null)
  const [height,resize]=useState(1350),[show,toggle]=useState(['count','days','seconds','distance','gain'])
  const v=p.totals
@@ -37,17 +39,17 @@ function Recap({p,month}:{p:Period;month:boolean}){
    for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(1040,-100,320+i*34,0,Math.PI);ctx.stroke()}
    line('COBODI',60,82,43,'#163C50',320,900)
    line(month?'THÁNG CỦA TÔI':'TUẦN CỦA TÔI',638,78,30)
-   line(fmt(p.first)+'   —   '+fmt(p.last),64,139,29)
+   if(!hideDates)line(fmt(p.first)+'   —   '+fmt(p.last),64,139,29)
    const numbers=[['count',String(v.count),'buổi tập'],['days',String(v.days),'ngày tập'],['seconds',v.seconds==null?'—':String(Math.round(v.seconds/60)),v.missing_time?'phút có dữ liệu':'phút tập']].filter(([k])=>show.includes(k))
    const first=numbers.shift()
-   const top=H*.22+65
-   line(first?.[1]||'COBODI',52,top,wide?165:210,'#163C50',480,900)
+   const top=H*(H===1920?.205:.22)+65
+   line(first?.[1]||'COBODI',52,top,wide?165:H===1920?242:210,'#163C50',480,900)
    line(first?.[2]||'Nhật ký',64,top+54,44)
    numbers.forEach(([,n,label],i)=>{line(n+' '+label,568,top-56+i*70,42,'#163C50',458)})
    const entries=Object.entries(v.sports).filter(([,a])=>a.count>0)
    const nCols=entries.length>8?3:2
    const cell=960/nCols
-   const step=Math.min(84,(H*.24-30)/Math.max(1,Math.ceil(entries.length/nCols)))
+   const step=Math.min(H===1920?110:84,(H*.24-30)/Math.max(1,Math.ceil(entries.length/nCols)))
    entries.forEach(([k,a],i)=>{
     const x=60+i%nCols*cell,y=top+90+Math.floor(i/nCols)*step
     rect(x,y,cell-12,step-6,16,'#ffffffdf')
@@ -59,10 +61,10 @@ function Recap({p,month}:{p:Period;month:boolean}){
    })
    const y0=top+100+Math.ceil(entries.length/nCols)*step
    const lead=(new Date(p.first).getUTCDay()+6)%7,lines=Math.ceil((p.days.length+lead)/7)
-   const gap=Math.min(month?125:195,(H-138-y0-52)/lines)
-   const yBase=y0+Math.max(0,(H-138-y0-52-lines*gap)*.45)
-   ;['T2','T3','T4','T5','T6','T7','CN'].forEach((s,i)=>line(s,97+i*138,yBase+31,24))
-   p.days.forEach((d,i)=>{
+   const gap=Math.min(month?145:230,(H-138-y0-52)/lines)
+   const yBase=y0+Math.max(0,(H-138-y0-52-lines*gap)*.52)
+   if(!hideDates)['T2','T3','T4','T5','T6','T7','CN'].forEach((s,i)=>line(s,97+i*138,yBase+31,24))
+   if(!hideDates)p.days.forEach((d,i)=>{
     const x=60+((lead+i)%7)*138,y=yBase+45+Math.floor((lead+i)/7)*gap
     const items=d.items.filter(a=>!a.candidate)
     rect(x,y,124,gap-6,Math.min(23,gap/3),items.length?'#fff':'#ffffff61')
@@ -71,17 +73,19 @@ function Recap({p,month}:{p:Period;month:boolean}){
     items.slice(0,2).forEach((a,j)=>{ctx.save();ctx.translate(x+46+j*36,y+(gap-size-6)/2);ctx.scale(size/48,size/48);paint(ctx,a.icon);ctx.restore()})
     if(d.items.some(a=>a.candidate))line('?',x+103,y+23,21)
    })
+   if(hideDates)line('COBODI  /  NHẬT KÝ TẬP LUYỆN',60,H-205,32)
    rect(0,H-118,1080,118,0,'#163C50')
    line('Tổng từng phần · Chỉ tính chỉ số đã xác minh trong dữ liệu đã lưu',48,H-70,25,'#fff',985)
    line(quality(p),48,H-29,23,'#C7F2F4',985)
   }
   let live=true;render();void document.fonts.ready.then(()=>{if(live)render()})
   return ()=>{live=false}
- },[height,show,p,month])
+ },[height,show,p,month,hideDates])
  return <section id="recap" className="card recapD"><div><h2>Recap {month?'tháng':'tuần'}</h2><p>Chọn thông tin để tạo ảnh riêng trên máy.</p>
+ <label><input type="checkbox" checked={hideDates} onChange={e=>hide(e.target.checked)}/> Ẩn ngày và lịch hoạt động</label>
  <label>Tỷ lệ ảnh <select aria-label="Tỷ lệ ảnh" value={height} onChange={e=>resize(+e.target.value)}>{[1080,1350,1920].map((h,i)=><option key={h} value={h}>{['1:1','4:5','9:16'][i]}</option>)}</select></label>
  {['count','days','seconds','distance','gain'].map((k,i)=><label key={k}><input type="checkbox" checked={show.includes(k)} onChange={()=>toggle(show.includes(k)?show.filter(x=>x!==k):[...show,k])}/> {['Số buổi','Ngày tập','Thời lượng','Quãng đường','Leo cao'][i]}</label>)}
- <button className="btn" onClick={()=>{const a=document.createElement('a');a.download='COBODI-'+p.first+'.png';a.href=canvas.current!.toDataURL('image/png');a.click()}}>Tải PNG</button></div>
+ <button className="btn" onClick={()=>{const a=document.createElement('a');a.download='COBODI-'+(hideDates?'recap':p.first)+'.png';a.href=canvas.current!.toDataURL('image/png');a.click()}}>Tải PNG</button></div>
  <canvas ref={canvas} width={1080} height={height} role="img" aria-label={'Recap · '+quality(p)}/></section>
 }
 export function ActivityCard({a,zone}:{a:A;zone:string}){
@@ -127,31 +131,19 @@ export default function Preview({version,part="all"}:{version:string;part?:"all"
  function jump(day:string){pick('');go(day)}
  return <div className="lab stack">
  {part==="all"&&<a href="/training/">Về nhật ký</a>}
- {part!=="calendar"&&<>
- <section className="overviewD stack healthR">
- <div className="row"><div><small>{fmt(p.today)} · {p.zone}</small><h2>Hôm nay</h2></div><a className="linkR" href="/settings/">Đồng bộ ↗</a></div>
- <div className="todayR"><article className="pulseD">
- <div className="row"><b>Nhịp tập luyện</b><small>ƯỚC TÍNH COROS</small></div>
- <strong>{p.load?.short_load??'—'}</strong><p>Tải ngắn hạn</p>
- <div className="loadR">Dài hạn · {p.load?.long_load??'—'}<span>{p.load?fmt(p.load.source_day)+(p.load.source_day!==p.today?' · dữ liệu cũ':''):'Chưa có dữ liệu'}</span></div>
- <p>Trạng thái tập luyện chưa được xác minh.</p></article>
- <div className="sideD"><article className="card"><Glyph kind="recovery" size={32}/><h2>Phục hồi và giấc ngủ</h2><p>Chưa có dữ liệu được cấp quyền.</p></article>
- <article className="card"><Glyph kind="race" size={32}/><h2>Kế hoạch hôm nay</h2><p>Chưa có bài tập theo kế hoạch. Mục tiêu và tiến độ thi đấu chưa được thiết lập.</p></article></div></div>
- <div className="card weekR"><div><small>TUẦN NÀY · COBODI TỔNG HỢP</small><h2>{p.week.count} buổi · {p.week.days} ngày tập</h2><p>{duration(p.week.seconds)} · có thời lượng {p.week.count-p.week.missing_time}/{p.week.count} buổi</p></div>
- <div className="barsR">{Object.entries(p.week.sports).filter(([,s])=>s.count).map(([k,s])=><div key={k}><Glyph kind={k} size={24}/><span>{sports[k]}</span><i style={{width:(s.count/Math.max(1,p.week.count)*100)+'%'}}/><b>{s.count}</b></div>)}</div></div>
- <h2>Gần đây</h2><div className="cardsR">{p.recent.map(a=><ActivityCard key={a.id} a={a} zone={p.zone}/>)}{!p.recent.length&&<p>Chưa có hoạt động.</p>}</div>
- </section>
- </>}
+ {part!=="calendar"&&<Today p={p}/>}
  {part==="all"&&<Journal version={version} zone={p.zone}/>}
  {part!=="overview"&&<>
  <section className={'card stack calendarR '+(mosaic?'mosaicR':'detailR')}><div className="row"><div><small>{fmt(p.first)} — {fmt(p.last)}</small><h2>Lịch hoạt động</h2></div><div className="segment">{['Tuần','Tháng'].map((s,i)=><button key={s} aria-pressed={month===!!i} onClick={()=>{switchMode(!!i);pick('')}}>{s}</button>)}</div></div>
  <div className="segment"><button aria-pressed={!mosaic} onClick={()=>mode(false)}>Chi tiết tập luyện</button><button aria-pressed={mosaic} onClick={()=>mode(true)}>Mosaic</button></div>
  <div className="periodR"><b>{v.count} buổi</b><span>{v.days} ngày tập</span><span>{duration(v.seconds)} đã ghi nhận</span></div>
- <div className="distD">{Object.entries(v.sports).filter(([,a])=>a.count).map(([k,a])=><div key={k}><Glyph kind={k}/><span>{sports[k]} · {a.count}<b>{a.meters!=null?distance(a.meters):''} {a.gain!=null?'↑ '+a.gain+' m':''}</b></span></div>)}</div>
+
  <div className="row"><button aria-label="Kỳ trước" onClick={()=>jump(move(p.first,-1))}>←</button><button onClick={()=>jump('')}>Hôm nay</button><button aria-label="Kỳ sau" onClick={()=>jump(move(p.last,1))}>→</button>
  <select aria-label="Lọc lịch" value={sport} onChange={e=>choose(e.target.value)}><option value="">Mọi môn</option>{Object.entries(sports).map(([k,s])=><option key={k} value={k}>{s}</option>)}</select></div>
  <div className="daysD">{['T2','T3','T4','T5','T6','T7','CN'].map(s=><b key={s}>{s}</b>)}{days.map((d,i)=><button key={d.day} style={i===0?{gridColumnStart:lead+1}:undefined} aria-pressed={selected===d.day} aria-label={fmt(d.day)+' '+labels[d.state]+' '+d.items.length+' buổi'} onClick={()=>pick(selected===d.day?'':d.day)}>
  {d.day.slice(8)}<div>{d.items.slice(0,2).map(a=><Glyph kind={a.icon} key={a.id} size={mosaic?32:24} label={a.title}/>)}{d.items.length>2?'+'+(d.items.length-2):''}</div>{!mosaic&&<small>{labels[d.state]}</small>}{mosaic&&<small>{d.state==="unscanned"?"?":d.state==="no_record"?"—":d.state==="recorded"?"":labels[d.state]}</small>}</button>)}</div>
+ <p aria-live="polite">{selected?fmt(selected)+" · "+labels[days.find(d=>d.day===selected)?.state||"unscanned"]:"Chọn ngày để xem buổi tập"}</p>
+ <div className="distD">{Object.entries(v.sports).filter(([,a])=>a.count).map(([k,a])=><div key={k}><Glyph kind={k}/><span>{sports[k]} · {a.count}<b>{a.meters!=null?distance(a.meters):''} {a.gain!=null?'↑ '+a.gain+' m':''}</b></span></div>)}</div>
  <p>{quality(p)} · {p.zone}</p><p>Đã quét {p.coverage.history.scanned.length} khoảng COROS · Chưa đủ lịch sử · Lần ghi gần nhất {p.coverage.last_update?new Date(p.coverage.last_update).toLocaleString('vi-VN',{timeZone:p.zone}):'—'}</p>
  {month&&<details><summary>Theo tuần trong tháng</summary>{Object.entries(p.weeks).sort().map(([k,t])=><p key={k}>{fmt(k)} · {t.count} buổi · {duration(t.seconds)}</p>)}</details>}
  {mosaic&&<p>? Chưa quét · — Không có bản ghi · Ngày tập không biểu thị mức tuân thủ. <a href="#recap" className="linkR">Xem Recap ↓</a></p>}

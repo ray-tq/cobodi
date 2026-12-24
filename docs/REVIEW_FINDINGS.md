@@ -65,3 +65,50 @@ Implementation 9567beb passed 138/138 locally from a clean Git archive with fres
 |RV-135|High|Context-aware Metric Presentation.|See approved finding and scoped checks|Time denominator ambiguous|Single context function shared by cards and detail, cohort tests|Partial. Structured main sets cannot be asserted without evidence|RV-134, RV-136, RV-137|
 |RV-136|High|Race Mode.|See approved finding and scoped checks|Elapsed substitution risk|Synthetic race, simulation, zero and missing inputs tested|Partial. Official event validation remains separate|RV-134, RV-135, RV-137|
 |RV-137|Medium|Manual Workout Type Override.|See approved finding and scoped checks|Edits at risk during sync|Scoped preference history, refresh, new DB connection and browser reload tested|Pending live user edit over subsequent source revision. No real classifications changed|RV-134, RV-135, RV-136|
+
+## 004F · Architect request, future blockers
+
+The 44 dispositions above remain the baseline. Open limitations carry forward.
+
+|ID|Priority|Definition|Related|Implementation and validation|Evidence and limitation|Disposition|
+|---|---|---|---|---|---|---|
+|RV-138|P0 cloud|No Linux secure credential storage|RV-139|Existing OS vault only, source reviewed|backend/platform_store.py, no secure Linux implementation validated|Block 004G deployment, accepted local scope unaffected|
+|RV-139|P0 cloud|Local-only network and authentication|RV-138|Loopback controls retained, no cloud identity|backend/app.py and test_loopback, no remote authorization|Block 004G deployment, accepted local scope unaffected|
+|RV-140|P1 local|Layer status cannot certify completeness|RV-094, RV-111, RV-119|004F code inspection and scoped profile check. backend/ingest.py writes partial for successful Detail and Lap|Field counts and layer states separated in center. No complete response contract|Keep open, require source-specific completeness criteria|
+
+### 004F evidence updates
+
+All preceding definitions, priorities, provenance, related IDs and limitations carry forward. Treat the original disposition column as the recommended disposition where no update follows. No full closures. Earlier sparse power concerns reflect historical evidence. Current applicable running power fields are present in the bounded sample.
+
+- RV-098, RV-105, RV-111, RV-113, RV-122 · history subtraction, opt-in continuation, queue ageing and mobile layer counts implemented. test_history covers window overlap, budget suspension and renewal. Live progress and sustained fairness pending.
+- RV-094–096, RV-100, RV-102–104, RV-112, RV-114, RV-119–120, RV-123–126, RV-131–133 · test_contract and test_revision2 plus field audit. Separate effort semantics, mixed lap coverage and unknown codes. No new provider mapping or step confirmation.
+- RV-099, RV-108–110, RV-117, RV-121, RV-127–129, RV-134–137 · mobile-smoke.mjs, activity-smoke.mjs and test_workouts cover navigation, synthetic reload, context and pagination. Owner design review, live edits over new revisions and high-volume navigation remain open. GPS RV-130 stays deferred.
+- RV-101 and RV-115 · independent review received. See KNOWN_LIMITATIONS.md and 004F.md. Dependency pin verified locally. Independent environment parity remains pending.
+- RV-097, RV-107 and RV-116 · no cross-job reuse claim. RV-106 and RV-118 retain previous date and v7 scope.
+
+### 004F Revision 02 · Architect proposals evaluated
+
+|ID and priority|Definition and cause|Related|Implementation and validation evidence|Disposition|
+|---|---|---|---|---|
+|RV-140 P1|Legacy layer flags conflate storage and full interpretation|094, 111, 119|Scoped endpoint projection. test_contract, sealed reference and local aggregate inspection in 004F_R02.md|Partial. Paired road distance/time only. Full Detail and other sports unresolved|
+|RV-141 P0 local|Initial throughput limited by shared rolling budget and setup cost|097, 107, 111|Release bound and actual ledger restart verified. No new live window|Blocked on capacity and measured throughput|
+|RV-142 P1|Initial and daily workloads compete for the same slots|113, 141|Separate scheduling policies, common governor and ageing. Synthetic overlap and renewal tests|Open until sustained fairness observed|
+|RV-143 P1|No reliable historical progress estimate across unknown density and backoff|098, 105, 141|Counters, empty windows and earliest eligibility in Sync Center. Synthetic progress and controls verified|Partial. Await observed throughput, no completion ETA|
+
+## 004F R03 · current dispositions under PO-004F-01–04
+
+|RV|Disposition|Evidence or next review|
+|---|---|---|
+|140|Partial|Only scoped road distance and duration meet narrow criteria. Preserve partial detail and lap flags.|
+|141|Deferred live|Budget exhaustion and restart demonstrated. Measure actual throughput separately.|
+|142|Open|Shared allowance remains. Observe fairness over sustained competing work.|
+|143|Partial|Progress, empty windows and resumption demonstrated. No reliable ETA.|
+|144|Implemented, browser PASS|Today P0 above weekly load and compact recent links. Two labelled profiles and missing-data assertions.|
+|145|Improved|Date controls collapse. Search and sport remain visible. Review density on device.|
+|146|Improved|Essentials precede classification. Further editing separation deferred for visual review.|
+|147|Implemented|Coach is the default name. AI remains an optional setting.|
+|148|Implemented|Error and layer diagnostics expand separately from status and controls.|
+|149|Improved|Portrait recap heading and spacing adjusted. Further composition polish deferred.|
+|150|Implemented, contract PASS|Shared Glyph and paint geometry and tokens. All 13 groups and Core alias tested.|
+
+Browser coverage and synthetic boundaries are recorded in [R03](004F_R03.md).

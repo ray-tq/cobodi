@@ -1,3 +1,4 @@
+from contextlib import closing
 import sqlite3
 import unittest
 from datetime import date,datetime,timezone
@@ -129,3 +130,76 @@ class History(unittest.TestCase):
         j=self.command('start?first=2023-12-25&last=2023-12-31').json()
         self.assertEqual(j['scanned'],[['2024-01-01','2024-01-07']])
         self.assertEqual(j['previous'][0]['state'],'verified_range')
+
+    def test_subtract_verified_days(self):
+        self.assertEqual(history.uncovered([["2024-01-01","2024-01-07"]],
+            [["2024-01-03","2024-01-05"]]),[["2024-01-06","2024-01-07"],["2024-01-01","2024-01-02"]])
+
+    def test_bounded_continuation(self):
+        self.s.tick()
+        self.s.tick()
+        self.command("start?first=2024-01-01&last=2024-01-15&cap=1&continuous=true")
+        self.s.budget=1
+        history.idle(self.s,self.r)
+        self.assertEqual(history.load(self.db,self.r.key)["calls"],0)
+        self.s.budget=48
+        history.idle(self.s,self.r)
+        self.command("pause")
+        self.command("resume")
+        j=history.load(self.db,self.r.key)
+        self.assertEqual((j["calls"],j["cap"]),(1,1))
+        with self.db:
+            j.update(due=0,renew_ms=0)
+            history.save(self.db,self.r.key,j)
+        history.idle(self.s,self.r)
+        self.assertEqual(history.load(self.db,self.r.key)["calls"],2)
+
+    def test_rolling_budget_release_and_reopen(self):
+        ts=now()
+        self.s.budget=2
+        from backend.sync import DAY
+        with self.db:
+            for i,(name,priority,status) in enumerate([
+                ('initialize',1,'received'),('querySportRecords',0,'stored'),
+                ('querySportRecords',1,'failed'),('queryActivitySummary',3,'stored'),
+                ('queryActivityLapData',2,'stored')]):
+                self.r.add("request_ledger",request_id="release"+str(i),method=name,
+                    priority=priority,status=status,created_ms=ts-DAY+i)
+        with patch("backend.sync.now",return_value=ts+3):
+            with closing(self.s.store.connect()) as fresh:
+                self.assertEqual(self.s.budget_status(self.s.current(fresh)),(2,ts+4))
+        with patch("backend.sync.now",return_value=ts+4):
+            self.assertEqual(self.s.budget_status(self.r),(1,None))
+
+    def test_history_overlap_counts(self):
+        self.s.tick()
+        self.s.tick()
+        self.command("start?first=2024-01-01&last=2024-01-07")
+        self.s.tick()
+        j=history.load(self.db,self.r.key)
+        self.assertEqual((j['observations'],j['new_records']),(1,0))
+        self.assertGreater(j['last_progress'],0)
+        self.assertEqual(self.db.execute('SELECT count(*) FROM activities').fetchone()[0],1)
+        report=self.client.get('/api/v1/activity/coverage').json()['endpoints']
+        self.assertEqual(report['detail']['retrieval']['stored'],1)
+        self.assertEqual(report['detail']['contract']['partial'],1)
+        self.assertEqual(report['laps']['contract']['partial'],1)
+
+    def test_empty_history_window(self):
+        self.s.tick()
+        self.s.tick()
+        self.command("start?first=2023-12-10&last=2023-12-16")
+        with patch('backend.ingest.records',return_value=[]):
+            self.s.tick()
+        j=history.load(self.db,self.r.key)
+        self.assertEqual(j['empty'],j['scanned'])
+        self.assertEqual((j['observations'],j['new_records']),(0,0))
+        self.assertEqual(self.db.execute('SELECT count(*) FROM activities').fetchone()[0],1)
+
+    def test_first_history_page_is_new_once(self):
+        self.command("start?first=2024-01-01&last=2024-01-07")
+        history.idle(self.s,self.r)
+        j=history.load(self.db,self.r.key)
+        self.assertEqual((j['observations'],j['new_records']),(1,1))
+        self.assertEqual(j['scanned'],[['2024-01-01','2024-01-07']])
+        self.assertEqual(self.db.execute("SELECT count(*) FROM activities").fetchone()[0],1)
