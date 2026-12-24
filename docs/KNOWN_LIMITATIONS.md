@@ -19,3 +19,6 @@ RV-097 concerns the overhead of repeating the MCP initialization handshake. RV-1
 ## Personal Alpha boundaries
 
 See [findings](REVIEW_FINDINGS.md) and [readiness gates](READINESS.md). Explicit numeric step labels, unknown sport mappings, complete historical coverage, official results and cross-device concurrency remain unverified. Source summary values are rounded by the provider. Typed observations and selected lap metadata are retained locally, not a full arbitrary raw payload archive. Settings and workout edits share v7 preferences. Use the compact UI flag for presentation rollback. Before reverting server code use a matching pre-edit snapshot because older strict settings readers do not recognize annotation metadata.
+
+## 004F
+Independent 004E review reported 133/136 with three missing-fitdecode errors and no assertion failures. Earlier 138/138 used full dependencies. Collection and execution totals differ. No definitive cause for the two-test count difference. Current target Python 3.11 with requirements.txt including fitdecode 0.11.0, Node 24 and npm ci. Local-only vault and network limitations block future cloud use.

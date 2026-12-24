@@ -82,3 +82,16 @@
 |Open Question|Missing older review definitions|Preserve stable IDs|Reserve unresolved IDs pending source register|No attributable evidence|Invent labels|No false closure|Review incomplete|Open|
 |Engineering Decision|004E stage 5|Evidence-based readiness|Limit positive readiness to scoped observed analytics and keep private evidence local|Fourteen capability reviews, assessment input v1, findings register and budget-preserving selected priority implemented.|Defer stage|Stage 4 clean install 137 tests passed. Priority follow-up 45 targeted cases passed. No schema migration|Recheck clean regression and CI, then await Final Architect Review. See docs/READINESS.md and docs/FINDINGS.md. Do not enable Phase 2.|Review|
 |Architect Clarification|Historical definitions unavailable in Git|Preserve review continuity and prevent lost requirements|Adopt Clarification 01 for RV-094–122 in 004E|Restore traceability without claiming original provenance|Leave missing IDs unresolved indefinitely|Supersedes the missing-register question and enables evidence-based disposition|Original wording cannot be verified. Preserve stronger sources and escalate conflicts|Issued for this checkpoint|
+
+## 004F · Product Owner decision register
+
+|Class|Trigger|Need|Decision|Reason|Alternative|Impact|Trade-off|Status|
+|---|---|---|---|---|---|---|---|---|
+|User Requirement|Independent review|Close 004E|PO-004E-01 conditional acceptance and PO-004E-02 merge to develop|Local alpha supported|Hold branch|Carry open findings|No general readiness|Approved and merged|
+|User Requirement|Desktop density|Phone use|PO-004E-04 mobile-first shared app|Prioritize touch|Desktop first|Reorder routes|Review discoverability|Approved|
+|Architect Recommendation|Incomplete history|Progress without waiting on provider|PO-004E-03 data alongside PO-004E-04 UX|Independent fixtures|Serial work|Parallel validation|Separate verdicts|Approved|
+|Engineering Decision|Existing Next app|Consistent metrics|Reuse services and components|Avoid divergent calculations|Separate frontend|Keep routes|Shared release cycle|Within approved scope|
+|Technical Constraint|Local vault and host|Safe future access|PO-004E-05 defer cloud to 004G|Authentication absent|Expose local API|No deployment|Loopback only|Future feasibility approved|
+|User Requirement|Installable experience|Private device access|PO-004E-06 defer PWA and device validation to 004H|Cache design needed|Immediate service worker|Simulation only|No offline install|Future scope approved|
+|Open Question|Future platforms|Portability|Native framework undecided|Device review pending|Select now|No native build|Revisit later|Open|
+|Engineering Decision|004F stage 1|Evidence-based readiness|Keep cloud and PWA future only|004E closed and approved roadmap recorded|Defer stage|Exact merge tree and CI verified|Measure current data and navigation|Review|

@@ -35,3 +35,6 @@ Every datum carries a typed value or null, canonical unit, semantic name, time b
 |Feedback and safety|User report date, effort, adherence context, explicit restrictions, uncertainty, exclusions and stop conditions. Missing feedback is not evidence of safety|
 
 Future scope preserves detailed workout prescription, proactive evidence discovery and constraint-aware planning. Skill-first, Free-first, optional multi-provider BYOK AI, COROS-first with manual imports, future isolation by user. No automated prescriptions or Phase 2 execution.
+
+## 004F review scope
+Retain all fourteen classifications and the v1.0 contract until evidence supports an explicit revision.

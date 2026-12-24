@@ -1,5 +1,5 @@
-# CB-001-004E V2 · Final Architect Review & Sports Intelligence Readiness Gate
+# CB-001-004F V1 · Checkpoint 1
 
-004D-GIT closed at 53fb9fa. Implementation through 9567beb. Conditional for Personal Alpha only. [Handoff and checks](../ENGINEERING_HANDOFF.md) · [44 finding dispositions](REVIEW_FINDINGS.md) · [14 capability decisions and assessment contract](READINESS.md).
+004E closed at 1a1ab29. Personal Alpha. 004E closed and approved roadmap recorded
 
-Await Architect Review and Product Owner decision. No merge or Phase 2 authorization.
+Measure current data and navigation See [handoff](../ENGINEERING_HANDOFF.md). No Phase 2 approval.

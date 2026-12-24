@@ -65,3 +65,12 @@ Implementation 9567beb passed 138/138 locally from a clean Git archive with fres
 |RV-135|High|Context-aware Metric Presentation.|See approved finding and scoped checks|Time denominator ambiguous|Single context function shared by cards and detail, cohort tests|Partial. Structured main sets cannot be asserted without evidence|RV-134, RV-136, RV-137|
 |RV-136|High|Race Mode.|See approved finding and scoped checks|Elapsed substitution risk|Synthetic race, simulation, zero and missing inputs tested|Partial. Official event validation remains separate|RV-134, RV-135, RV-137|
 |RV-137|Medium|Manual Workout Type Override.|See approved finding and scoped checks|Edits at risk during sync|Scoped preference history, refresh, new DB connection and browser reload tested|Pending live user edit over subsequent source revision. No real classifications changed|RV-134, RV-135, RV-136|
+
+## 004F · Architect request, future blockers
+
+The 44 dispositions above remain the baseline. Open limitations carry forward.
+
+|ID|Priority|Definition|Related|Implementation and validation|Evidence and limitation|Disposition|
+|---|---|---|---|---|---|---|
+|RV-138|P0 cloud|No Linux secure credential storage|RV-139|Existing OS vault only, source reviewed|backend/platform_store.py, no secure Linux implementation validated|Block 004G deployment, accepted local scope unaffected|
+|RV-139|P0 cloud|Local-only network and authentication|RV-138|Loopback controls retained, no cloud identity|backend/app.py and test_loopback, no remote authorization|Block 004G deployment, accepted local scope unaffected|
