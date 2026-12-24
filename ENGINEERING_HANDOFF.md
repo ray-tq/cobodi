@@ -19,3 +19,11 @@ Current read-only baseline and mobile design recorded in docs/004F.md
 Changed docs/004F.md plus status, decisions, handoff and manifest. Validation: Integrity OK, foreign key check clear, aggregate counts reconciled. Decision: Keep exact dates, counts and images private.
 
 Remaining and next action: Bound historical work and build shared navigation
+
+## Checkpoint 3 · 2026-12-24 05:21 UTC · parent 187a105
+
+Shared mobile dock, dedicated feed, profile, coach and budget-aware rolling backfill
+
+Changed backend/history.py, backend/sync.py, foundation/typed.py, tests/test_history.py, web/app/[page]/page.tsx, web/app/center.tsx, web/app/experience.tsx, web/app/layout.tsx, web/app/shell.tsx, web/app/style.css plus status, decisions, handoff and manifest. Validation: 11 history cases and TypeScript passed. Decision: Subtract scanned days and age historical work after one hour. Continuous mode opt-in only.
+
+Remaining and next action: Validate metric semantics and mobile states

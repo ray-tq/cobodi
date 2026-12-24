@@ -421,6 +421,15 @@ class Sync:
             enabled=self.auto(db)
             if enabled:
                 self.schedule(r,c,ts)
+            # Reserve a turn for historical discovery after an hour of essential work.
+            j=history.load(db,r.key)
+            if (j.get("continuous") and j["state"] in ("scanning","backfilling")
+                    and ts-j.get("checkpoint",0)>=3600000 and self.spent(r)<self.budget
+                    and not r.one("SELECT 1 FROM sync_jobs"+WHERE+
+                        " AND (status='running' OR (status='queued' AND next_ms<=? AND (priority<2 OR trigger_kind='selected')))",ts)):
+                history.idle(self,r)
+                if history.load(db,r.key)["calls"]!=j["calls"]:
+                    return
             claim=r.claim(self.worker,ts,enabled)
             if not claim:
                 history.idle(self,r)

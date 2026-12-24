@@ -17,6 +17,7 @@ async function request<T>(path:string,post=false):Promise<T>{
 export default function Center(){
  const [s,status]=useState<Status>(),[c,set]=useState<Coverage>(),[zone,edit]=useState<string>(),[sport,pick]=useState('')
  const [first,from]=useState(''),[last,to]=useState(''),[busy,lock]=useState(false),[msg,say]=useState('')
+ const [continuous,keep]=useState(false)
  const token=useRef(0)
  async function load(){
   const n=++token.current
@@ -37,16 +38,17 @@ export default function Center(){
  const h=c.history,running=['scanning','backfilling'].includes(h.state),resumable=['paused','partial'].includes(h.state)
  const time=(n:number)=>n?new Date(n).toLocaleString('vi-VN',{timeZone:s.zone}):'—'
  const selected=c.metrics[sport]?sport:Object.keys(c.metrics)[0]
- return <div className="stack centerR"><h2><Database/> Trung tâm đồng bộ</h2><SyncNow settings/>
+ return <div id="sync-center" className="stack centerR"><h2><Database/> Trung tâm đồng bộ</h2><SyncNow settings/>
  <section className="card stack"><div className="row"><h2><Clock3/> Đồng bộ tự động</h2><button className="btn" disabled={busy||!s.connected} onClick={()=>send('sync/options?auto='+!s.enabled)}>{s.enabled?'Tạm dừng tự động':'Bật tự động'}</button></div>
  <div className="syncNumbers">{[['Thành công gần nhất',time(s.last_success)],['Dự kiến tiếp theo',s.enabled&&s.connected?time(s.next_ms):'—'],['Lượt đọc nền · 24 giờ',s.spent+' / '+s.budget],['Chờ bổ sung',s.pending??0]].map(([k,v])=><div key={k}><small>{k}</small><b>{v}</b></div>)}</div>
  <p>Tạm dừng tự động chỉ dừng dò hoạt động mới. Công việc lịch sử và bổ sung đã xếp hàng được quản lý riêng.</p>
  <details><summary>Lỗi gần đây · {s.errors.length}</summary>{s.errors.map((e,i)=><p key={i}>{time(e.at)} · {e.method} · {e.http===200?'Phản hồi không lưu được':e.http||'Mất kết nối'}</p>)}</details></section>
  <section className="card stack"><h2><CalendarRange/> Lịch sử COROS</h2>
  <div><b>{c.coros.count} buổi</b> · {c.coros.first||'—'} → {c.coros.last||'—'}<p>{stages[h.state]||h.state} · {h.scanned.length} khoảng đã quét · {h.todo.length} đang chờ · {h.failed.length+h.truncated.length} chưa giải quyết</p></div>
+ <label><input type="checkbox" checked={continuous} onChange={e=>keep(e.target.checked)}/> Tự tiếp tục mỗi ngày trong phạm vi đã chọn</label>
  <div className="controlR"><label>Từ ngày<input type="date" value={first} onChange={e=>from(e.target.value)}/></label><label>Đến ngày<input type="date" value={last} onChange={e=>to(e.target.value)}/></label>
- <button className="btn" disabled={busy||!s.connected||running||resumable||!first||!last||first>last} onClick={()=>send('history/start?first='+first+'&last='+last+'&cap=2')}>Tải lịch sử</button></div>
- <p>Mỗi lượt tối đa hai khoảng 7 ngày và 8 lần đọc. Tiếp tục để xử lý phần còn lại. Lượt đang gửi có thể hoàn tất khi dừng.</p>
+ <button className="btn" disabled={busy||!s.connected||running||resumable||!first||!last||first>last} onClick={()=>send('history/start?first='+first+'&last='+last+'&cap=2&continuous='+continuous)}>Tải lịch sử</button></div>
+ <p>Mỗi đợt quét tối đa hai khoảng, mỗi khoảng tối đa 7 ngày. Bổ sung dữ liệu dùng chung ngân sách nền. Lượt đang gửi có thể hoàn tất khi dừng.</p>
  <div className="controlR">{[['pause','Tạm dừng tải'],['resume?cap=2','Tiếp tục tải'],['cancel','Hủy tải']].map(([key,label],i)=><button className="btn" key={key} disabled={busy||!s.connected||!(i===0?running:i===1?resumable:running||resumable)} onClick={()=>send('history/'+key)}>{label}</button>)}</div></section>
  <section className="card stack"><div className="row"><h2>Độ đầy đủ theo môn</h2><select aria-label="Môn kiểm tra" value={selected||''} onChange={e=>pick(e.target.value)}>{Object.keys(c.metrics).map(k=><option value={k} key={k}>{sports[k]}</option>)}</select></div>
  <p>Đã xác minh / số buổi có áp dụng · mọi nguồn · loại nghi trùng</p>

@@ -129,3 +129,26 @@ class History(unittest.TestCase):
         j=self.command('start?first=2023-12-25&last=2023-12-31').json()
         self.assertEqual(j['scanned'],[['2024-01-01','2024-01-07']])
         self.assertEqual(j['previous'][0]['state'],'verified_range')
+
+    def test_subtract_verified_days(self):
+        self.assertEqual(history.uncovered([["2024-01-01","2024-01-07"]],
+            [["2024-01-03","2024-01-05"]]),[["2024-01-06","2024-01-07"],["2024-01-01","2024-01-02"]])
+
+    def test_bounded_continuation(self):
+        self.s.tick()
+        self.s.tick()
+        self.command("start?first=2024-01-01&last=2024-01-15&cap=1&continuous=true")
+        self.s.budget=1
+        history.idle(self.s,self.r)
+        self.assertEqual(history.load(self.db,self.r.key)["calls"],0)
+        self.s.budget=48
+        history.idle(self.s,self.r)
+        self.command("pause")
+        self.command("resume")
+        j=history.load(self.db,self.r.key)
+        self.assertEqual((j["calls"],j["cap"]),(1,1))
+        with self.db:
+            j.update(due=0,renew_ms=0)
+            history.save(self.db,self.r.key,j)
+        history.idle(self.s,self.r)
+        self.assertEqual(history.load(self.db,self.r.key)["calls"],2)

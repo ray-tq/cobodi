@@ -31,6 +31,23 @@ def start(first,last,cap):
     return j
 
 
+def uncovered(windows, scanned):
+    """Subtract verified inclusive days, even when partition boundaries changed."""
+    result=[]
+    for lo,hi in windows:
+        end=date.fromisoformat(hi)
+        first=date.fromisoformat(lo)
+        while end>=first:
+            if any(a<=str(end)<=b for a,b in scanned):
+                end-=timedelta(days=1)
+                continue
+            last=end
+            while end>=first and not any(a<=str(end)<=b for a,b in scanned):
+                end-=timedelta(days=1)
+            result.append([str(end+timedelta(days=1)),str(last)])
+    return result
+
+
 def advance(j,full,error,delay):
     lo,hi=j["todo"][0]
     j.update(lease=0,checkpoint=now(),due=now()+15000,state="backfilling")
@@ -62,6 +79,12 @@ def idle(service,r):
         j=load(db,r.key)
         if j["state"] not in ("scanning","backfilling") or max(j["lease"],j.get("due",0))>now():
             return
+        if j.get("continuous") and j["calls"]>=j["cap"]:
+            if now()<j["renew_ms"]:
+                return
+            j.update(cap=j["calls"]+j["batch"],renew_ms=now()+86400000)
+        if j.get("continuous") and service.spent(r)>=service.budget:
+            return
         if j["calls"]>=j["cap"] or service.spent(r)>=service.budget:
             j["state"]="partial"
             save(db,r.key,j)
@@ -87,7 +110,7 @@ def idle(service,r):
             advance(latest,session.full,None if session.list_ok else session.error or "failed",session.delay)
             if state in ("paused","cancelled"):
                 latest["state"]=state
-            if latest["calls"]>=latest["cap"] and latest["state"]=="backfilling":
+            if not latest.get("continuous") and latest["calls"]>=latest["cap"] and latest["state"]=="backfilling":
                 latest["state"]="partial"
             if session.delay:
                 db.execute("UPDATE sync_control SET blocked_ms=max(blocked_ms,?)"+WHERE,(now()+session.delay,*r.key))
@@ -112,7 +135,7 @@ def install(app,service):
             return j
 
     @app.post("/api/v1/history/{action}")
-    def command(action:str,first:date|None=None,last:date|None=None,cap:int=4):
+    def command(action:str,first:date|None=None,last:date|None=None,cap:int=4,continuous:bool=False):
         with closing(service.store.connect()) as db,db:
             db.execute("BEGIN IMMEDIATE")
             r=service.current(db)
@@ -124,14 +147,19 @@ def install(app,service):
                     raise HTTPException(409,"active")
                 old=j
                 j=start(first,last,cap)
+                if continuous:
+                    j.update(continuous=True,batch=cap,renew_ms=now()+86400000)
                 j["previous"] = old.get("previous",[])+([{k:old[k] for k in ("requested","state","calls","checkpoint") if k in old}] if "requested" in old else [])
                 for k in ("scanned","truncated","failed"):
                     j[k]=old[k]
-                j["todo"]=[w for w in j["todo"] if w not in j["scanned"]]
+                j["todo"]=uncovered(j["todo"],j["scanned"])
                 if not j["todo"]:
                     raise HTTPException(409,"already_scanned")
             elif action=="resume" and j["state"] in ("paused","partial") and j["todo"] and 1<=cap<=12:
-                j.update(state="scanning",cap=max(j["cap"],j["calls"]+cap))
+                if j.get("continuous"):
+                    j["state"]="scanning"
+                else:
+                    j.update(state="scanning",cap=max(j["cap"],j["calls"]+cap))
             elif action in ("pause","cancel") and j["state"] in ("scanning","backfilling","paused","partial"):
                 j["state"]="paused" if action=="pause" else "cancelled"
             else:

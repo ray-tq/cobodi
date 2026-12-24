@@ -157,7 +157,7 @@ function DetailView({data,close,reload}:{data:Detail;close:()=>void;reload:()=>v
  </>
 }
 const stage=(s:string)=>({detected:'đang chờ',persisted:'đã lưu',partial:'một phần',pending:'đang chờ',complete:'đầy đủ',failed:'lỗi',unsupported:'chưa hỗ trợ'}[s]||'—')
-export default function Experience({training,upload,empty,refresh}:{training:boolean;upload:()=>void;empty:React.ReactNode;refresh:unknown}){
+export default function Experience({view,training,upload,empty,refresh}:{view:string;training:boolean;upload:()=>void;empty:React.ReactNode;refresh:unknown}){
  const [legacy,rollback]=useState(false)
  const [preview,previewMode]=useState(false)
  const [home,setHome]=useState<Home>(),[feed,setFeed]=useState<Feed>(),[detail,setDetail]=useState<Detail>()
@@ -201,9 +201,10 @@ export default function Experience({training,upload,empty,refresh}:{training:boo
  if(preview&&!uid)return <Preview version={version}/>
  if(uid)return detail&&detail.activity.id===uid?<DetailView key={uid} data={detail} close={close} reload={()=>change(String(Date.now()))}/>:<section className="card"><button onClick={close}>Quay lại</button><p>{fail?'Không thể mở hoạt động này.':'Đang tải chi tiết…'}</p></section>
  if(!home||fail&&!training)return <section className="card" role="status">{fail?'Không thể đọc dữ liệu.':'Đang đọc dữ liệu…'}{fail&&<button className="btn" onClick={()=>change(String(Date.now()))}>Tải lại</button>}</section>
- if(!training&&!legacy&&home.coverage.count)return <><SyncNow/><Coverage home={home}/><Preview version={version} part="overview"/><Trends home={home}/><Indicators home={home}/><button className="btn" onClick={upload}>Nhập dữ liệu</button></>
+ if(view==='coach')return <><section className="card stack"><h2>Nhìn lại quá trình tập</h2><p>{home.coverage.count} buổi đã lưu. Chỉ tổng hợp dữ liệu đã ghi nhận. Chưa có đánh giá thể lực hoặc giáo án cá nhân.</p><Link href="/settings/">Cài đặt Coach</Link></section>{home.coverage.count>0&&<Trends home={home}/>}</>
+ if(!training&&!legacy&&home.coverage.count)return <><Preview version={version} part="overview"/><Indicators home={home}/><Trends home={home}/><SyncNow/><Coverage home={home}/><button className="btn" onClick={upload}>Nhập dữ liệu</button></>
  if(!training)return home.coverage.count?<Dashboard home={home} open={open} upload={upload}/>:empty
- return <><SyncNow/><Coverage home={home}/><section className="card">
+ return <>{!legacy&&view==="training"&&<Preview version={version} part="calendar"/>}<section className="card">
  <div className="row"><h2>Nhật ký hoạt động</h2><button className="btn" onClick={upload}><Upload/>Nhập dữ liệu</button></div>
  <div className="filters"><label><Search size={14}/>Tìm kiếm<input type="search" placeholder="Môn, nguồn, ngày…" value={q} onChange={e=>{search(e.target.value);page(0)}}/></label>
  <label>Môn thể thao<select value={sport} onChange={e=>{choose(e.target.value);page(0)}}><option value="">Tất cả</option>{Object.entries(sports).map(([key,val])=><option key={key} value={key}>{val}</option>)}</select></label>
@@ -211,6 +212,6 @@ export default function Experience({training,upload,empty,refresh}:{training:boo
  <label>Đến ngày<input type="date" value={end} onChange={e=>{to(e.target.value);page(0)}}/></label></div>
  {fail?<p role="alert">{start&&end&&start>end?'Ngày kết thúc phải sau hoặc bằng ngày bắt đầu.':'Không đọc được nhật ký. Hãy tải lại.'}</p>:feed?.items.length?<Cards rows={feed.items} open={open}/>:<p>Không có hoạt động phù hợp.</p>}
  {feed&&feed.total>12&&<div className="row paging"><button disabled={!offset} onClick={()=>page(offset-12)}>← Trước</button><span>{offset+1}–{offset+feed.items.length} / {feed.total}</span><button disabled={offset+12>=feed.total} onClick={()=>page(offset+12)}>Tiếp →</button></div>}</section>
- {!legacy&&<Preview version={version} part="calendar"/>}
+ <SyncNow/><Coverage home={home}/>
  <details className="card"><summary>Thông tin nguồn và dữ liệu thiếu</summary>— là chỉ số chưa có hoặc chưa xác minh đơn vị. Tệp nhập giữ riêng khi chưa thể đối chiếu chắc chắn.</details></>
 }
