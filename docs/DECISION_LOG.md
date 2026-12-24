@@ -116,3 +116,12 @@
 |Technical Constraint|Limited verified inputs|Avoid false claims|Leave unverified capabilities unavailable|No validated prediction model|Broader provider access|No new permissions|Sparse actual profile|Active|
 |Open Question|R03 review|Close revision|Does PO accept residual visual work and separate live follow-up?|Preserve explicit approval|Request focused revision|PR remains open|No automatic merge|Pending|
 |Engineering Decision|004F stage R03|Evidence-based readiness|Keep presentation samples in the disposable app and replay temporary history responses for UI evidence|Final Architect Review and Demo Acceptance. Synthetic history, Today A and B, target comparison and 13 shared icons implemented.|Defer stage|Local regression, TypeScript, build, browser and public index checks detailed in docs/004F_R03.md. Verify hosted results by SHA on PR 4|Await Architect and PO review. Keep PR open. No next phase.|Review|
+
+## 004G · Decisions (trigger includes why now)
+
+|Class and ID|Trigger / timing|Need|Decision|Rationale|Alternative|Impact|Trade-off|Status|
+|---|---|---|---|---|---|---|---|---|
+|User Requirement A · PO-004F-05/06|R03 accepted|Close mobile milestone|Merge reviewed PR into develop|Approved limited scope|Wait for live history|004F Conditional PASS|Carry RV-140–143|Approved and merged|
+|User Requirement B · PO-004F-07|Mac downtime|Independent mobile runtime|Start private cloud preparation|Test continuity|Local only|Research and synthetic implementation|More maintenance|Preparation approved|
+|User Requirement C|Hosting evaluation|Free-first|USD 0 recurring target|Avoid billing surprises|Paid service|No auto-upgrade|Capacity uncertain|Required|
+|User Requirement H|Private records at risk|Control publication and cost|Separate approval before provisioning, registration and migration|Minimize exposure|Automatic deployment|Authorization gate|Extra review|Required|

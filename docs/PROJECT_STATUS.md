@@ -1,5 +1,7 @@
-# CB-001-004F V1 · Checkpoint R03
+# CB-001-004G V1 · 004F closed conditionally
 
-004E closed at 1a1ab29. Personal Alpha. Final Architect Review and Demo Acceptance. Synthetic history, Today A and B, target comparison and 13 shared icons implemented.
+### Checkpoint 0 · 2026-12-24 09:52 UTC · parent 41c4e4f
 
-Await Architect and PO review. Keep PR open. No next phase. See [handoff](../ENGINEERING_HANDOFF.md). No Phase 2 approval.
+PO-004F-05/06/07 recorded. Merge and tree verified, local read-only aggregate baseline unchanged, integrity OK. No live calls. Next evaluate free hosting. Carry forward all data limitations.
+
+[Checklist](COBODI_Project_Checklist.md) · [Handoff](../ENGINEERING_HANDOFF.md)

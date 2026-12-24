@@ -12,3 +12,7 @@
 ## 004F R03 · [review boundary](004F_R03.md)
 
 Final Architect Review and Demo Acceptance precedes any merge. Track actual historical retrieval separately. No 004G, 004H or Phase 2 start.
+
+## 004G · supersedes R03 hold on preparation
+
+004F closed conditionally. Security and feasibility → authorization gate → separately authorized private deployment only. 004H and Phase 2 remain gated.

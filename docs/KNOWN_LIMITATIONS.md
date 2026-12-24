@@ -30,3 +30,7 @@ Revision 02 distinguishes paired road time and distance from legacy layer flags.
 ## 004F R03 · [review boundary](004F_R03.md)
 
 Synthetic acceptance leaves live throughput, fairness, ETA and field completeness unresolved. Demo health, target, coaching and workout examples are presentation fixtures. Device review and optional visual polish remain.
+
+## 004G
+
+004F limitations remain. Live throughput and account-wide quota unknown. No authorization for an external runtime or private data transfer.

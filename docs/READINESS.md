@@ -63,3 +63,7 @@ Read together with the input, minimum history and dependencies in each matrix ro
 ## 004F R03 · [review boundary](004F_R03.md)
 
 All capability ratings above carry forward unchanged. The relative target index is display arithmetic only. No verified new health, race prediction, readiness, adherence or adaptive coaching capability. Deployment remains documentation only.
+
+## 004G
+
+No capability changes. Cloud hosting cannot qualify missing inputs or enable gated intelligence. Retain Basic Activity Analytics with limitations and all other existing classifications.
