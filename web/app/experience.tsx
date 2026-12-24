@@ -12,7 +12,7 @@ type Stat={count:number;meters:N;pace:N;hr:N;gain:N;longest:N}
 type Period={start:string;count:number;days:number;seconds:N;sports:Record<string,Stat>;missing_time:number;ambiguous:number}
 type Home={recent:Row[];coverage:{coros:{count:number};history:{state:string;scanned:string[][];todo:string[][]};count:number;first:string;last:string;truncated:boolean;gaps:string[];candidates:number};analytics:{weeks:Period[];months:Period[];calculated_ms:number;comparisons:{sport:string;delta_pace:number;delta_hr:number}[]};indicators:{load:{short_load:N;long_load:N;load_ratio:N;source_day:string;created_ms:number}|null;records:{distance_m:number;duration_s:number;achieved_day:string;created_ms:number}[]}}
 type Lap={step:string;meters:N;seconds:N;pace:N;hr:N;lap_no:number;group_no:number;source_distance:N;source_time:N;source_hr:N;source_pace:N}
-type Detail={totals:Lap[];activity:Row;laps:Lap[];recovery:{offset_s:number;bpm:N}[]}
+type Detail={unresolved_groups:number;totals:Lap[];activity:Row;laps:Lap[];recovery:{offset_s:number;bpm:N}[]}
 type Feed={items:Row[];total:number}
 import {sports} from './sports'
 import Preview from './preview'
@@ -49,9 +49,9 @@ function Trends({home}:{home:Home}){
  const m=d.sports[sport].meters
  return <div key={d.start}><b>{m==null?'—':(m/1000).toFixed(1)}</b><div style={{height:m==null?0:(m/top*92),background:'var(--'+sport+')'}}/><small>{date(d.start).slice(0,5)}</small></div>
  })}</div><small>Quãng đường (km) · Ngày đầu kỳ · — chưa có dữ liệu</small>
- <details><summary>So sánh từng kỳ</summary><div className="dataTable"><table><thead><tr>{['Từ','Buổi','Km','Dài nhất','Pace','HR','D+'].map(x=><th key={x}>{x}</th>)}</tr></thead>
+ <details><summary>So sánh từng kỳ</summary><div className="dataTable"><table><thead><tr>{['Từ','Buổi','Km','Dài nhất','Pace hoạt động','HR','D+'].map(x=><th key={x}>{x}</th>)}</tr></thead>
  <tbody>{data.map(d=>{const a=d.sports[sport];return <tr key={d.start}><td>{date(d.start)}</td><td>{a.count}</td><td>{km(a.meters)}</td><td>{km(a.longest)}</td><td>{time(a.pace)}</td><td>{number(a.hr)}</td><td>{number(a.gain,' m')}</td></tr>})}</tbody></table></div>
- <p className="sub">Pace phút/km · HR bpm · D+ mét. Không so pace chạy với bơi.</p>
+ <p className="sub">Pace theo tổng thời gian hoạt động / tổng km cùng mẫu · HR theo thời lượng, bpm · D+ mét. Không so pace chạy với bơi.</p>
  {home.analytics.comparisons.filter(c=>c.sport===sport).map(c=><p key={c.sport}>Hai buổi gần tương đồng · chênh lệch {c.delta_pace} giây/km và {c.delta_hr} bpm. Chưa kết luận thay đổi thể lực.</p>)}
  {!home.analytics.comparisons.some(c=>c.sport===sport)&&<p>Chưa đủ buổi tương đồng để so pace và HR.</p>}</details></section>
 }
@@ -105,6 +105,7 @@ function DetailView({data,close,reload}:{data:Detail;close:()=>void;reload:()=>v
  const [,read,unit]=values[metric]
  const max=Math.max(1,...history.map(r=>read(r)||0))
  const bpm=data.recovery.filter(r=>r.bpm!=null)
+ const maxLap=Math.max(1,...data.laps.map(x=>x.hr||0))
  const maxOffset=Math.max(1,...data.recovery.map(x=>x.offset_s))
  const high=Math.max(1,...bpm.map(p=>p.bpm!)),low=Math.min(high,...bpm.map(p=>p.bpm!))
  const isExercise=['strength','core'].includes(a.sport)
@@ -123,7 +124,7 @@ function DetailView({data,close,reload}:{data:Detail;close:()=>void;reload:()=>v
  {a.candidate&&<p className="coverage">Có thể trùng với một nguồn khác. Hai bản ghi vẫn được giữ riêng.</p>}</section>
  <section className="card"><h2>Hiệu suất</h2>
  {data.laps.some(l=>l.hr!=null)&&<details open><summary>Nhịp tim trung bình từng vòng · bpm</summary>
- <div className="lapBars">{data.laps.map(l=><div key={l.group_no+'-'+l.lap_no}><span>{l.lap_no}</span><i style={{width:((l.hr||0)/Math.max(...data.laps.map(x=>x.hr||0)))*100+'%'}}/><b>{l.hr??'—'}</b></div>)}</div></details>}
+ <div className="lapBars">{data.laps.map(l=><div key={l.group_no+'-'+l.lap_no}><span>{l.lap_no}</span><i style={{width:((l.hr||0)/maxLap)*100+'%'}}/><b>{l.hr??'—'}</b></div>)}</div></details>}
  <h3><HeartPulse aria-hidden/> Nhịp tim sau khi dừng</h3>
  {bpm.length?<><p className="sub">COROS · {bpm.length}/{data.recovery.length} mẫu hợp lệ · {low}–{high} bpm · chấm rời theo giây</p>
  <svg className="recoveryChart" viewBox="0 0 600 135" role="img" aria-label="Nhịp tim phục hồi sau tập, bpm theo giây">
@@ -133,7 +134,8 @@ function DetailView({data,close,reload}:{data:Detail;close:()=>void;reload:()=>v
  <section className="card"><h2><Layers aria-hidden/>{isExercise?'Bài tập và hiệp':'Các vòng tập'}</h2>
  {data.laps.length?<><p className="sub">COROS · — chưa xác minh đơn vị hoặc thiếu dữ liệu. Tổng nằm riêng.</p>
  {[...new Set(data.laps.map(l=>l.group_no))].map(g=><div className="dataTable" key={g}><table><caption>Nhóm {g+1}</caption><thead><tr>{['Lap','Distance','Time','Avg HR','Avg Pace'].map(k=><th key={k}>{k}</th>)}</tr></thead>
- <tbody>{data.laps.filter(l=>l.group_no===g).map(l=><tr key={l.lap_no}>{[l.step+' '+l.lap_no,km(l.meters),time(l.seconds,true),number(l.hr,' bpm'),pace(l.pace)].map((v,i)=><td key={i}>{v}</td>)}</tr>)}</tbody></table></div>)}</>:<p>{isExercise?'Chưa xác minh bài, hiệp, số lần, tải hoặc thời gian giữ.':'Chưa có lap được lưu.'}</p>}</section>
+ <tbody>{data.laps.filter(l=>l.group_no===g).map(l=><tr key={l.lap_no}>{[(l.step==='lap'?'Lap':l.step)+' '+l.lap_no,km(l.meters),time(l.seconds,true),number(l.hr,' bpm'),pace(l.pace)].map((v,i)=><td key={i}>{v}</td>)}</tr>)}</tbody></table></div>)}</>:<p>{isExercise?'Chưa xác minh bài, hiệp, số lần, tải hoặc thời gian giữ.':'Chưa có lap được lưu.'}</p>}</section>
+ {data.unresolved_groups>0&&<p>Đã tách nhóm chưa xác minh khỏi các vòng riêng.</p>}
  {data.totals.map(l=><section className="card" key={l.group_no}><b>Tổng · {km(l.meters)} · {time(l.seconds,true)} · {pace(l.pace)}</b></section>)}
  <section className="card"><h2>Thực hiện</h2><p>{data.laps.some(l=>l.step!=='lap')?'Các bước có nhãn nguồn trong bảng vòng.':'Chưa xác nhận loại từng bước.'} Chưa có kế hoạch đối chiếu.</p></section>
  <section className="card trends"><h2><Activity/>So sánh các buổi</h2>

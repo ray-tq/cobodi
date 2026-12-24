@@ -150,6 +150,14 @@ class Ingest(Scope):
         digest = sha256(json.dumps(row,sort_keys=True).encode()).hexdigest()
         if old and old[2]==digest:
             return old[0]
+        if old:
+            # v7 previously serialized integral clocks as JSON integers. Compare
+            # normalized values before consuming a revision and another read budget.
+            fields=("distance_m","duration_s","elapsed_s","pace_s_km","speed_m_s","start_s","end_s","source_day","units")
+            prior=self.one("SELECT "+",".join(fields)+" FROM activity_revisions"+WHERE+
+                           " AND activity_id=? AND revision=?",old[0],old[1])
+            if old[3]==sport and prior and tuple(prior)==tuple(row.get(k) for k in fields):
+                return old[0]
         stamp = now()
         if old:
             require(old[3:]==(sport,row["start_s"]))
@@ -286,7 +294,8 @@ class Ingest(Scope):
                     for key,unit,target,scale in [("distance","km","meters",1000),("distance","m","meters",1),("distance","cm","meters",.01),("time","s","seconds",1),("time","ms","seconds",.001)]:
                         if lap.get(key) is not None and lap.get(key+"Unit")==unit:
                             extra[target]=number(lap[key])*scale
-                    extra.update(ordinal=ordinal,step=contract.step(lap,verified),aggregate=verified and i==1)
+                    extra.update(ordinal=ordinal,step=contract.step(lap),aggregate=verified and i==1,
+                                 uncertain_total=not verified and group.get("type")==-1 and len(leaves)==1)
                     for k,v in [('groupType',group.get('type')),('mode',lap.get('mode'))]:
                         if type(v) is int:
                             extra[k]=v

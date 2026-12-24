@@ -111,8 +111,17 @@ def aggregate(rows):
     for name in TITLES:
         items=[a for a in rows if a["sport"]==name]
         runs=name in ("road","trail")
-        sports[name]=dict(count=len(items),meters=total(items,"meters"),seconds=total(items,"seconds"),
-            pace=weighted(items,"pace","meters") if runs else None,hr=weighted(items,"hr","seconds"),
+        matched=[r for r in items if (r.get("seconds") or 0)>0 and (r.get("meters") or 0)>0]
+        basis={}
+        if runs:
+            for label in ("activity","moving","elapsed"):
+                pairs=[r for r in items if r.get("display",{}).get("basis")==label and (r.get("meters") or 0)>0 and (r["display"]["seconds"] or 0)>0]
+                basis[label]=dict(count=len(pairs),pace=round(1000*sum(r["display"]["seconds"] for r in pairs)/sum(r["meters"] for r in pairs),2) if pairs else None)
+        sports[name]=dict(pace_contexts=basis,load=total(items,"load"),
+            coverage={f:sum(a.get(f) is not None for a in items) for f in ("meters","seconds","gain","load","hr")},
+            pace_pairs=len(matched) if runs else 0,hr_pairs=sum(a.get("hr") is not None and (a.get("seconds") or 0)>0 for a in items),
+            days=len({a["day"] for a in items}),count=len(items),meters=total(items,"meters"),seconds=total(items,"seconds"),
+            pace=round(1000*sum(r["seconds"] for r in matched)/sum(r["meters"] for r in matched),2) if runs and matched else None,hr=weighted(items,"hr","seconds"),
             gain=total(items,"gain") if runs else None,
             longest=max((r["meters"] for r in items if r.get("meters") is not None),default=None) if runs else None)
     return dict(count=len(rows),days=len({a["day"] for a in rows}),seconds=total(rows,"seconds"),sports=sports,
@@ -137,12 +146,15 @@ def analytics(rows,today):
         if runs:
             a=runs[0]
             for b in runs[1:]:
-                if (abs(a["meters"]/b["meters"]-1)<=.1 and abs(a["gain"]/a["meters"]-b["gain"]/b["meters"])<=.005
+                if (a.get("workout_type")==b.get("workout_type") and abs(a["meters"]/b["meters"]-1)<=.1 and abs(a["gain"]/a["meters"]-b["gain"]/b["meters"])<=.005
                         and abs(a["hr"]-b["hr"])<=5):
                     pairs.append(dict(sport=sport,days=[b["day"],a["day"]],delta_pace=round(a["pace"]-b["pace"],2),
                                       delta_hr=round(a["hr"]-b["hr"],2)))
                     break
-    return dict(weeks=weeks,months=months,comparisons=pairs,calculated_ms=now())
+    progression={k:[dict(day=r["day"],meters=r["meters"]) for r in reversed(rows)
+                    if r["sport"]==k and r.get("workout_type")=="long" and not r["candidate"]
+                    and (r.get("meters") or 0)>0] for k in ("road","trail")}
+    return dict(weeks=weeks,months=months,long_runs=progression,comparisons=pairs,calculated_ms=now())
 
 
 def coverage(db,key,rows):
@@ -189,10 +201,10 @@ def details(db,key,a):
                                         " ORDER BY group_no,coalesce(json_extract(extension,'$.ordinal'),lap_no)",args)]
         for lap in laps:
             extra=json.loads(lap.pop('extension'))
-            lap.update(step=extra.get('step','lap'),aggregate=extra.get('aggregate',False),pace=extra.get('pace'),
+            lap.update(uncertain_total=extra.get('uncertain_total',False),step=extra.get('step','lap'),aggregate=extra.get('aggregate',False),pace=extra.get('pace'),
                        hr=lap['source_hr'] if extra.get('contract') and 0<(lap['source_hr'] or 0)<=300 else None)
         samples=[dict(x) for x in db.execute("SELECT offset_s,bpm FROM recovery_samples"+clause+" ORDER BY offset_s",args)]
-    return dict(activity=a,laps=[l for l in laps if not l["aggregate"]],totals=[l for l in laps if l["aggregate"]],recovery=samples,hr_kind="post_workout",unit="bpm",
+    return dict(activity=a,laps=[l for l in laps if not l["aggregate"] and not l["uncertain_total"]],unresolved_groups=sum(l["uncertain_total"] for l in laps),totals=[l for l in laps if l["aggregate"]],recovery=samples,hr_kind="post_workout",unit="bpm",
                 granularity="summary",missing="unavailable",lap_units="verified" if laps and all(l["seconds"] and l["meters"] is not None for l in laps) else "unverified")
 
 

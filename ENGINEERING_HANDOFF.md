@@ -35,3 +35,11 @@ Default R02, sport cards, six detail areas, metric icons, local workout edit his
 Changed backend/app.py, backend/readmodel.py, backend/workouts.py, docs/BRAND_GUIDELINES.md, tests/test_workouts.py, web/app/center.tsx, web/app/experience.tsx, web/app/metrics.tsx, web/app/preview.css, web/app/preview.tsx, web/smoke.mjs plus status, decisions, handoff and manifest. Validation: Build, TypeScript, 5 app and workout tests, synthetic browser smoke including race reload and three PNG sizes, local live UI at three widths passed. Decision: Keep user annotations under owner preferences keyed by source and connection. Preserve null versus Other and never substitute moving time for race elapsed.
 
 Remaining and next action: Validate analytics by time basis. Numeric lap modes remain neutral. No GPS or unsupported coaching.
+
+## Stage 4 · 2026-12-24 04:23 UTC · parent 97e5852
+
+Separate time cohorts, paired pace, long-run series and typed revision equality verified.
+
+Changed backend/contract.py, backend/ingest.py, backend/readmodel.py, docs/ANALYTICS.md, tests/test_analytics.py, web/app/experience.tsx, web/app/metrics.tsx plus status, decisions, handoff and manifest. Validation: 26 analytics, contract, history, workout and projection tests passed. Live reference matched within documented scope. Decision: Retain revision history, reject ambiguous totals from individual display, use measured paired times for aggregate pace.
+
+Remaining and next action: Complete readiness matrix and clean validation. Full history, step labels and adjusted versus effort semantics remain open.

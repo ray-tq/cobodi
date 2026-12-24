@@ -12,7 +12,7 @@ export function time(n:N,precise=false){
 }
 export const number=(v:N,unit='',digits=0)=>v==null||!Number.isFinite(v)||v<0?'—':v.toFixed(digits)+unit
 export const km=(v:N)=>v==null?'—':number(v/1000,' km',2)
-export const pace=(v:N)=>v&&v>0?time(v)+'/km':'—'
+export const pace=(v:N)=>v&&v>0?time(v).replace(/^0(?=\d:)/,'')+'/km':'—'
 const icons={distance:Route,time:Timer,pace:Gauge,moving:Footprints,adjusted:Mountain,hr:HeartPulse,power:Zap,cadence:Repeat,gain:TrendingUp,calories:Flame,load:ChartNoAxesCombined,speed:Bike,laps:Layers,sets:Dumbbell,weight:Weight,recovery:Activity}
 export type Metric=[string,string,keyof typeof icons]
 export function Readings({items}:{items:Metric[]}){

@@ -76,7 +76,7 @@ def running_contract(groups,sport,meters,pace):
     return False
 
 
-def step(lap,verified):
+def step(lap):
     explicit=str(lap.get('stepType',lap.get('type',''))).lower().replace('_','').replace(' ','')
     if explicit in ('warmup','run','work','rest','recovery','cooldown'):
         return explicit

@@ -1,5 +1,5 @@
-# CB-001-004E V2 · Stage 3
+# CB-001-004E V2 · Stage 4
 
-004D-GIT closed at 53fb9fa. Personal Alpha. Default R02, sport cards, six detail areas, metric icons, local workout edit history and race context implemented.
+004D-GIT closed at 53fb9fa. Personal Alpha. Separate time cohorts, paired pace, long-run series and typed revision equality verified.
 
-Validate analytics by time basis. Numeric lap modes remain neutral. No GPS or unsupported coaching. See [handoff](../ENGINEERING_HANDOFF.md). No Phase 2 approval.
+Complete readiness matrix and clean validation. Full history, step labels and adjusted versus effort semantics remain open. See [handoff](../ENGINEERING_HANDOFF.md). No Phase 2 approval.
