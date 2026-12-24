@@ -12,7 +12,7 @@ from .sync import OWNER
 
 from threading import RLock
 from .registry import SPORTS,IMPORTS,TITLES,ZONE,registry,group
-from . import history,quality
+from . import history,quality,workouts
 SCOPE=" WHERE owner=? AND connection_id=?"
 
 
@@ -84,7 +84,12 @@ def unified(db,key):
               (a["meters"] is None or b["meters"] is None or abs(a["meters"]-b["meters"])<=max(30,.02*a["meters"])))
             if (a["source"]!=b["source"] or a["source"]!="COROS") and (similar(a,b) or plausible):
                 a["candidate"]=b["candidate"]=True
+    overrides=workouts.annotations(db)
     for a in result:
+        events=overrides.get(workouts.identity(a,key),[])
+        if events:
+            a.update(workout_type=events[-1]['value'],classification_source='user',modified_ms=events[-1]['at'])
+        a['display']=workouts.context(a)
         a["local_time"]=datetime.fromtimestamp(a["start"],zone).strftime("%H:%M")
         a["fields"]={field:quality.state(a,field) for field in quality.APPLIES}
         a["match"]="unresolved" if a["candidate"] else "equivalent" if len(a["provenance"])>1 else "distinct"
@@ -259,6 +264,18 @@ def install(app,store):
         db.row_factory=sqlite3.Row
         db.execute("BEGIN")
         return getattr(app.state,"archive_key",r.key if r else None)
+
+    @app.post(prefix+"/item/{uid}/workout")
+    def classify(uid:str,kind:str):
+        with closing(store.connect()) as db,db:
+            db.execute("BEGIN IMMEDIATE")
+            r=app.state.sync.current(db)
+            key=r.key if r else None
+            db.row_factory=sqlite3.Row
+            rows,_=cache.page(db,key," WHERE id=?",(uid,))
+            if not rows:
+                raise HTTPException(404,"activity")
+            return workouts.classify(db,rows[0],key,kind or None)
 
     @app.get(prefix+"/version")
     def version():
