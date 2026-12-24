@@ -90,3 +90,11 @@ Revision 02 Architect Review. Single history status and scan attempt count
 Changed docs/004F_R02.md, web/app/center.tsx plus status, decisions, handoff and manifest. Validation: Mac regression 145 passed, build and three waiting-state panels verified. Decision: Show current eligibility instead of competing scan labels.
 
 Remaining and next action: Await live history capacity and independent mobile review. Leave PR 4 open
+
+## Checkpoint R02-portability · 2026-12-24 06:03 UTC · parent f8a85b4
+
+Revision 02 Architect Review. Close reopened test connection before Windows cleanup
+
+Changed docs/004F_R02.md, tests/test_history.py plus status, decisions, handoff and manifest. Validation: All 15 history tests passed after explicit close. Decision: Release fixture handles explicitly across platforms.
+
+Remaining and next action: Verify final PR 4 checks and await review. Preserve existing queue

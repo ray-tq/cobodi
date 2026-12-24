@@ -1,3 +1,4 @@
+from contextlib import closing
 import sqlite3
 import unittest
 from datetime import date,datetime,timezone
@@ -165,7 +166,7 @@ class History(unittest.TestCase):
                 self.r.add("request_ledger",request_id="release"+str(i),method=name,
                     priority=priority,status=status,created_ms=ts-DAY+i)
         with patch("backend.sync.now",return_value=ts+3):
-            with self.s.store.connect() as fresh:
+            with closing(self.s.store.connect()) as fresh:
                 self.assertEqual(self.s.budget_status(self.s.current(fresh)),(2,ts+4))
         with patch("backend.sync.now",return_value=ts+4):
             self.assertEqual(self.s.budget_status(self.r),(1,None))
