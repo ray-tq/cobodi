@@ -32,6 +32,7 @@ def main():
             seed(app)
             subprocess.run(["node","activity-smoke.mjs"],cwd=ROOT/"web",env=env,check=True,timeout=150)
             timing(app)
+            subprocess.run(["node","mobile-smoke.mjs"],cwd=ROOT/"web",env=env,check=True,timeout=300)
         finally:
             server.should_exit=True
             thread.join(5)

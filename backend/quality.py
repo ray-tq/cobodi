@@ -5,7 +5,7 @@ from .registry import TITLES
 
 RUN={"road","trail"}
 LAND=RUN|{"walking","hiking","trekking","cycling"}
-APPLIES={"adjusted":RUN,"moving_pace":RUN,"calories":None,"load":None,"aerobic":None,"anaerobic":None,"seconds":None,"hr":None,"meters":LAND|{"swim"},"pace":RUN,"power":RUN|{"cycling"},
+APPLIES={"effort":RUN,"adjusted":RUN,"moving_pace":RUN,"calories":None,"load":None,"aerobic":None,"anaerobic":None,"seconds":None,"hr":None,"meters":LAND|{"swim"},"pace":RUN,"power":RUN|{"cycling"},
          "gain":LAND,"cadence":RUN,"speed":{"cycling"},"moving":LAND,"elapsed":None,
          "swolf":{"swim"},"sets":{"core","strength"},"lap_duration":LAND|{"swim"}}
 
@@ -24,6 +24,9 @@ def state(row,field):
         return "unknown_applicability"
     if applicable and sport not in applicable:
         return "not_applicable"
+    if field=="effort":
+        # Adjusted pace is numeric evidence only for the provider's own label.
+        return "semantics_unverified" if row.get("adjusted") is not None else "adapter_unsupported"
     if row.get(field) is not None:
         return "verified"
     if row["source"]!="COROS":
@@ -35,6 +38,8 @@ def state(row,field):
             return "not_enriched"
         if field=="lap_duration" and row.get("known_lap_time") and row["known_lap_time"]==row["has_lap_time"]:
             return "verified"
+        if field=="lap_duration" and row.get("known_lap_time"):
+            return "partial"
         if field=="lap_duration" and row.get("has_lap_time") or field=="swolf" and row.get("has_swolf"):
             return "unit_unverified"
         return "adapter_unsupported" if field=="sets" else "missing"

@@ -119,8 +119,9 @@ function DetailView({data,close,reload}:{data:Detail;close:()=>void;reload:()=>v
  const isExercise=['strength','core'].includes(a.sport)
  return <>
  <button className="backBtn" onClick={close}><ArrowLeft/>Quay lại</button>
- <section className="card detailHead"><div className="sportName"><Badge sport={a.sport}/><div><h2 tabIndex={-1} ref={heading}>{a.title}</h2>
- <p>{date(a.day)} · {a.provenance.join(' + ')} · #{a.id.slice(0,8)}</p></div></div>
+ <div className="jump" role="navigation" aria-label="Mục phân tích">{['Tổng quan','Hiệu suất','Vòng tập','Thực hiện','So sánh','Nhận xét'].map((v,i)=><button key={v} onClick={()=>{const el=document.getElementById('block'+i);el?.focus({preventScroll:true});el?.scrollIntoView({block:'start'})}}>{v}</button>)}</div>
+ <section id="block0" tabIndex={-1} className="card detailHead"><div className="sportName"><Badge sport={a.sport}/><div><h2 tabIndex={-1} ref={heading}>{a.title}</h2>
+ <p>{date(a.day)} · {a.provenance.join(' + ')}</p></div></div>
  <label className="intent">Loại buổi tập<select disabled={saving} value={a.workout_type||''} onChange={e=>void update(e.target.value)}>
  <option value="">Chưa phân loại</option>{Object.entries(workouts).filter(([k])=>run||k==='other'||(['cycling','swim','walking','hiking','trekking'].includes(a.sport)&&['race','simulation'].includes(k))).map(([k,v])=><option value={k} key={k}>{v}</option>)}</select></label>
  {a.source==='COROS'&&(a.detail==='pending'||a.laps==='pending'||a.summary==='detected')&&<button className="btn" onClick={()=>void prioritize()}>Ưu tiên bổ sung</button>}
@@ -132,7 +133,7 @@ function DetailView({data,close,reload}:{data:Detail;close:()=>void;reload:()=>v
  {(a.aerobic!=null||a.anaerobic!=null)&&<div className="effect"><b>Training Effect · COROS</b><p>Ước tính từ nguồn · chưa xác minh ngưỡng phân loại</p><Readings items={[["Aerobic",number(a.aerobic,'',1),'load'],['Anaerobic',number(a.anaerobic,'',1),'load']]}/></div>}
  <p className="sub">{a.source==='COROS'?('Tổng hợp '+stage(a.summary)+' · Chi tiết '+stage(a.detail)+' · Lap '+stage(a.laps)):'Tệp nhập · pace chạy tính từ thời lượng và quãng đường'} · — chưa có giá trị xác minh.</p>
  {a.candidate&&<p className="coverage">Có thể trùng với một nguồn khác. Hai bản ghi vẫn được giữ riêng.</p>}</section>
- <section className="card"><h2>Hiệu suất</h2>
+ <section id="block1" tabIndex={-1} className="card"><h2>Hiệu suất</h2>
  {data.laps.some(l=>l.hr!=null)&&<details open><summary>Nhịp tim trung bình từng vòng · bpm</summary>
  <div className="lapBars">{data.laps.map(l=><div key={l.group_no+'-'+l.lap_no}><span>{l.lap_no}</span><i style={{width:((l.hr||0)/maxLap)*100+'%'}}/><b>{l.hr??'—'}</b></div>)}</div></details>}
  <h3><HeartPulse aria-hidden/> Nhịp tim sau khi dừng</h3>
@@ -141,18 +142,18 @@ function DetailView({data,close,reload}:{data:Detail;close:()=>void;reload:()=>v
  {[15,65,115].map(y=><line key={y} x1={8} y1={y} x2={592} y2={y} stroke="var(--stroke)"/>)}
  {bpm.map(r=><circle key={r.offset_s} cx={8+r.offset_s/maxOffset*584} cy={115-(r.bpm!-low)/Math.max(1,high-low)*100} r="2.7" fill="var(--link)"><title>{r.offset_s}s · {r.bpm} bpm</title></circle>)}</svg>
  <div className="row"><small>0 s</small><small>{maxOffset} s</small></div><details><summary>Xem mẫu theo giây</summary><p>{data.recovery.map(r=>r.offset_s+'s · '+(r.bpm??'—')).join(' / ')}</p></details></>:<p>Chưa có mẫu phục hồi hợp lệ. Phần này tách riêng HR trong buổi.</p>}</section>
- <section className="card"><h2><Layers aria-hidden/>{isExercise?'Bài tập và hiệp':'Các vòng tập'}</h2>
+ <section id="block2" tabIndex={-1} className="card"><h2><Layers aria-hidden/>{isExercise?'Bài tập và hiệp':'Các vòng tập'}</h2>
  {data.laps.length?<><p className="sub">COROS · — chưa xác minh đơn vị hoặc thiếu dữ liệu. Tổng nằm riêng.</p>
  {[...new Set(data.laps.map(l=>l.group_no))].map(g=><div className="dataTable" key={g}><table><caption>Nhóm {g+1}</caption><thead><tr>{['Lap','Distance','Time','Avg HR','Avg Pace'].map(k=><th key={k}>{k}</th>)}</tr></thead>
  <tbody>{data.laps.filter(l=>l.group_no===g).map(l=><tr key={l.lap_no}>{[(l.step==='lap'?'Lap':l.step)+' '+l.lap_no,km(l.meters),time(l.seconds,true),number(l.hr,' bpm'),pace(l.pace)].map((v,i)=><td key={i}>{v}</td>)}</tr>)}</tbody></table></div>)}</>:<p>{isExercise?'Chưa xác minh bài, hiệp, số lần, tải hoặc thời gian giữ.':'Chưa có lap được lưu.'}</p>}</section>
  {data.unresolved_groups>0&&<p>Đã tách nhóm chưa xác minh khỏi các vòng riêng.</p>}
  {data.totals.map(l=><section className="card" key={l.group_no}><b>Tổng · {km(l.meters)} · {time(l.seconds,true)} · {pace(l.pace)}</b></section>)}
- <section className="card"><h2>Thực hiện</h2><p>{data.laps.some(l=>l.step!=='lap')?'Các bước có nhãn nguồn trong bảng vòng.':'Chưa xác nhận loại từng bước.'} Chưa có kế hoạch đối chiếu.</p></section>
- <section className="card trends"><h2><Activity/>So sánh các buổi</h2>
+ <section id="block3" tabIndex={-1} className="card"><h2>Thực hiện</h2><p>{data.laps.some(l=>l.step!=='lap')?'Các bước có nhãn nguồn trong bảng vòng.':'Chưa xác nhận loại từng bước.'} Chưa có kế hoạch đối chiếu.</p></section>
+ <section id="block4" tabIndex={-1} className="card trends"><h2><Activity/>So sánh các buổi</h2>
  <p className="sub">Cùng môn, phân loại và cơ sở thời gian · {unit} · không phải chuỗi cảm biến</p>
  <div className="segment metricTabs">{Object.entries(values).map(([k,[title]])=><button key={k} aria-pressed={metric===k} onClick={()=>pick(k)}>{title}</button>)}</div>
  {history.some(r=>read(r)!=null)?<div className="chartBars">{history.map(r=><div key={r.id}><b>{metric==='pace'?time(read(r)):number(read(r))}</b><div style={{height:(read(r)??0)/max*95}}/><small>{date(r.day).slice(0,5)}</small></div>)}</div>:<p>Chưa đủ dữ liệu cho chỉ số này.</p>}</section>
- <section className="card"><h2>Nhận xét huấn luyện</h2><p>{a.candidate?'Bản ghi nghi trùng, đã loại khỏi thống kê.':a.detail==='partial'?'Chỉ có một phần dữ liệu chi tiết.':'Chưa đủ bằng chứng đánh giá mức hoàn thành.'} Chưa có GPS đã xác minh.</p></section>
+ <section id="block5" tabIndex={-1} className="card"><h2>Nhận xét huấn luyện</h2><p>{a.candidate?'Bản ghi nghi trùng, đã loại khỏi thống kê.':a.detail==='partial'?'Chỉ có một phần dữ liệu chi tiết.':'Chưa đủ bằng chứng đánh giá mức hoàn thành.'} Chưa có GPS đã xác minh.</p></section>
 
  </>
 }
@@ -166,7 +167,7 @@ export default function Experience({view,training,upload,empty,refresh}:{view:st
  useEffect(()=>{
   rollback(new URLSearchParams(location.search).get("preview")==="0")
   previewMode(new URLSearchParams(location.search).get("preview")==="1")
-  const route=()=>{setDetail(undefined);setId(location.hash==='#recap'?'':location.hash.slice(1));window.scrollTo(0,0)}
+  const route=()=>{setDetail(undefined);setId(location.hash==='#recap'?'':location.hash.slice(1));if(location.hash!=='#recap')window.scrollTo(0,0)}
   route();window.addEventListener('hashchange',route)
   let live=true,checking=false
   async function check(){if(document.hidden||checking)return;checking=true;try{const v=await get<{version:string}>('version');if(live)change(v.version)}catch{if(live){error(true);change('')}}finally{checking=false}}
@@ -210,7 +211,7 @@ export default function Experience({view,training,upload,empty,refresh}:{view:st
  <label>Môn thể thao<select value={sport} onChange={e=>{choose(e.target.value);page(0)}}><option value="">Tất cả</option>{Object.entries(sports).map(([key,val])=><option key={key} value={key}>{val}</option>)}</select></label>
  <label>Từ ngày<input type="date" value={start} onChange={e=>{from(e.target.value);page(0)}}/></label>
  <label>Đến ngày<input type="date" value={end} onChange={e=>{to(e.target.value);page(0)}}/></label></div>
- {fail?<p role="alert">{start&&end&&start>end?'Ngày kết thúc phải sau hoặc bằng ngày bắt đầu.':'Không đọc được nhật ký. Hãy tải lại.'}</p>:feed?.items.length?<Cards rows={feed.items} open={open}/>:<p>Không có hoạt động phù hợp.</p>}
+ {fail?<p role="alert">{start&&end&&start>end?'Ngày kết thúc phải sau hoặc bằng ngày bắt đầu.':'Không đọc được nhật ký. Hãy tải lại.'}</p>:!feed?<p role="status">Đang tải hoạt động…</p>:feed.items.length?<Cards rows={feed.items} open={open}/>:<p>Không có hoạt động phù hợp.</p>}
  {feed&&feed.total>12&&<div className="row paging"><button disabled={!offset} onClick={()=>page(offset-12)}>← Trước</button><span>{offset+1}–{offset+feed.items.length} / {feed.total}</span><button disabled={offset+12>=feed.total} onClick={()=>page(offset+12)}>Tiếp →</button></div>}</section>
  <SyncNow/><Coverage home={home}/>
  <details className="card"><summary>Thông tin nguồn và dữ liệu thiếu</summary>— là chỉ số chưa có hoặc chưa xác minh đơn vị. Tệp nhập giữ riêng khi chưa thể đối chiếu chắc chắn.</details></>

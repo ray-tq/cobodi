@@ -27,3 +27,11 @@ Shared mobile dock, dedicated feed, profile, coach and budget-aware rolling back
 Changed backend/history.py, backend/sync.py, foundation/typed.py, tests/test_history.py, web/app/[page]/page.tsx, web/app/center.tsx, web/app/experience.tsx, web/app/layout.tsx, web/app/shell.tsx, web/app/style.css plus status, decisions, handoff and manifest. Validation: 11 history cases and TypeScript passed. Decision: Subtract scanned days and age historical work after one hour. Continuous mode opt-in only.
 
 Remaining and next action: Validate metric semantics and mobile states
+
+## Checkpoint 4 · 2026-12-24 05:25 UTC · parent 9c35813
+
+Mobile detail, Today, recap privacy, sync diagnostics and field semantics validated
+
+Changed backend/ingest.py, backend/quality.py, backend/readmodel.py, docs/004F.md, docs/METRICS.md, scripts/smoke.py, tests/test_contract.py, web/app/center.tsx, web/app/experience.tsx, web/app/preview.tsx, web/app/style.css, web/mobile-smoke.mjs plus status, decisions, handoff and manifest. Validation: Contract 3 passed. Chromium navigation across eight viewports and existing smoke passed separately. Decision: Keep effort semantics unresolved and expose layer coverage independently.
+
+Remaining and next action: Clean install and CI verification

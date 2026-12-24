@@ -299,6 +299,8 @@ class Ingest(Scope):
                     for k,v in [('groupType',group.get('type')),('mode',lap.get('mode'))]:
                         if type(v) is int:
                             extra[k]=v
+                        elif isinstance(v,str) and re.fullmatch(r'-?[0-9]{1,8}',v):
+                            extra[k]=v
                     if verified:
                         extra.update(meters=number(lap["distance"])/100,seconds=number(lap["time"]),contract="road-paired-v1")
                         pace=number(lap.get("avgPace"))

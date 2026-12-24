@@ -33,3 +33,13 @@ class Contract(unittest.TestCase):
         self.assertEqual(sum(r["meters"] for r in rows if not r["aggregate"]),1500)
         self.assertEqual([r["step"] for r in rows],["warmup","lap","lap"])
         self.assertEqual(self.db.execute("SELECT workout_s,gain_m,json_extract(units,'$.summary_v2.aerobic') FROM activity_summaries").fetchone(),(750,14,2.4))
+
+    def test_analytical_boundaries(self):
+        from backend.quality import report
+        row=dict(sport="road",source="COROS",summary="persisted",detail="partial",
+                 laps="partial",adjusted=305,has_lap_time=3,known_lap_time=2,candidate=False)
+        data=report([row,dict(row,candidate=True),dict(row,sport="strength")])
+        self.assertEqual(data["road"]["effort"]["semantics_unverified"],1)
+        self.assertEqual(data["road"]["adjusted"]["verified"],1)
+        self.assertEqual(data["road"]["lap_duration"]["partial"],1)
+        self.assertEqual(data["strength"]["pace"]["applicable"],0)

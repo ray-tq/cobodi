@@ -331,6 +331,10 @@ def install(app,store):
             cv=coverage(db,key,rows)
             if path=="coverage":
                 cv["metrics"]=quality.report(rows)
+                cv["unknown_codes"]=dict(Counter(a["code"] for a in rows
+                    if a["source"]=="COROS" and a["sport"]=="other"))
+                cv["essential_jobs"]=dict(db.execute("""SELECT status,count(*) FROM sync_jobs
+                    WHERE owner=? AND connection_id=? AND priority=3 GROUP BY status""",key).fetchall()) if key else {}
                 return cv
             stats=analytics(rows,datetime.now(quality.zone(db,ZONE)).date())
             if path=="analytics":
