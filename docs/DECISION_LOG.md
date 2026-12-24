@@ -95,3 +95,4 @@
 |User Requirement|Installable experience|Private device access|PO-004E-06 defer PWA and device validation to 004H|Cache design needed|Immediate service worker|Simulation only|No offline install|Future scope approved|
 |Open Question|Future platforms|Portability|Native framework undecided|Device review pending|Select now|No native build|Revisit later|Open|
 |Engineering Decision|004F stage 1|Evidence-based readiness|Keep cloud and PWA future only|004E closed and approved roadmap recorded|Defer stage|Exact merge tree and CI verified|Measure current data and navigation|Review|
+|Engineering Decision|004F stage 2|Evidence-based readiness|Keep exact dates, counts and images private|Current read-only baseline and mobile design recorded in docs/004F.md|Defer stage|Integrity OK, foreign key check clear, aggregate counts reconciled|Bound historical work and build shared navigation|Review|

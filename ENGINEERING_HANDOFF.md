@@ -11,3 +11,11 @@ Read latest checkpoint below first. Keep personal evidence local. Use existing r
 Changed ENGINEERING_HANDOFF.md, docs/DECISION_LOG.md, docs/KNOWN_LIMITATIONS.md, docs/PRD.md, docs/READINESS.md, docs/REVIEW_FINDINGS.md, docs/ROADMAP.md plus status, decisions, handoff and manifest. Validation: Exact merge tree and CI verified. Decision: Keep cloud and PWA future only.
 
 Remaining and next action: Measure current data and navigation
+
+## Checkpoint 2 · 2026-12-24 05:20 UTC · parent ecb564b
+
+Current read-only baseline and mobile design recorded in docs/004F.md
+
+Changed docs/004F.md plus status, decisions, handoff and manifest. Validation: Integrity OK, foreign key check clear, aggregate counts reconciled. Decision: Keep exact dates, counts and images private.
+
+Remaining and next action: Bound historical work and build shared navigation
