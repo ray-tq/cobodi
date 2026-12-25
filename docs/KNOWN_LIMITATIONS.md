@@ -46,3 +46,7 @@ Local access and Auto Sync require the Mac backend running and awake. No remote 
 Demo mode is ephemeral, read-only and Mac-dependent. Do not enter personal data. Browser touch and desktop TLS checks cannot certify a phone. In-page connection detection uses online events, visibility changes and a ten-second health check with a four-second timeout. Loss can remain undetected between checks. An unavailable Mac cannot serve a fresh page. No offline store, background sync or automatic data migration. See [mobile validation](MOBILE_VALIDATION.md).
 
 PO-004H-02 defers physical iPhone and Android access, HTTPS and PWA installation. No inference about cellular reachability, native gestures, Home Screen persistence or installed upgrades. Cloud and RV-138–143 remain deferred or limited as previously recorded. Temporary file cleanup after abnormal process exit needs explicit verification (RV-154). The preview is retired for this review.
+
+## CB-002-000 · observed-only analytics
+
+Internal skills cover one active local connection, one mapped sport, at most 367 inclusive days, and current list revisions only. Whole-connection scan cost remains. No completeness guarantee, sync freshness SLA, device calibration, inference, imported-data parity or scientific validation. A persistence age filter measures local write age only. See [RV-155–157](REVIEW_FINDINGS.md). Physical access, installation and hosting remain deferred.

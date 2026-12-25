@@ -2,14 +2,7 @@
 import json
 from collections import Counter
 from zoneinfo import ZoneInfo
-from .registry import TITLES
-
-RUN={"road","trail"}
-LAND=RUN|{"walking","hiking","trekking","cycling"}
-APPLIES={"effort":RUN,"adjusted":RUN,"moving_pace":RUN,"calories":None,"load":None,"aerobic":None,"anaerobic":None,"seconds":None,"hr":None,"meters":LAND|{"swim"},"pace":RUN,"power":RUN|{"cycling"},
-         "gain":LAND,"cadence":RUN,"speed":{"cycling"},"moving":LAND,"elapsed":None,
-         "swolf":{"swim"},"sets":{"core","strength"},"lap_duration":LAND|{"swim"}}
-
+from .registry import TITLES, APPLIES, LAND, RUN
 
 def zone(db,default):
     row=db.execute("SELECT zone FROM display_settings WHERE owner='local'").fetchone()
@@ -126,3 +119,52 @@ def paired_complete(row,items):
         distance+=item["meters"]
         seconds+=item["seconds"]
     return False
+
+
+def normalize(metric, sport, source, value, unit, *, canonical=False, status="verified"):
+    """Return (usable value, field state). Never mutate or rescale stored SI."""
+    if sport not in metric.sports:
+        return None, "not_applicable"
+    if not metric.source:
+        return None, "adapter_unsupported"
+    if source != metric.source:
+        return None, "semantics_unverified"
+    if status != "verified":
+        return None, status
+    if value is None:
+        return None, "missing"
+    if type(value) not in (int, float) or not 0 <= value < 1e12:
+        return None, "parser_rejected"
+    if metric.id == "count":
+        return (1, "verified") if value == 1 else (None, "conflict")
+    scale = dict(metric.scales).get(unit) if isinstance(unit, str) else None
+    if not scale:
+        return None, "unit_unverified"
+    result = value if canonical else value * scale
+    return (result, "verified") if result < 1e12 else (None, "parser_rejected")
+
+
+def observation(row, metric, sport, stamp, max_age):
+    if row["status"] != "stored":
+        return None, "retrieval_failed"
+    if row["parser"] != 1 or row["schema_version"] != 3:
+        return None, "semantics_unverified"
+    if not 0 < row["persisted_ms"] <= stamp or not row["start_s"] <= row["end_s"] <= stamp / 1000:
+        return None, "temporal_conflict"
+    if max_age is not None and stamp - row["persisted_ms"] > max_age:
+        return None, "stale"
+    source = f'COROS/{row["method"]}/records-v1'
+    if metric.id == "meters":
+        units = json.loads(row["units"])
+        if not isinstance(units, dict):
+            return None, "parser_rejected"
+        value, unit = row["distance_m"], units.get("distance_m")
+        if value is None and unit is None:
+            return None, "missing_or_unverified_measure"
+    elif metric.id == "elapsed":
+        value, unit = row["elapsed_s"], "s"
+        if value != row["end_s"] - row["start_s"]:
+            return None, "conflict"
+    else:
+        value, unit = 1, None
+    return normalize(metric, sport, source, value, unit, canonical=True)
