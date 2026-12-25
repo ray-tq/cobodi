@@ -224,3 +224,9 @@ section[id^=block]{scroll-margin-top:84px}
 .initialSync{padding:16px;border-radius:16px;background:#eaf7fa;color:#163c50;overflow-wrap:anywhere}
 .initialSync p{margin:8px 0;color:inherit}
 .initialSync [role=status]{font-weight:800}
+
+.demoBar{display:flex;align-items:center;justify-content:space-between;background:#ffedcd;padding:env(safe-area-inset-top) 16px 0;color:#163c50;font-size:13px}
+.demoBar button{min-height:44px;font-weight:800;text-decoration:underline}
+.demoLocked .app{visibility:hidden;pointer-events:none}
+.demoCover{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:#f1f9fa;color:#163c50}
+.demoCover .card{max-width:390px}

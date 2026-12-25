@@ -67,3 +67,26 @@ All capability ratings above carry forward unchanged. The relative target index 
 ## 004G
 
 No capability changes. Cloud hosting cannot qualify missing inputs or enable gated intelligence. Retain Basic Activity Analytics with limitations and all other existing classifications.
+
+## 004H · Phase 2 Sports Intelligence readiness handoff
+
+The 14-row matrix above remains the input contract. No new athlete evidence was collected. Synthetic UI, restart and CI tests establish engineering behavior only. All prior classifications carry forward. Phase 2 has not started.
+
+|Capability|Status|Engineering evidence and first eligible action after approval|
+|---|---|---|
+|Basic activity analytics|READY WITH LIMITATIONS|Scoped counts and paired distance/time reducers tested. Start with provenance, completeness and missing-value indicators for known fields. Do not generalize narrow road lap validation.|
+|Historical trends|INSUFFICIENT DATA|Window counters exist. Reconcile equal complete sport periods before comparing dates.|
+|Running assessment|INSUFFICIENT DATA|Pace and HR available for some runs. Require matched effort, terrain and sufficient history before choosing an assessment.|
+|Individual intensity profile|NOT IMPLEMENTED|Session averages do not provide thresholds. Select a dated assessment protocol and validate against independent observations.|
+|Training load|PENDING VALIDATION|Dated load display exists. Reconcile provider scale and daily totals before aggregation.|
+|Recovery|INSUFFICIENT DATA|Limited offset samples are not daily readiness. Resolve time origins and verify sleep and recovery inputs.|
+|Race performance|PENDING VALIDATION|Watch times and intent labels need an independently matched event and elapsed result. No forecasting.|
+|Long-run progression|INSUFFICIENT DATA|Require confirmed labels and repeated comparable distances with known coverage.|
+|HR drift and aerobic decoupling|NOT IMPLEMENTED|Lap means alone cannot support continuous pairing. Research sampling, steady intervals and gap rejection.|
+|Running power|INSUFFICIENT DATA|Sparse watt fields require device provenance, unit validation and matched durations.|
+|Trail intelligence|INSUFFICIENT DATA|Sport codes and gain parsing exist. Validate grade, elevation and comparable terrain histories.|
+|Swimming intelligence|PENDING VALIDATION|Separate lengths, rest and elapsed semantics against independent pool or open-water references.|
+|Strength and Core|NOT IMPLEMENTED|Taxonomy alone lacks movement and load. Define set, repetition, hold and load inputs before inference.|
+|Goal feasibility and adaptation|NOT IMPLEMENTED|Target arithmetic is illustrative. Require validated inputs, safety methodology, real constraints, feedback and separate approval.|
+
+Recommended sequence after closure and explicit authorization: (1) bounded Basic Activity Analytics and quality reporting, (2) semantic validation of load, race and swimming, (3) history-based comparison only on verified coverage, (4) research and input contracts for unsupported capabilities. Missing inputs block dependent work. No blanket authorization for algorithms or new provider access.

@@ -127,3 +127,18 @@ RV-138 implemented for POSIX with detached secrets and atomic encrypted storage.
 |RV-140–143|No additional live evidence.|Retain partial completeness, deferred throughput, open fairness and partial ETA. Preserve earlier findings and all 14 readiness classifications.|
 
 Hosted macOS was cancelled for runner capacity on the baseline. Keep this separate from application failures and check [current CI](https://github.com/ray-tq/cobodi/pull/5/checks) before merge.
+
+## 004H · incremental register
+
+Carry forward RV-094–137 individually with their existing dispositions. RV-138/139 remain conditional for deployment. RV-140–143 remain partial/deferred/open as recorded. RV-144–150 retain R03 dispositions. This review neither bulk closes them nor changes provider contracts.
+
+|ID|Priority|Evidence|Disposition|
+|---|---|---|---|
+|RV-151|P1|A browser submitted a same-origin login without the expected Origin under no-referrer. Direct request tests had supplied it manually.|Fixed via same-origin referrer policy on protected forms, retaining exact Origin checks. Chromium login and logout exercised. Verify other browsers separately.|
+|RV-152|P1|Browser emulation cannot prove a phone's trust setup, physical gestures, installation and standalone lifecycle.|Keep open by device. Mobile web is the fallback only over a verified connection.|
+|RV-153|P2|Preview is read-only. Existing local mutation controls may be visible but requests are denied.|Deferred affordance improvements. No production write permissions in this preview.|
+
+### 004H final review under PO-004H-02
+
+- RV-152 is deferred with no device PASS. RV-151 retains its browser-only verification. RV-153 stays open. Earlier findings and their limits remain in force.
+- RV-154 · P1. At cleanup the HTTPS process was gone but the temporary key, code and database still existed. [Verified disposal](CLEANUP_004H.md) resolves this session. Robust cleanup after interrupted processes remains open before any future device preview. Do not assume that a timeout alone removes files.

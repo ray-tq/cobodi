@@ -40,3 +40,9 @@ Private mode has no active scheduler, provider transport or application writes. 
 ## 004G Technical Closure Review
 
 Local access and Auto Sync require the Mac backend running and awake. No remote availability or independent sync is established. Oracle and Google Cloud eligibility, pricing, capacity, private OAuth, off-host recovery and Mac-off operation are deferred. No active cloud owner. Reassess only if hosting is reopened. A real phone cannot directly use the Mac loopback address. See [device feasibility](ROADMAP.md). Existing analytical limitations and RV-140–143 remain unchanged.
+
+## 004H
+
+Demo mode is ephemeral, read-only and Mac-dependent. Do not enter personal data. Browser touch and desktop TLS checks cannot certify a phone. In-page connection detection uses online events, visibility changes and a ten-second health check with a four-second timeout. Loss can remain undetected between checks. An unavailable Mac cannot serve a fresh page. No offline store, background sync or automatic data migration. See [mobile validation](MOBILE_VALIDATION.md).
+
+PO-004H-02 defers physical iPhone and Android access, HTTPS and PWA installation. No inference about cellular reachability, native gestures, Home Screen persistence or installed upgrades. Cloud and RV-138–143 remain deferred or limited as previously recorded. Temporary file cleanup after abnormal process exit needs explicit verification (RV-154). The preview is retired for this review.

@@ -37,6 +37,8 @@ def main():
         finally:
             server.should_exit=True
             thread.join(5)
+    from scripts.mobile_smoke import run
+    run()
 
 
 if __name__ == "__main__":

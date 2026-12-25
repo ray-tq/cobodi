@@ -89,26 +89,11 @@ def offline(request):
     raise httpx.ConnectError("provider disabled")
 
 
-class Access:
-    def __init__(self,host,owner,login,clock=time.monotonic):
-        if not re.fullmatch(r"[a-z0-9-]{1,63}\.[a-z0-9-]{1,63}\.ts\.net",host):
-            raise ValueError("private host required")
-        if not re.fullmatch(r"[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+",owner):
-            raise ValueError("owner required")
-        self.host,self.owner,self.clock=host,owner,clock
-        self.secret=credential(login).hex()
-        self.until=self.block=0
-        self.session=None
-        self.attempts=0
+class BrowserSession:
+    cookie=COOKIE
 
-    async def handle(self,r,next_handler):
+    async def authorize(self,r,next_handler,origin):
         h=r.headers
-        origin="https://"+self.host
-        if (not r.client or r.client.host!="127.0.0.1" or h.getlist("host")!=[self.host]
-                or h.getlist("tailscale-user-login")!=[self.owner]
-                or h.getlist("x-forwarded-proto")!=["https"]
-                or h.getlist("origin") not in ([],[origin])):
-            return Response(status_code=403)
         path=r.url.path
         now=self.clock()
         if r.method=="POST" and h.getlist("origin")!=[origin]:
@@ -132,20 +117,42 @@ class Access:
             self.session=secrets.token_urlsafe(32)
             self.until=now+TTL
             response=RedirectResponse("/",303)
-            response.set_cookie(COOKIE,self.session,secure=True,httponly=True,samesite="strict",max_age=TTL)
+            response.set_cookie(self.cookie,self.session,secure=True,httponly=True,samesite="strict",max_age=TTL)
             return response
-        if not self.session or now>=self.until or not secrets.compare_digest(r.cookies.get(COOKIE,"").encode(),self.session.encode()):
+        if not self.session or now>=self.until or not secrets.compare_digest(r.cookies.get(self.cookie,"").encode(),self.session.encode()):
             return RedirectResponse("/login",303) if path=="/" else Response(status_code=401)
         if path=="/logout" and r.method=="GET":
             return HTMLResponse('<form method="post"><button>Logout</button></form>')
         if path=="/logout" and r.method=="POST":
             self.session=None
             response=RedirectResponse("/login",303)
-            response.delete_cookie(COOKIE,secure=True,httponly=True,samesite="strict")
+            response.delete_cookie(self.cookie,secure=True,httponly=True,samesite="strict")
             return response
         if r.method!="GET" or (path.startswith("/api/v1/coros") and path!="/api/v1/coros/status"):
             return Response(status_code=403)
         return await next_handler(r)
+
+class Access(BrowserSession):
+    def __init__(self,host,owner,login,clock=time.monotonic):
+        if not re.fullmatch(r"[a-z0-9-]{1,63}\.[a-z0-9-]{1,63}\.ts\.net",host):
+            raise ValueError("private host required")
+        if not re.fullmatch(r"[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+",owner):
+            raise ValueError("owner required")
+        self.host,self.owner,self.clock=host,owner,clock
+        self.secret=credential(login).hex()
+        self.until=self.block=0
+        self.session=None
+        self.attempts=0
+
+    async def handle(self,r,next_handler):
+        h=r.headers
+        origin="https://"+self.host
+        if (not r.client or r.client.host!="127.0.0.1" or h.getlist("host")!=[self.host]
+                or h.getlist("tailscale-user-login")!=[self.owner]
+                or h.getlist("x-forwarded-proto")!=["https"]
+                or h.getlist("origin") not in ([],[origin])):
+            return Response(status_code=403)
+        return await self.authorize(r,next_handler,origin)
 
 
 def prepare(folder,keys,host,owner):
