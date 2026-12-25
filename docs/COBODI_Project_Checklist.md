@@ -196,3 +196,5 @@ PO-002-01 approves direction for every row. PO-002-02 authorizes implementation 
 |007|Athlete Assessment Engine|001–006, no safety model|Independent longitudinal review and abstention tests|PLANNED|PO review|
 1. Architecture and contracts reviewed in [INTELLIGENCE](INTELLIGENCE.md). Scope restricted to list observations with explicit semantics.
 2. Metric inventory, local quality checks, typed skill and result, executable ceilings implemented. Validation pending.
+3. Mac 165/165 including 10 targeted tests. Browser 8 viewports, build, TypeScript PASS. [Independent local and synthetic evidence](INTELLIGENCE.md). No readiness promotion.
+4. CB-002-000 implemented, validation complete within bounded scope. REVIEW PENDING · Architect and PO acceptance outstanding. [A–H results](../ENGINEERING_HANDOFF.md) and PR checks govern review. RV-155–157 remain open. CB-002-001 requires a new decision.

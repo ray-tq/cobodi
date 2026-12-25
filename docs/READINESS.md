@@ -90,3 +90,7 @@ The 14-row matrix above remains the input contract. No new athlete evidence was 
 |Goal feasibility and adaptation|NOT IMPLEMENTED|Target arithmetic is illustrative. Require validated inputs, safety methodology, real constraints, feedback and separate approval.|
 
 Recommended sequence after closure and explicit authorization: (1) bounded Basic Activity Analytics and quality reporting, (2) semantic validation of load, race and swimming, (3) history-based comparison only on verified coverage, (4) research and input contracts for unsupported capabilities. Missing inputs block dependent work. No blanket authorization for algorithms or new provider access.
+
+## CB-002-000 · executable ceilings
+
+[Gate](../foundation/analytics.py) preserves the exact 14 rows above. Regression checks row names and classifications as well as rejection paths. Counts remain 1 limited, 3 pending validation, 6 insufficient, 4 unimplemented. Only basic activity analytics may yield bounded observations. Unsupported sport or blocked quality applies to the request. No unrestricted Ready outcome is authorized. [Arithmetic checks](INTELLIGENCE.md) do not resolve independent source validation, long-run coverage, stream alignment, unknown power units, threshold calibration or exercise details.

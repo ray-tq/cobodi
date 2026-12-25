@@ -142,3 +142,11 @@ Carry forward RV-094–137 individually with their existing dispositions. RV-138
 
 - RV-152 is deferred with no device PASS. RV-151 retains its browser-only verification. RV-153 stays open. Earlier findings and their limits remain in force.
 - RV-154 · P1. At cleanup the HTTPS process was gone but the temporary key, code and database still existed. [Verified disposal](CLEANUP_004H.md) resolves this session. Robust cleanup after interrupted processes remains open before any future device preview. Do not assume that a timeout alone removes files.
+
+## CB-002-000 · open engineering findings
+
+- RV-155 · Legacy summary/detail normalization can map generic duration to workout time. No analytical moving/activity substitution. Require independent endpoint and clock fixtures before broader use.
+- RV-156 · List parser can discard unknown distance labels. Missing and unverified may share a stored null. Retain explicit uncertainty until source evidence and reviewed parser changes distinguish them.
+- RV-157 · Current IDs protect revisions, but different IDs may describe one event. Provider scan dates and display days can differ. Before period claims reconcile identities and boundary days independently. No automatic fuzzy merging.
+
+All earlier limitations continue, including RV-154 remediation before another device preview.

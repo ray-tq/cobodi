@@ -17,3 +17,7 @@ PO-004F-01 accepts synthetic history mechanism evidence independently of live co
 ## 004G
 
 Local-first Mac runtime remains primary. Independent hosting and provider selection are deferred. Future constraints include a zero recurring cost target, one owner and one sync worker. No automatic deployment or paid fallback. Separate deployment, credential, provider and transfer consent.
+
+## CB-002-000 V1 · approved foundation
+
+Free Mode local analytical results must identify their sport, period, sample, source, unit, method and limitations. Missing values remain explicit. Distinguish observation, provider estimate, forecast and target. A comparable speed index carries no probability interpretation. Keep the approved UI and sync budget unchanged. [Roadmap](ROADMAP.md) stages after 000 require separate authorization.

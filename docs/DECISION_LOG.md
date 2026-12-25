@@ -146,3 +146,24 @@
 |Technical Constraint / Open Question D7|Physical evidence missing|Keep private access|Require trusted TLS and exact authorized phone for Wi-Fi|Loopback belongs to each device|Local browser only|Phone checks tracked separately|Trust installation and OS restrictions|Open until verified|
 |User Requirement / Product Owner Decision PO-004H-02|Cellular use predominates over local Wi-Fi|Prioritize core development|Defer phone access, private HTTPS and PWA installation|Local network access does not cover the intended use|Continue temporary HTTPS or private networking|Mac Local-first remains primary, cloud deferred|Physical usability and remote access unverified|Approved|
 |Architect Recommendation|Temporary root review accepted within local scope|Minimize residual access|End the session and remove security artifacts|No further phone test required|Keep the listener available|Retain reusable engineering only|Future device work requires renewed approval|Implemented|
+
+## 2026-12-25 · Phase boundary and CB-002-000 V1
+
+PO rows are User Requirement / Product Owner Decision, approved. AR rows are Architect Recommendation, adopted within 000 engineering scope without separate PO endorsement. ED rows are Engineering Decision implemented for review. TC is Technical Constraint, active. OQ is Open Question, unresolved.
+
+|ID|Trigger and current problem|User need|Decision and rationale|Alternative|Impact and trade-off|Dependency|
+|---|---|---|---|---|---|---|
+|PO-004H-03|Closure, phone untested|Local continuity|Accept Phase 1 conditionally on Mac within tested scope|Wait for mobile|Close phase with deferred access|004H evidence|
+|PO-004H-04|Accepted work on feature branch|Stable foundation|Merge reviewed #6 into develop for traceability|Leave branch isolated|Shared baseline, main unchanged|178f64e CI and tree check|
+|PO-002-01|Future analyses overlap|Predictable sequence|Approve eight stages to order prerequisites|Single analytics release|Separate reviews take time|Master checklist|
+|PO-002-02|Risk of unsupported inference|Reliable inputs|Start 000 only to establish evidence first|Start feature work|Postpone visible additions|a8bd5aa|
+|AR-000-1|Units vary by source|Comparable measurements|Centralize definitions to scope conversion|Per-screen formulas|Shared compatibility burden|Metric version|
+|AR-000-2|Missing inputs|Free repeatable results|Deterministic skills before AI for reproducibility|AI fallback|Less interpretation|Local snapshot|
+|AR-000-3|Uneven history|Use safe subsets|Per-capability gates isolate shortages|Global score|More rules to audit|14 ceilings|
+|AR-000-4|Missing inputs resemble zero|Honest totals|Explicit null reasons preserve observations|Impute|Partial totals|Quality states|
+|AR-000-5|Methods change|Reproduce findings|Version evidence and fixtures to identify drift|Unversioned notes|Review overhead|Method ledger|
+|AR-000-6|Existing skills and UI|Preserve behavior|Extend registry and reducers to avoid divergence|New router|Legacy constraints|Skill contracts|
+|ED-000-1|Mixed endpoint fallback|Verifiable arithmetic|Limit analysis to ledger-linked list revisions for provenance|Merge summaries|Narrower sport and metric scope|v7 parser 1|
+|ED-000-2|No new UI required|Protect owner data|Internal read-only analysis in existing Engine to avoid writes|New endpoint or materialization|Scan cost, no migration|Active local Scope|
+|TC-000-1|Discarded labels and partial scans|Avoid false completeness|Retain ambiguity and separate scans from enrichment|Reconstruct units|Less coverage|Existing stored evidence|
+|OQ-000-1|001 needs comparable clocks|Reliable period totals|Pending choice of independent references and acceptable tolerances|Remain list-only|Broader assessment waits|Architect protocol and PO scope|
