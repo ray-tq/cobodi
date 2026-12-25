@@ -176,3 +176,5 @@ CB-001-004G V1 — Deployment Authorization Gate. Mac 153/153 including 7 POSIX 
 - [x] [Closure report and A–F gates](PHASE_1_CLOSURE.md), [browser evidence](MOBILE_VALIDATION.md), [14-capability handoff](READINESS.md) and [remaining findings](REVIEW_FINDINGS.md).
 - [ ] Architect and PO final acceptance. Keep feature PR open pending explicit merge approval.
 - [ ] Phase 2 NOT STARTED. A separate decision is required for any implementation.
+
+Engineering baseline adcb334. Mac regression 155/155, export 3/3, browser, build and TypeScript passed. Review current hosted checks in the [004H PR](https://github.com/ray-tq/cobodi/pulls?q=head%3Afeature%2FCB-001-004H-v1).
