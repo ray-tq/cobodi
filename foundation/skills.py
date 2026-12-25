@@ -3,6 +3,8 @@ from dataclasses import dataclass
 from math import isfinite
 from typing import Literal
 from .models import Mode
+from .analytics import Analysis, Specification
+from .metrics import METRICS
 from .policy import Snapshot, revalidate, VERSION
 
 
@@ -20,6 +22,7 @@ class Skill:
     safety: str
     acceptance: tuple[str, ...]
     implemented: bool
+    analysis: Specification | None = None
 
 
 REGISTRY = {}
@@ -39,6 +42,16 @@ for kind, names in {
             "revalidate before recommendation", ("T07" if name == "vision" else "T06" if ai else
             {"pace":"T04","interventions":"T05","scan":"T11","safety":"T10"}.get(name,"pending:"+name),),
             live)
+
+
+for key in ("count", "meters", "elapsed"):
+    definition = METRICS[key]
+    name = "activity." + key
+    REGISTRY[name] = Skill(
+        name, definition.version, "code", "Analysis", "AnalyticalResult",
+        ("local snapshot", "metric registry"), frozenset(), False, tuple(Mode),
+        "read only, no recommendation", (definition.evidence,), True,
+        Specification(key, definition.sports, definition.inputs, definition.formula))
 
 
 @dataclass(frozen=True)
@@ -82,6 +95,16 @@ class Engine:
         self.cache = {}
         self.jobs = {}
 
+    def analyze(self, skill_id, request: Analysis, local):
+        skill = REGISTRY[skill_id]
+        if not skill.analysis or not isinstance(request, Analysis):
+            raise ValueError("analysis contract required")
+        stamp = self.clock()
+        result = local.evaluate(skill, request, stamp)
+        self.trace.append((stamp, skill_id, skill.version, result.readiness,
+                           result.reasons, result.source, VERSION, ()))
+        return result
+
     def import_reviewed(self, item: Intervention):
         # Trusted curator boundary, not an athlete-facing upload endpoint.
         if not all((item.ref, item.factor, item.evidence, item.evidence_review,
@@ -92,6 +115,8 @@ class Engine:
 
     def run(self, skill_id, data=Review(), *, scheduled=False, confirmed=False, manual=""):
         skill = REGISTRY[skill_id]
+        if skill.analysis:
+            raise ValueError("use analyze with scoped local data")
         now = self.clock()
         start = len(self.gateway.ledger)
         result = self._execute(skill, data, now, scheduled, confirmed, manual)
