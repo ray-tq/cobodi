@@ -1,8 +1,8 @@
 # COBODI — Master Project Checklist
 
-Updated: 24/12/2026 | Checkpoint: 004G Technical Closure Review / cloud deferred | Historical 004F commit: `0d4ba07d3d3a42732001911e4675485a9fe347d7`
+Updated: 25/12/2026 | Checkpoint: 004H V1 Phase 1 Final Closure Review | Historical 004F commit: `0d4ba07d3d3a42732001911e4675485a9fe347d7`
 
-**Status:** 004F V1 R03 CONDITIONAL PASS approved by Product Owner. PR #4 merged into develop. 004G technical preparation under review. Provider selection and deployment deferred by PO. See checkpoint ledger below.
+**Status:** 004F V1 R03 CONDITIONAL PASS approved by Product Owner. PR #4 merged into develop. 004G accepted conditionally. Provider selection and deployment deferred by PO. See checkpoint ledger below.
 
 Status: [x] accepted/completed within stated scope; [ ] outstanding. Evidence labels: Independent = checked in uploaded UI package; Reported = Codex report; Planned = not implemented/verified here.
 
@@ -60,8 +60,8 @@ Actual baseline (reported, counts retained in private Architect original). Summa
 | 0 Product & Architecture | Completed | Preserve decision log and skills architecture |
 | 1 004A–004E Foundation | Closed with limitations | Maintain data quality and sync backlog |
 | 1 004F Mobile/Data | Conditional acceptance approved | Merged into develop |
-| 1 004G Free Cloud & Security | Technical Closure Review | Engineering retained, selection and deployment deferred |
-| 1 004H PWA & Real-device | Not started | Proposed local mobile validation, independent of hosting |
+| 1 004G Free Cloud & Security | Accepted · CONDITIONAL PASS | Engineering retained, selection and deployment deferred |
+| 1 004H PWA & Real-device | Final review | Browser validation only. Physical devices, HTTPS and PWA installation deferred |
 | 2 Sports Intelligence | Gated | Capability-specific validated analytics |
 | 3 Knowledge & Proactive Coaching | Planned | Evidence-based skills and discovery |
 | 4 Goal-based Adaptive Training | Planned | Goal feasibility, schedule, prescription, adaptation |
@@ -83,15 +83,16 @@ Open hosting and operational items below are deferred. Only technical review is 
 - [x] Define migration/re-sync options and preserve rolling request ledger; prevent simultaneous Mac/cloud sync ownership.
 - [ ] Obtain separate PO approval of exact provider, resources, access, migration and cost exposure before live provisioning or data transfer.
 - [ ] Validate deployment, security and operation with Mac off if authorized.
-- [ ] Record final gate evidence, outstanding blockers, commit, PR and CI; do not begin 004H without approval.
+- [x] 004G technical gates, commit, PR and CI recorded in H1. Operational gates remain deferred.
 
-### 004H — PWA & Real-device (not started)
-- [ ] Manifest, installability, standalone mode, safe caching and authentication lifecycle.
-- [ ] Physical phone tests: navigation, touch, charts, safe areas, back navigation, performance.
+### 004H — revised scope under PO-004H-02
+- [x] Demo manifest, browser cache and authentication checks.
+- [ ] DEFERRED · phone installation, standalone lifecycle and private HTTPS.
+- [ ] DEFERRED · Physical phone tests including navigation, touch, charts, safe areas, back navigation, performance.
 - [ ] Today: hide technical timezone, reduce scrolling to Coach/workout; retain recent activities as secondary.
 
 ### Phase 2–4 — Intelligence and training (not started)
-- [ ] Reassess all 14 readiness capabilities; only Basic Activity Analytics currently ready with limitations (reported).
+- [x] Reassess all 14 readiness capabilities; only Basic Activity Analytics currently ready with limitations (reported).
 - [ ] Verify historical coverage, sport mapping, metric semantics and required analytical inputs.
 - [ ] Athlete Assessment, intensity profiles, trends, validated current fitness and race forecasting.
 - [ ] Knowledge modules, evidence evaluation, proactive intervention discovery.
@@ -141,10 +142,39 @@ Release unit generator, operations command and verified backup prepared. Seven M
 
 CB-001-004G V1 — Deployment Authorization Gate. Mac 153/153 including 7 POSIX security and recovery cases. Build, TypeScript and browser smoke passed. ARM64 CI added. Keep Mac as sole owner. Await explicit decisions on eligibility, provider, billing, access, OAuth and transfer. No deployment or merge.
 
-## 9. Current · 004G Technical Closure Review · 2026-12-24 16:46 UTC
+## 9. Historical · 004G Technical Closure Review · 2026-12-24 16:46 UTC
 
 - [x] PO approved deferral of provider selection and deployment. Neither Oracle nor Google Cloud selected.
 - [x] Retain vault, authentication, backup, sync fence, runtime tools and operational documentation at implementation f092174 and CI baseline 37565d7.
 - [x] Review [security findings](REVIEW_FINDINGS.md), [current gate matrix and test evidence](PROJECT_STATUS.md) and [local mobile feasibility](ROADMAP.md).
-- [ ] Final Architect Review, latest [CI](https://github.com/ray-tq/cobodi/pull/5/checks) and PO closure/merge decision on [PR #5](https://github.com/ray-tq/cobodi/pull/5).
-- [ ] Separate approval to start 004H. Phase 2 remains gated. No change to analytical readiness.
+- [x] Final Architect Review, latest [CI](https://github.com/ray-tq/cobodi/pull/5/checks) and PO closure/merge decision on [PR #5](https://github.com/ray-tq/cobodi/pull/5).
+- [x] Separate approval to start 004H. Phase 2 remains gated. No change to analytical readiness.
+
+## 10. 004H V1 · Local Mobile Validation & PWA Feasibility
+
+### H1 · 2026-12-25 · PASS
+
+- [x] PO-004G-C01 accepted 004G Technical Closure as CONDITIONAL PASS.
+- [x] PO-004G-C02 approved [PR #5](https://github.com/ray-tq/cobodi/pull/5). Head e94199d7a17a9345d4fce58f354a93b66ab1bb43 unchanged, [four CI checks green](https://github.com/ray-tq/cobodi/actions/runs/51628024846). GitHub merge commit a5ae452f247b3299d00b6f5479eb6ee0299c3e12 into develop, identical tree verified. Clean feature/CB-001-004H-v1 created at merge. Main unchanged.
+- [x] PO-004G-C03 defers hosting and retains Local-first. PO-004H-01 authorizes 004H only. Phase 2 not started.
+- [ ] Real-device acceptance, final Architect review and explicit PO acceptance remain separate.
+
+### H2 · 2026-12-25 · secure preview
+
+- [x] Disposable synthetic web preview, fixture-only vault, closed provider transport and inactive worker. Host, peer, Origin, plaintext rejection, session, CSRF, logout and read-only API tested. Local TLS handshake verified with explicit trust and non-allowlisted Mac rejected.
+- [x] Chromium touch emulation on loopback exercised Today A/B, five tabs, detail, chart, calendar, export and recovery.
+- [ ] Verify physical phone and installation separately. Desktop certificate warning is not iPhone evidence.
+
+### H3 · 2026-12-25 · revised authorization
+
+- [x] PO-004H-02 approved. Physical access, HTTPS, phone UX, PWA installation and cloud deployment DEFERRED. Local-first Mac retained.
+- [x] Architect accepted the reported local certificate checks only. [Cleanup](CLEANUP_004H.md) verified. No session renewal. RV-154 remains open for any future preview.
+- [x] Preserve isolated browser regression, synthetic fixtures and [PWA feasibility evidence](PWA_FEASIBILITY.md). No physical or installation PASS.
+
+### H4 · 2026-12-25 · Phase 1 Final Closure Review
+
+- [x] [Closure report and A–F gates](PHASE_1_CLOSURE.md), [browser evidence](MOBILE_VALIDATION.md), [14-capability handoff](READINESS.md) and [remaining findings](REVIEW_FINDINGS.md).
+- [ ] Architect and PO final acceptance. Keep feature PR open pending explicit merge approval.
+- [ ] Phase 2 NOT STARTED. A separate decision is required for any implementation.
+
+Engineering baseline adcb334. Mac regression 155/155, export 3/3, browser, build and TypeScript passed. Review current hosted checks in the [004H PR](https://github.com/ray-tq/cobodi/pulls?q=head%3Afeature%2FCB-001-004H-v1).

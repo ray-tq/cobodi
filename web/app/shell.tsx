@@ -4,6 +4,7 @@ import Link from 'next/link'
 import {UserRound,LayoutDashboard,Activity as Pulse,HeartPulse,Flag,BookOpen,Settings,Utensils,MessagesSquare,Moon,Sun,Upload,Menu,X,ChevronRight,ChevronLeft,CalendarDays,Watch,ArrowRight,ShieldCheck,CloudOff,FolderUp,LoaderCircle,Check,Route,Timer,Mountain,Monitor,Cloud,Leaf,Database,Info} from 'lucide-react'
 import SyncNow from './sync'
 import Center from './center'
+import DemoStatus from './demo-status'
 import Protection from './protection'
 
 import Experience from './experience'
@@ -90,7 +91,7 @@ export default function Shell({page}:{page:string}){
  wait(true);try{const r=await api.upload(file,ext);notify(r.count?'Đã nhập '+r.count+' buổi tập.':'Tệp này đã được nhập.');await reload()}catch(e){notify(String(e).includes('409')?'Dữ liệu trùng ID hoặc không hợp lệ.':'Không thể nhập. Kiểm tra nội dung tệp và kết nối máy chủ.')}finally{wait(false)}
  }
  const [,title,Icon]=nav.find(n=>n[0]===page)||nav[0],mode=data?.settings.mode
- return <div className={'app '+(drawer?'show':'')}>
+ return <><DemoStatus/><div className={'app '+(drawer?'show':'')}>
  <Sidebar page={page} mode={mode} close={()=>toggle(false)}/>{drawer&&<button className="veil" aria-label="Đóng menu" onClick={()=>toggle(false)}/>}
  <main inert={drawer}><header><div className="top"><button className="mobile" aria-expanded={drawer} aria-label="Menu" onClick={()=>toggle(true)}><Menu/></button><h1>{title}</h1><div className="ml-auto flex items-center gap-4">
  {mode&&<Link className="badge" href="/settings/"><Leaf size={15}/>{modeName[mode]}{mode!=='free'?' · cấu hình':''}</Link>}
@@ -101,5 +102,5 @@ export default function Shell({page}:{page:string}){
  page==='settings'?<SettingsForm refresh={reload} data={data} save={settings=>update({...data,settings})}/>:<section className="card placeholder"><span className="icon"><Icon/></span><h2>{title}</h2><p>{messages[page]}</p><Link href={page==='coach'?'/settings/':'/'}>{page==='coach'?'Mở cài đặt':'Về tổng quan'} <ArrowRight/></Link></section>}
  </div><div className="dock" role="navigation" aria-label="Điều hướng chính">{tabs.map(([id,name,Icon])=><Link key={id} href={id?'/'+id+'/':'/'} aria-current={(tabs.some(t=>t[0]===page)?page:'profile')===id?'page':undefined}><Icon aria-hidden size={21}/>{name}</Link>)}</div></main>
  <dialog ref={dialog}><div className="stack"><div className="row"><h2>Nhập hoạt động</h2><button aria-label="Đóng" onClick={()=>dialog.current?.close()}><X/></button></div><p>Chọn tệp FIT hoặc CSV tối đa 16 MB. Dữ liệu chỉ được lưu trên máy này.</p><label className="drop"><FolderUp/> {busy?'Đang nhập…':'Chọn tệp từ máy'}<input className="sr-only" disabled={busy} type="file" accept=".csv,.fit" onChange={e=>{const f=e.target.files?.[0];if(f)void upload(f);e.target.value=''}}/></label><a download="cobodi.csv" href="data:text/csv;charset=utf-8,external_id,sport,start_utc,duration_s,distance_m%0A">Tải mẫu CSV</a><p role="status">{note}</p></div></dialog>
- </div>
+ </div></>
 }

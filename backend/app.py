@@ -247,7 +247,7 @@ def create_app(path=None):
             except Exception:
                 response=JSONResponse({"detail":"private service unavailable"},status_code=503)
             response.headers.update({"Cache-Control":"no-store","X-Frame-Options":"DENY",
-                "Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff",
+                "Referrer-Policy":"same-origin","X-Content-Type-Options":"nosniff",
                 "Content-Security-Policy":"frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"})
             return response
 
