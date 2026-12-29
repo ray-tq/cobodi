@@ -167,3 +167,9 @@ PO rows are User Requirement / Product Owner Decision, approved. AR rows are Arc
 |ED-000-2|No new UI required|Protect owner data|Internal read-only analysis in existing Engine to avoid writes|New endpoint or materialization|Scan cost, no migration|Active local Scope|
 |TC-000-1|Discarded labels and partial scans|Avoid false completeness|Retain ambiguity and separate scans from enrichment|Reconstruct units|Less coverage|Existing stored evidence|
 |OQ-000-1|001 needs comparable clocks|Reliable period totals|Pending choice of independent references and acceptable tolerances|Remain list-only|Broader assessment waits|Architect protocol and PO scope|
+
+## CB-002-001 V1 · Running-first
+
+The owner approved PO-002-03 (000 conditional pass), PO-002-04 (merge #7 after checks), PO-002-05 (001 road scope), PO-002-06 (Mac sole sync owner), PO-002-07 (existing Mac DB read-only, no provider calls) and PO-002-08 (retain RV-154–157 and earlier limitations). PR #7 merged at 4381098 after four green checks on 973c4e4. Sport priorities follow ROADMAP.
+
+Engineering chose Monday weeks, inclusive display dates by start instant, an optional exact ID inside the requested period and positive paired observations for pace. These avoid fixed-duration DST windows and mismatched totals. Equal clock intervals flag possible duplicates without collapsing IDs. Fuzzy matching could conflate distinct events. Unit evidence uses existing v7 JSON, leaving legacy rows intact. New evidence can cause a new current revision on replay. No migration or readiness promotion.

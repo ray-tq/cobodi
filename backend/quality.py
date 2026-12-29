@@ -159,6 +159,10 @@ def observation(row, metric, sport, stamp, max_age):
         if not isinstance(units, dict):
             return None, "parser_rejected"
         value, unit = row["distance_m"], units.get("distance_m")
+        if value is None and units.get("distance_state") == "missing":
+            return None, "missing"
+        if value is None and units.get("distance_state") == "unverified":
+            return None, "unit_unverified"
         if value is None and unit is None:
             return None, "missing_or_unverified_measure"
     elif metric.id == "elapsed":

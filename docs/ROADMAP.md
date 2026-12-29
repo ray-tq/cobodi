@@ -27,3 +27,15 @@ Final Architect Review and Demo Acceptance precedes any merge. Track actual hist
 000 Sports Intelligence Foundation (under review) → 001 Basic Activity Analytics → 002 Running Performance Assessment → 003 Individual Intensity Intelligence → 004 Endurance & Fatigue Intelligence → 005 Training Load & Recovery Intelligence → 006 Multi-sport Intelligence → 007 Athlete Assessment Engine.
 
 Only 000 authorized. See [gates by stage](COBODI_Project_Checklist.md) and [research backlog](INTELLIGENCE.md). Entry to 001 requires accepted 000, green reviewed SHA, separate PO scope and an independent clock, identity and calendar validation plan. Proposed scope is sport-specific observed totals, compatible pace pairs and visible coverage. No inference or new retrieval.
+
+## CB-002-001 V1 · Running-first
+
+Sport Development Roadmap, independent of technical phase numbering
+
+1. Road Running
+2. Strength & Core
+3. Trail Running
+4. Swimming
+5. Cycling
+
+Each sport passes A data availability and quality, B specific analytics, C evidence-based knowledge and skills, D on-demand prescription, E adaptive planning and F validation with owner acceptance. Hybrid integration is incremental. Running plus strength can precede adding trail, swimming and later cycling or triathlon. Each combination needs combined load, recovery and safety validation. No combination is approved here.

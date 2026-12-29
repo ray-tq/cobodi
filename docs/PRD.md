@@ -21,3 +21,7 @@ Local-first Mac runtime remains primary. Independent hosting and provider select
 ## CB-002-000 V1 · approved foundation
 
 Free Mode local analytical results must identify their sport, period, sample, source, unit, method and limitations. Missing values remain explicit. Distinguish observation, provider estimate, forecast and target. A comparable speed index carries no probability interpretation. Keep the approved UI and sync budget unchanged. [Roadmap](ROADMAP.md) stages after 000 require separate authorization.
+
+## CB-002-001 V1 · Running-first
+
+Road observed totals and elapsed pace only. Other sports keep existing compatibility. Sport development order and evidence gates follow ROADMAP.

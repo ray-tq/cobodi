@@ -45,6 +45,13 @@ class Metric:
 
 
 def _inventory():
+    yield Metric("elapsed_pace", "Elapsed pace", "activity summary", "s/km",
+                 frozenset({"road"}), "observations", "ratio",
+                 ("distance_m", "start_s", "end_s"), "1000 * sum(end - start) / sum(distance_m)",
+                 "COROS/querySportRecords/records-v1", validation="bounded arithmetic",
+                 constraint="same current records with verified positive distance and elapsed seconds",
+                 limitation="Watch interval includes stops. Distinct IDs may describe one event.",
+                 evidence="tests/test_running.py")
     # Scope, applicable sport override, then ID, unit and exact semantic label.
     groups = {
         ("activity summary", "*"): """
@@ -111,7 +118,7 @@ target_date YYYY-MM-DD Goal date"""
                      constraint="positive times, comparable distance, date and basis",
                      limitation="No probability or forecast interpretation")
     for key, unit, name, inputs, scales, formula in (
-        ("count", "activities", "Observed activities", ("id",), (), "count distinct current IDs"),
+        ("count", "activities", "Observed activities", ("id",), (), "count distinct current IDs (not confirmed events)"),
         ("meters", "m", "Distance", ("distance_m",), (("km", 1000), ("m", 1)), "sum normalized metres"),
         ("elapsed", "s", "Watch interval", ("start_s", "end_s"), (("s", 1),), "sum(end - start)"),
     ):

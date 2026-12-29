@@ -50,3 +50,7 @@ PO-004H-02 defers physical iPhone and Android access, HTTPS and PWA installation
 ## CB-002-000 · observed-only analytics
 
 Internal skills cover one active local connection, one mapped sport, at most 367 inclusive days, and current list revisions only. Whole-connection scan cost remains. No completeness guarantee, sync freshness SLA, device calibration, inference, imported-data parity or scientific validation. A persistence age filter measures local write age only. See [RV-155–157](REVIEW_FINDINGS.md). Physical access, installation and hosting remain deferred.
+
+## CB-002-001 V1 · Running-first
+
+RV-154–157 remain open. An absent recognized label describes parser evidence only. Duplicate detection misses shifted clocks. Observed totals can include multiple IDs per event. Mac comparison pending. No additional capabilities enabled.

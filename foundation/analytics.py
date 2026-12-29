@@ -52,6 +52,23 @@ class Analysis:
     first: date
     last: date
     max_age_ms: int | None = None
+    activity_id: str | None = None
+    period: str = "range"
+
+    @classmethod
+    def calendar(cls, sport, anchor, period, **options):
+        from calendar import monthrange
+        from datetime import timedelta
+        first = last = anchor
+        if period == "week":
+            first -= timedelta(days=anchor.weekday())
+            last = first + timedelta(days=6)
+        elif period == "month":
+            first = anchor.replace(day=1)
+            last = anchor.replace(day=monthrange(anchor.year, anchor.month)[1])
+        elif period != "day":
+            raise ValueError("calendar period")
+        return cls(sport, first, last, period=period, **options)
 
 
 @dataclass(frozen=True)
@@ -87,6 +104,8 @@ class Coverage:
     enrichment_complete: int
     parsing: str = "upstream completeness unknown"
     endpoint: str = "list only"
+    period: str = "range"
+    excluded: tuple[tuple[str, int], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -109,5 +128,7 @@ class AnalyticalResult:
     limitations: tuple[str, ...]
     reasons: tuple[str, ...]
     explanation: str
+    definition: str
+    formula: str
     origin: Literal["measured", "provider-derived", "COBODI-derived", "user-defined", "synthetic"]
     sport: str

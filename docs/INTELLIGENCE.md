@@ -57,3 +57,7 @@ Local read-only comparison used a separate SQL projection over one rolling 366-d
 ## Research backlog
 
 See [checkpoint gates](COBODI_Project_Checklist.md) for approval dependencies. For 001 compare calendar periods and explicit clocks with independently reconciled source examples. For 002 establish event comparability and terrain controls. For 003 review sport-specific threshold protocols. For 004 evaluate steady-segment sampling and missingness bias. For 005 establish provider scales and recovery confounders. For 006 verify pool lengths, terrain and strength set semantics separately. For 007 require independent longitudinal safety and abstention review. Prioritize original provider definitions, peer-reviewed methods and relevant sports organizations. No external model has been selected.
+
+## CB-002-001 V1 · Running-first
+
+Compare independent SQL and Decimal arithmetic on identical stored rows via scripts.check_running. Accept exact count and elapsed, absolute differences at most 0.01 m and 0.1 s/km before display rounding. These are internal agreement criteria only. See tests/test_running.py and ENGINEERING_HANDOFF.md. No physiological inference.
