@@ -90,9 +90,11 @@ def records(text):
         allowed = ("distance_m","duration_s","speed_m_s","pace_s_km")
         units = json.loads(values.pop("units"))
         values = {k:v for k,v in values.items() if k in allowed}
+        if "distance_m" not in values:
+            units["distance_state"] = "unverified" if re.search(r"(?i)\bdistance\s*[:=]",block) else "missing"
         result.append(dict(label=field(block,"labelId"),sport=sport,start_s=start,end_s=end,
             source_day=date.fromisoformat(day[0]).isoformat(),elapsed_s=end-start,
-            units=json.dumps({k:v for k,v in units.items() if k in allowed},sort_keys=True),
+            units=json.dumps({k:v for k,v in units.items() if k in allowed or k == "distance_state"},sort_keys=True),
             **values))
     return result
 

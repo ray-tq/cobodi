@@ -94,3 +94,7 @@ Recommended sequence after closure and explicit authorization: (1) bounded Basic
 ## CB-002-000 · executable ceilings
 
 [Gate](../foundation/analytics.py) preserves the exact 14 rows above. Regression checks row names and classifications as well as rejection paths. Counts remain 1 limited, 3 pending validation, 6 insufficient, 4 unimplemented. Only basic activity analytics may yield bounded observations. Unsupported sport or blocked quality applies to the request. No unrestricted Ready outcome is authorized. [Arithmetic checks](INTELLIGENCE.md) do not resolve independent source validation, long-run coverage, stream alignment, unknown power units, threshold calibration or exercise details.
+
+## CB-002-001 V1 · Running-first
+
+Basic activity analytics stays READY WITH LIMITATIONS. All 14 ceilings unchanged. Road elapsed pace is bounded arithmetic within that capability. See ROADMAP for independent sport and hybrid gates.

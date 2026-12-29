@@ -44,7 +44,7 @@ for kind, names in {
             live)
 
 
-for key in ("count", "meters", "elapsed"):
+for key in ("count", "meters", "elapsed", "elapsed_pace"):
     definition = METRICS[key]
     name = "activity." + key
     REGISTRY[name] = Skill(

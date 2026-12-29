@@ -198,3 +198,7 @@ PO-002-01 approves direction for every row. PO-002-02 authorizes implementation 
 2. Metric inventory, local quality checks, typed skill and result, executable ceilings implemented. Validation pending.
 3. Mac 165/165 including 10 targeted tests. Browser 8 viewports, build, TypeScript PASS. [Independent local and synthetic evidence](INTELLIGENCE.md). No readiness promotion.
 4. CB-002-000 implemented, validation complete within bounded scope. REVIEW PENDING · Architect and PO acceptance outstanding. [A–H results](../ENGINEERING_HANDOFF.md) and PR checks govern review. RV-155–157 remain open. CB-002-001 requires a new decision.
+
+## CB-002-001 V1 · Running-first
+
+000 accepted conditionally, #7 merged. 001 implementation and synthetic reference tests ready for review. Validate CI on PR head. Real Mac comparison pending. Keep all prior findings and readiness ceilings. Sport A–F and hybrid gates follow ROADMAP. No 002 approval.

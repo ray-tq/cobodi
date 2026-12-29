@@ -21,3 +21,7 @@ Only current revisions for the active scope and local imports enter projections.
 The paired road response matched displayed distance after rounding, the workout clock at second precision, whole-session pace, mean HR, gain, calories, load and both Training Effect numbers. Detail response had recovery samples, not continuous workout HR. Adjusted Pace matched numerically but the equivalence to Effort Pace remains unverified. The second group matched the cumulative time and distance of individual splits and is rendered once as a separate total. Step labels remain neutral without corroboration. No generalization to trail or pool distance units. Raw values and exact local benchmark results remain private.
 
 During a parser transition equivalent integer and decimal clocks caused redundant revisions without duplicate activities. Comparing normalized v7 columns on digest mismatch prevents replay for identical observations. Existing revisions remain intact.
+
+## CB-002-001 V1 · Running-first
+
+Use Engine.analyze with LocalAnalytics in an active read transaction. Analysis.calendar accepts day, week (Monday) and month. Analysis accepts inclusive date bounds and optional activity_id. Group by IANA local start date, using absolute seconds for elapsed. Count distinct current IDs, never claim unique events. Same sport and identical start/end instants flag potential duplicates. Scan evidence uses provider days and cannot certify display boundaries. Coverage.excluded gives primary exclusions. References bind accepted revisions. No UI or scheduler changes.

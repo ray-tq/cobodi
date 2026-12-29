@@ -1,11 +1,12 @@
 """Internal read-only skill binding. Use a trusted active Scope in a read transaction."""
 from datetime import datetime
-from math import isfinite
+from math import isfinite, fsum
+from collections import Counter
 
 from foundation.analytics import AnalyticalResult, Coverage, LIMITED, gate
 from foundation.typed import Scope
 from . import history, quality
-from .readmodel import fingerprint, total
+from .readmodel import fingerprint
 from .registry import METRICS, SPORTS, ZONE
 from .sync import OWNER
 
@@ -25,6 +26,10 @@ class LocalAnalytics:
         if first.year < 2000 or not 0 <= (last-first).days <= 366 or (
                 request.max_age_ms is not None and request.max_age_ms < 0):
             raise ValueError("analysis range")
+        if request.period != "range":
+            expected = type(request).calendar(sport, first, request.period)
+            if (first,last) != (expected.first,expected.last):
+                raise ValueError("calendar mismatch")
         zone = quality.zone(self.db, ZONE)
         job = history.load(self.db, self.key)
         scanned = tuple((max(a, str(first)), min(b, str(last))) for a, b in job["scanned"]
@@ -45,6 +50,9 @@ class LocalAnalytics:
         columns = [col[0] for col in rows.description]
         seen, accepted, persisted = set(), {}, []
         enriched = 0
+        clocks, exclusions = {}, Counter()
+        if zone.key != "Asia/Ho_Chi_Minh":
+            flags.add("provider_day_alignment_unverified")
         for record in rows:
             row = dict(zip(columns, record))
             if sport not in SPORTS.values() or SPORTS.get(row["sport"]) != sport:
@@ -56,24 +64,49 @@ class LocalAnalytics:
                 flags.add("conflict")
                 accepted.pop(aid, None)
                 continue
+            interval = row["start_s"], row["end_s"]
+            if interval in clocks and clocks[interval] != aid and request.activity_id in (None, aid, clocks[interval]):
+                flags.add("potential_duplicate_ids")
+            if request.activity_id == aid or interval not in clocks:
+                clocks[interval] = aid
+            if request.activity_id is not None and aid != request.activity_id:
+                continue
             seen.add(aid)
             persisted.append(row["persisted_ms"])
             enriched += int(row["summary_state"] == "persisted" and
                             row["detail_state"] == row["lap_state"] == "complete")
-            value, state = quality.observation(row, metric, sport, stamp, request.max_age_ms)
+            def observe(key):
+                return quality.observation(row, METRICS[key], sport, stamp, request.max_age_ms)
+            if metric.id == "elapsed_pace":
+                metres, state = observe("meters")
+                seconds, clock_state = observe("elapsed")
+                if state == "verified":
+                    state = clock_state
+                if state == "verified" and (not metres or not seconds):
+                    state = "nonpositive_pace_input"
+                value = (seconds, metres)
+            else:
+                value, state = observe(metric.id)
             if state == "verified":
                 accepted[aid] = (row["revision"], value)
             else:
+                exclusions[state] += 1
                 flags.add(state)
         n = len(accepted)
         applicable = len(seen) if sport in spec.sports else 0
         coverage = Coverage((first, last), zone.key, scanned, tuple(map(tuple, gaps)), truncated,
-                            len(seen), applicable, n, applicable-n, min(persisted, default=None), enriched)
+                            len(seen), applicable, n, applicable-n, min(persisted, default=None), enriched,
+                            period=request.period, excluded=tuple(sorted(exclusions.items())))
         readiness = gate(spec.capability, n, flags)
         value = None
         if readiness == LIMITED:
-            value = n if spec.metric == "count" else total(
-                ({"value": v} for _, v in accepted.values()), "value")
+            samples = [v for _, v in accepted.values()]
+            if metric.id == "elapsed_pace":
+                value = 1000 * sum(s for s, _ in samples) / fsum(m for _, m in samples)
+            elif metric.id == "meters":
+                value = fsum(samples)
+            else:
+                value = sum(samples)
             if not isfinite(value) or value < 0:
                 raise ValueError("invalid result")
         if gaps:
@@ -97,5 +130,5 @@ class LocalAnalytics:
         return AnalyticalResult(
             fingerprint(identity), skill.skill_id, skill.version, subject, spec.metric, value,
             metric.unit, stamp, refs, metric.source, metric.version, coverage, reasons, readiness,
-            metric.validation, (metric.limitation, "Scan dates use provider calendar"), reasons,
-            explanation, "synthetic" if self.synthetic else "COBODI-derived", sport)
+            metric.validation, (metric.limitation, "Provider scan dates do not prove display-day completeness", "Distinct IDs, not confirmed events"), reasons,
+            explanation, metric.description, metric.formula, "synthetic" if self.synthetic else "COBODI-derived", sport)

@@ -150,3 +150,7 @@ Carry forward RV-094–137 individually with their existing dispositions. RV-138
 - RV-157 · Current IDs protect revisions, but different IDs may describe one event. Provider scan dates and display days can differ. Before period claims reconcile identities and boundary days independently. No automatic fuzzy merging.
 
 All earlier limitations continue, including RV-154 remediation before another device preview.
+
+## CB-002-001 V1 · Running-first
+
+RV-154 remains open before device preview. RV-155 isolated from elapsed pace, legacy semantics unresolved. RV-156 new list rows distinguish absent distance label and unverified distance label, old nulls remain ambiguous. RV-157 current revision selection, duplicate interval flags and local calendars tested. Distinct event identity and provider boundaries remain open.

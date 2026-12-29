@@ -31,3 +31,7 @@ GET /api/v1/activity/quality filters inclusive local start, end and sport. Count
 
 ## 004F
 Effort pace is a separate analytical input. Presence of Adjusted Pace yields semantics_unverified for effort while preserving the source label. No effort equivalence inferred. Mixed validated and unresolved lap times yield partial. Unknown sport codes are counted by the local coverage endpoint. See test_contract and test_revision2. Reference comparison from 004E remains bounded to the paired road sample. No fresh multi-sport application reference was available.
+
+## CB-002-001 V1 · Running-first
+
+47 definitions including elapsed_pace. Road only, s/km. Divide 1000 times the sum of verified positive end minus start seconds by summed verified positive canonical metres over identical current revisions. Includes stops. No generic duration, workout time or moving time fallback. Zero metres and zero seconds remain valid component totals. No eligible pace means null with reasons.
