@@ -178,3 +178,23 @@ CB-001-004G V1 — Deployment Authorization Gate. Mac 153/153 including 7 POSIX 
 - [ ] Phase 2 NOT STARTED. A separate decision is required for any implementation.
 
 Engineering baseline adcb334. Mac regression 155/155, export 3/3, browser, build and TypeScript passed. Review current hosted checks in the [004H PR](https://github.com/ray-tq/cobodi/pulls?q=head%3Afeature%2FCB-001-004H-v1).
+
+## 2026-12-25 · CB-002-000 V1 · current ledger (supersedes previous next steps)
+
+0. PO-004H-03 approved Phase 1 CLOSED — CONDITIONAL PASS, Local-first Personal Alpha. PO-004H-04 approved [#6](https://github.com/ray-tq/cobodi/pull/6), reviewed 178f64eeab0fb17f8a450fc75aee997432e244f0 ([CI 4/4](https://github.com/ray-tq/cobodi/actions/runs/51731130366)), merged a8bd5aa2c155d6b1a9fdba16750edcd3c9b3867c into develop with identical tree. Clean synchronized develop → feature/CB-002-000-v1. Runtime schema v7, local log 155 OK. Retain all prior findings including RV-154 before any future HTTPS trial. Physical access, installation and cloud DEFERRED.
+PO-002-01 approves direction for every row. PO-002-02 authorizes implementation of 000 only. PLANNED means unimplemented, untested, no acceptance evidence and blocked on separate PO authorization plus preceding review. Research requirements below are proposed gates.
+
+|CB-002|Objective and scope|Dependency, findings and blockers|Required gate and evidence|Implementation / validation / PO|Next review|
+|---|---|---|---|---|---|
+|000|Sports Intelligence Foundation|004H, partial history|A–H below|IN PROGRESS / pending / start approved|000 review then 001 decision|
+|001|Basic Activity Analytics|000, gaps|Reconcile sport periods with independent totals|PLANNED|002|
+|002|Running Performance Assessment|001, mixed effort|Comparable runs and event references|PLANNED|003|
+|003|Individual Intensity Intelligence|002, absent thresholds|Dated protocols and calibration holdout|PLANNED|004|
+|004|Endurance & Fatigue Intelligence|003, missing streams|Aligned steady segments and gap tests|PLANNED|005|
+|005|Training Load & Recovery Intelligence|004, scale unknown|Reconcile daily provider series and missing days|PLANNED|006|
+|006|Multi-sport Intelligence|005, missing sets and laps|Sport-specific reference fixtures|PLANNED|007|
+|007|Athlete Assessment Engine|001–006, no safety model|Independent longitudinal review and abstention tests|PLANNED|PO review|
+1. Architecture and contracts reviewed in [INTELLIGENCE](INTELLIGENCE.md). Scope restricted to list observations with explicit semantics.
+2. Metric inventory, local quality checks, typed skill and result, executable ceilings implemented. Validation pending.
+3. Mac 165/165 including 10 targeted tests. Browser 8 viewports, build, TypeScript PASS. [Independent local and synthetic evidence](INTELLIGENCE.md). No readiness promotion.
+4. CB-002-000 implemented, validation complete within bounded scope. REVIEW PENDING · Architect and PO acceptance outstanding. [A–H results](../ENGINEERING_HANDOFF.md) and PR checks govern review. RV-155–157 remain open. CB-002-001 requires a new decision.

@@ -1,3 +1,9 @@
+# CB-002-000 V1 · Sports Intelligence Foundation Review
+
+Phase 1 CLOSED — CONDITIONAL PASS for Local-first Personal Alpha. PR #6 merged a8bd5aa. PO-002-01/02 approve the roadmap and 000 only. Three internal activity skills under review. Mac 165/165, 10 targeted tests included, 8 browser sizes and separate read-only local arithmetic checks passed. [Handoff](../ENGINEERING_HANDOFF.md) governs current status. 001 awaits separate approval.
+
+## Historical review record
+
 # CB-001-004H V1 · Phase 1 Final Closure Review
 
 Proposed CONDITIONAL PASS for Local-first Phase 1. Architect and PO review pending. The approved 004G technical closure and cloud deferral remain in effect. PO-004H-02 defers physical phone access, HTTPS and PWA installation. The temporary environment is closed. The Mac remains the sole sync owner.

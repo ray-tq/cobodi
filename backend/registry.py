@@ -1,12 +1,10 @@
 """Canonical sport taxonomy; workout intent never follows from title or pace."""
 from zoneinfo import ZoneInfo
 import os
+from foundation.metrics import TITLES, RUN, LAND, APPLIES, METRICS, METRIC_VERSION
 
 ZONE=ZoneInfo(os.getenv("COBODI_TIMEZONE","Asia/Ho_Chi_Minh"))
 SPORTS={100:"road",102:"trail",300:"swim",402:"strength"}
-TITLES=dict(road="Chạy",trail="Trail",swim="Bơi",strength="Sức mạnh",
-            core="Core",cycling="Đạp xe",walking="Đi bộ",hiking="Hiking",
-            trekking="Trekking",cardio="Workout",yoga="Yoga",other="Khác")
 IMPORTS={k:k for k in TITLES}
 IMPORTS.update(sleep="sleep",recovery="recovery")
 for kind,names in dict(road=["run","running","road running"],trail=["trail running","trail_running"],

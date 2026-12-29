@@ -107,12 +107,14 @@ def weighted(rows,key,weight):
     return round(sum(v*w for v,w in pairs)/sum(w for _,w in pairs),2) if pairs else None
 
 
+def total(items,field):
+    values=[r[field] for r in items if r.get(field) is not None]
+    return round(sum(values),2) if values else None
+
+
 def aggregate(rows):
     excluded=[a for a in rows if a["candidate"]]
     rows=[a for a in rows if not a["candidate"]]
-    def total(items,field):
-        values=[r[field] for r in items if r.get(field) is not None]
-        return round(sum(values),2) if values else None
     sports={}
     for name in TITLES:
         items=[a for a in rows if a["sport"]==name]

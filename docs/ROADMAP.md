@@ -1,8 +1,8 @@
-# Approved sequence · 004H Phase 1 Final Closure Review
+# Approved sequence · CB-002-000 Foundation Review
 
 - 004F-A Data Completion and 004F-B Mobile-first UX share a local Personal Alpha.
 - 004G technical closure accepted conditionally and merged via PR #5. Provider selection and deployment are deferred.
-- 004H is awaiting final review. PO-004H-02 defers physical mobile access and PWA installation.
+- 004H closed conditionally via #6. PO-004H-02 defers physical mobile access and PWA installation.
 - Phase 2 Sports Intelligence requires capability-specific readiness and Architect approval.
 - Phase 3 Knowledge & Proactive Coaching
 - Phase 4 Goal-based Adaptive Training
@@ -20,6 +20,10 @@ Final Architect Review and Demo Acceptance precedes any merge. Track actual hist
 
 ## Current path · Local-first
 
-Review [Phase 1 closure](PHASE_1_CLOSURE.md) with Architect and PO. Keep the Mac as sole sync owner. Cellular access is the primary mobile need. A private Wi-Fi demo cannot establish it. No hosting choice, remote access, HTTPS session or device setup is required for this review. Oracle and Google Cloud remain unselected. [Earlier feasibility work](PWA_FEASIBILITY.md) is retained for a separately authorized future review.
+[Phase 1](PHASE_1_CLOSURE.md) accepted for Local-first Personal Alpha. Keep the Mac as sole sync owner. Cellular access is the primary mobile need. A private Wi-Fi demo cannot establish it. No hosting choice, remote access, HTTPS session or device setup is required for this review. Oracle and Google Cloud remain unselected. [Earlier feasibility work](PWA_FEASIBILITY.md) is retained for a separately authorized future review.
 
-Phase 2 is not started. If explicitly approved later, begin with provenance and bounded Basic Activity Analytics. Follow the [capability-specific sequence](READINESS.md) for validation, coverage and research. No broader provider access or predictive engine is approved.
+## PO-002-01 · Phase 2
+
+000 Sports Intelligence Foundation (under review) → 001 Basic Activity Analytics → 002 Running Performance Assessment → 003 Individual Intensity Intelligence → 004 Endurance & Fatigue Intelligence → 005 Training Load & Recovery Intelligence → 006 Multi-sport Intelligence → 007 Athlete Assessment Engine.
+
+Only 000 authorized. See [gates by stage](COBODI_Project_Checklist.md) and [research backlog](INTELLIGENCE.md). Entry to 001 requires accepted 000, green reviewed SHA, separate PO scope and an independent clock, identity and calendar validation plan. Proposed scope is sport-specific observed totals, compatible pace pairs and visible coverage. No inference or new retrieval.
